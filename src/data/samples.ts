@@ -1,0 +1,74 @@
+import { EMPTY_CONTENT, type Design } from '../engine/design';
+
+type SampleInput = Omit<Design, 'id' | 'createdAt' | 'updatedAt' | 'content' | 'image' | 'accent' | 'typeScale'> & {
+  content: Partial<Design['content']>;
+  typeScale?: Design['typeScale'];
+};
+
+const DEFAULT_SCALE: Design['typeScale'] = { base: 22, ratio: 1.333 };
+
+function sample(input: SampleInput): Omit<Design, 'id' | 'createdAt' | 'updatedAt'> {
+  return {
+    ...input,
+    accent: null,
+    image: null,
+    typeScale: input.typeScale ?? DEFAULT_SCALE,
+    content: { ...EMPTY_CONTENT, ...input.content },
+  };
+}
+
+export const SAMPLES = [
+  sample({
+    name: 'Project 1 of 50: CoverLab',
+    layoutId: 'headline',
+    sizeId: 'og',
+    themeId: 'ink',
+    fontPairId: 'grotesk',
+    content: {
+      eyebrow: '50 Projects Challenge · 01/50',
+      title: 'CoverLab: cover images that survive every aspect ratio',
+      subtitle: 'A text-fit engine that reflows, warns, and exports exactly what you see.',
+      author: 'Danial Wajahat',
+      code: 'const fit = fitText(title, region);',
+      number: '50',
+      numberLabel: 'products, one at a time',
+    },
+  }),
+  sample({
+    name: 'Blog cover with code',
+    layoutId: 'code',
+    sizeId: 'og',
+    themeId: 'forest',
+    fontPairId: 'technical',
+    content: {
+      eyebrow: 'TypeScript',
+      title: 'Fit text without guessing',
+      code: 'const block = fitText(title, {\n  maxWidth: region.w,\n  maxLines: 3,\n  minSize: 32,\n});',
+      author: 'Danial Wajahat',
+    },
+  }),
+  sample({
+    name: '50 products · 10 domains',
+    layoutId: 'number',
+    sizeId: 'square',
+    themeId: 'signal',
+    fontPairId: 'grotesk',
+    content: {
+      eyebrow: 'The challenge',
+      number: '50',
+      numberLabel: 'products across 10 engineering domains, built and shipped one at a time',
+      author: 'Danial Wajahat',
+    },
+  }),
+  sample({
+    name: 'One decision per project',
+    layoutId: 'quote',
+    sizeId: 'portrait',
+    themeId: 'paper',
+    fontPairId: 'editorial',
+    content: {
+      title: 'Make every project demonstrate one engineering decision a reviewer can inspect in under a minute.',
+      author: '50 Projects Challenge playbook',
+    },
+  }),
+];
