@@ -2,7 +2,7 @@
 
 Cover images that survive every aspect ratio. Type a title, pick a layout, and switch between LinkedIn, Open Graph, square, portrait, and 16:9. The text reflows instead of clipping, and anything that no longer fits is flagged with a specific fix.
 
-**Live demo:** _coming with the first deploy_ · **Part of:** The 50 Projects Challenge (#50, build 1 of 50)
+**Live demo:** https://coverlab-mu.vercel.app · **Part of:** The 50 Projects Challenge (#50, build 1 of 50)
 
 ![CoverLab editor](linkedin/assets/screenshot.png)
 

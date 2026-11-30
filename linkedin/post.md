@@ -22,7 +22,7 @@ What's in it:
 
 It also made the cover image for this post.
 
-🔗 Live demo: <VERCEL_URL>
+🔗 Live demo: https://coverlab-mu.vercel.app
 💻 Code: https://github.com/danial-001/coverlab
 
 Next up: LoanShelf, equipment lending for labs and small production teams.
