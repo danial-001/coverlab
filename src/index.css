@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paste: #edebe6;
+  --color-panel: #fbfaf7;
+  --color-hair: #dedbd3;
+  --color-ink: #17171c;
+  --color-muted: #66656b;
+  --color-signal: #e8481c;
+  --color-warn-fg: #92400e;
+  --color-warn-bg: #fef3c7;
+  --color-ok-fg: #166534;
+  --color-ok-bg: #dcfce7;
+  --color-err: #b42318;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-panel text-ink font-sans antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+.card-svg > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pasteboard {
+  background-color: var(--color-paste);
+  background-image: radial-gradient(circle, rgb(23 23 28 / 0.09) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+.card-frame {
+  transition:
+    width 200ms ease-out,
+    aspect-ratio 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
