@@ -2,6 +2,8 @@
 // name or the browser-reported MIME type, and SVG logos are rejected when they
 // contain anything active or anything that would fetch from the network.
 
+const BOM = new RegExp('^' + String.fromCharCode(0xfeff));
+
 export type SniffedType = 'image/png' | 'image/jpeg' | 'image/webp' | 'image/svg+xml' | null;
 
 /** Identifies an image from its first bytes (and, for SVG, its text). */
@@ -16,7 +18,7 @@ export function sniffImage(bytes: Uint8Array): SniffedType {
   ) {
     return 'image/webp';
   }
-  const head = new TextDecoder('utf-8', { fatal: false }).decode(b.subarray(0, 1024)).replace(/^﻿/, '').trimStart();
+  const head = new TextDecoder('utf-8', { fatal: false }).decode(b.subarray(0, 1024)).replace(BOM, '').trimStart();
   if ((head.startsWith('<?xml') || head.startsWith('<svg') || head.startsWith('<!--')) && /<svg[\s>]/i.test(head)) return 'image/svg+xml';
   return null;
 }

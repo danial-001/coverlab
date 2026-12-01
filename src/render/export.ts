@@ -157,10 +157,25 @@ export async function exportDesign(design: Design, assets: ExportAssets, opts: E
 }
 
 /** All four sizes of one design in a ZIP (PNGs are already compressed, so files are stored). */
-export async function exportAllSizes(design: Design, assets: ExportAssets, opts: ExportOptions): Promise<ExportResult> {
+/** Progress and cancellation for multi-file exports. */
+export type ExportControl = { onProgress?(done: number, total: number): void; signal?: AbortSignal };
+
+export class ExportCancelled extends Error {
+  constructor() {
+    super('Export cancelled');
+  }
+}
+
+function checkCancelled(signal?: AbortSignal) {
+  if (signal?.aborted) throw new ExportCancelled();
+}
+
+export async function exportAllSizes(design: Design, assets: ExportAssets, opts: ExportOptions, control: ExportControl = {}): Promise<ExportResult> {
   const files: Record<string, Uint8Array> = {};
   const notes: string[] = [];
-  for (const sizeId of SIZE_IDS) {
+  for (const [i, sizeId] of SIZE_IDS.entries()) {
+    checkCancelled(control.signal);
+    control.onProgress?.(i, SIZE_IDS.length);
     const d = { ...design, sizeId };
     const svg = await buildExportSvg(d, assets);
     let blob: Blob;
@@ -187,10 +202,13 @@ export async function exportCarousel(
   slides: { design: Design; assets: ExportAssets }[],
   sizeId: CarouselSize,
   name: string,
+  control: ExportControl = {},
 ): Promise<ExportResult> {
   const size = SIZES[sizeId];
   const pages: PdfPage[] = [];
-  for (const { design, assets } of slides) {
+  for (const [i, { design, assets }] of slides.entries()) {
+    checkCancelled(control.signal);
+    control.onProgress?.(i, slides.length);
     const d = { ...design, sizeId };
     const svg = await buildExportSvg(d, assets);
     // 2× keeps text crisp when LinkedIn shows the page full screen.

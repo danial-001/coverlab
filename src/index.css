@@ -1,19 +1,90 @@
 @import 'tailwindcss';
 
+/*
+ * Interface design tokens. The editor chrome has its own dark and light themes
+ * (data-ui-theme on <html>), independent of the artwork's theme. Colours were
+ * checked for WCAG AA: fg/fg-2 on shell, panel, and raised surfaces ≥ 4.5:1;
+ * accent text on panel ≥ 4.5:1; on-accent text on accent ≥ 4.5:1.
+ */
 @theme {
-  --color-paste: #edebe6;
-  --color-panel: #fbfaf7;
-  --color-hair: #dedbd3;
-  --color-ink: #17171c;
-  --color-muted: #66656b;
-  --color-signal: #e8481c;
-  --color-warn-fg: #92400e;
-  --color-warn-bg: #fef3c7;
-  --color-ok-fg: #166534;
-  --color-ok-bg: #dcfce7;
-  --color-err: #b42318;
+  --color-shell: var(--ui-shell);
+  --color-panel: var(--ui-panel);
+  --color-raised: var(--ui-raised);
+  --color-sunken: var(--ui-sunken);
+  --color-line: var(--ui-line);
+  --color-line-strong: var(--ui-line-strong);
+  --color-fg: var(--ui-fg);
+  --color-fg-2: var(--ui-fg-2);
+  --color-accent: var(--ui-accent);
+  --color-accent-fg: var(--ui-accent-fg);
+  --color-on-accent: var(--ui-on-accent);
+  --color-accent-soft: var(--ui-accent-soft);
+  --color-stage: var(--ui-stage);
+  --color-stage-dot: var(--ui-stage-dot);
+  --color-select: var(--ui-select);
+  --color-warn-fg: var(--ui-warn-fg);
+  --color-warn-bg: var(--ui-warn-bg);
+  --color-ok-fg: var(--ui-ok-fg);
+  --color-ok-bg: var(--ui-ok-bg);
+  --color-err: var(--ui-err);
+  --color-err-bg: var(--ui-err-bg);
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --radius-ctl: 8px;
+  --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.12), 0 12px 32px rgb(0 0 0 / 0.28);
+}
+
+:root,
+[data-ui-theme='dark'] {
+  color-scheme: dark;
+  --ui-shell: #101114;
+  --ui-panel: #181a1f;
+  --ui-raised: #22252c;
+  --ui-sunken: #131418;
+  --ui-line: #2c3038;
+  --ui-line-strong: #3d424d;
+  --ui-fg: #f3f4f6;
+  --ui-fg-2: #a8adb8;
+  --ui-accent: #f47b5b;
+  --ui-accent-fg: #f8957a;
+  --ui-on-accent: #1a0d08;
+  --ui-accent-soft: rgb(244 123 91 / 0.14);
+  --ui-stage: #0b0c0f;
+  --ui-stage-dot: rgb(255 255 255 / 0.06);
+  --ui-select: #5cb8ff;
+  --ui-warn-fg: #fbbf6a;
+  --ui-warn-bg: rgb(251 191 106 / 0.12);
+  --ui-ok-fg: #6ee7a8;
+  --ui-ok-bg: rgb(110 231 168 / 0.12);
+  --ui-err: #ff8a80;
+  --ui-err-bg: rgb(255 138 128 / 0.12);
+  --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px rgb(0 0 0 / 0.5);
+}
+
+[data-ui-theme='light'] {
+  color-scheme: light;
+  --ui-shell: #f5f6f8;
+  --ui-panel: #ffffff;
+  --ui-raised: #f1f2f5;
+  --ui-sunken: #eceef2;
+  --ui-line: #e2e4e9;
+  --ui-line-strong: #c9ccd4;
+  --ui-fg: #15171c;
+  --ui-fg-2: #555b67;
+  --ui-accent: #c2492a;
+  --ui-accent-fg: #b0401f;
+  --ui-on-accent: #ffffff;
+  --ui-accent-soft: rgb(194 73 42 / 0.1);
+  --ui-stage: #e9ebef;
+  --ui-stage-dot: rgb(21 23 28 / 0.08);
+  --ui-select: #1f6fd1;
+  --ui-warn-fg: #8a4a00;
+  --ui-warn-bg: #fff3dc;
+  --ui-ok-fg: #1d6b3f;
+  --ui-ok-bg: #e3f6ea;
+  --ui-err: #b42318;
+  --ui-err-bg: #fdecea;
+  --shadow-pop: 0 1px 2px rgb(16 24 40 / 0.06), 0 12px 32px rgb(16 24 40 / 0.16);
 }
 
 html,
@@ -23,12 +94,19 @@ body,
 }
 
 body {
-  @apply bg-panel text-ink font-sans antialiased;
+  @apply bg-shell text-fg font-sans antialiased;
+  font-size: 14px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-signal);
+  outline: 2px solid var(--ui-select);
   outline-offset: 2px;
+}
+
+/* Fixed-height editor shell: never taller than the viewport (see docs/defects/001). */
+.app-shell {
+  height: 100vh;
+  height: 100dvh;
 }
 
 .card-svg > svg {
@@ -37,16 +115,52 @@ body {
   height: auto;
 }
 
-.pasteboard {
-  background-color: var(--color-paste);
-  background-image: radial-gradient(circle, rgb(23 23 28 / 0.09) 1px, transparent 1.2px);
+.stage {
+  background-color: var(--ui-stage);
+  background-image: radial-gradient(circle, var(--ui-stage-dot) 1px, transparent 1.2px);
   background-size: 16px 16px;
 }
 
-.card-frame {
-  transition:
-    width 200ms ease-out,
-    aspect-ratio 200ms ease-out;
+.scroll-panel {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-line-strong) transparent;
+}
+
+.ui-transition {
+  transition-property: background-color, border-color, color, box-shadow, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.anim-pop[data-state='open'] {
+  animation: pop-in 140ms ease-out;
+}
+
+.anim-sheet[data-state='open'] {
+  animation: sheet-in 160ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
