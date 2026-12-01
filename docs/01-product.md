@@ -55,6 +55,25 @@ Consequences a reviewer can check in under a minute:
 | Undo / redo and keyboard shortcuts | Expected in any editor |
 | Fully keyboard-operable editor; responsive down to tablet; read-only preview on phone | Accessibility is part of "done" |
 
+## v1.1 scope (approved 2026-12-01)
+
+After v1 shipped, Danial approved ten enhancements. Some of them move items out of "Not in v1"; the reasons are noted.
+
+| # | Feature | Notes |
+|---|---|---|
+| 1 | **Batch export**: all 4 sizes as one ZIP | PNG, JPEG, WebP, or SVG |
+| 2 | **Brand kit**: author, theme, accent, fonts, and logo saved once; applied to new designs or to the current one | The logo is a new scene element in the footer of every layout |
+| 3 | **Project card** layout: series, progress (e.g. `01/50` drawn as a bar), name, one-liner, tag chips | Built for this challenge's posts |
+| 4 | **Carousel PDF**: pick saved designs in order and export them as one PDF at a single size | LinkedIn shows PDFs as swipeable carousels. Each slide is an ordinary design with its own checks (ADR 006) |
+| 5 | **Share as link**: the design is compressed into the URL fragment and opens as a copy | The fragment never reaches a server. Images, logos and custom fonts are not included (ADR 008) |
+| 6 | **JPEG and WebP export** with an optional file-size target | Moves JPEG/WebP out of "Not in v1" |
+| 7 | **Custom font upload** (TTF, OTF, WOFF) for headings or all text | Moves custom fonts out of "Not in v1". The user confirms they are licensed to embed the font |
+| 8 | **More layouts and themes**: Before/after, Checklist, Stat grid; three new themes so every theme has a light/dark partner | 10 layouts, 8 themes |
+| 9 | **Image API**: `/api/og` renders a design to PNG on the server with the same engine | The only server code. Text is drawn as glyph outlines (ADR 007) |
+| 10 | **Polish**: JSON backup/restore, ligature-aware measurement, Latin Extended / Cyrillic / Greek / Vietnamese character sets loaded on demand | ADR 005 |
+
+Still out: free-form dragging, accounts and cloud sync, image editing, AI features, collaboration.
+
 ## Not in v1
 
 - **Free-form dragging of elements:** layouts are deliberately constrained; that is the point.

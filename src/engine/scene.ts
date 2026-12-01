@@ -1,6 +1,6 @@
-import type { FaceId } from '../data/fonts';
-import type { Paint } from '../data/themes';
-import type { Field } from './design';
+import type { FaceId } from '../data/fonts.js';
+import type { Paint } from '../data/themes.js';
+import type { Field } from './design.js';
 
 export type Rect = { x: number; y: number; w: number; h: number };
 
@@ -12,7 +12,7 @@ export type SceneText = {
   face: FaceId;
   size: number;
   fill: string;
-  anchor: 'start' | 'middle';
+  anchor: 'start' | 'middle' | 'end';
   /** Letter spacing in em. */
   tracking: number;
   lines: TextLine[];
@@ -35,6 +35,8 @@ export type SceneRect = {
 
 export type SceneImage = {
   kind: 'image';
+  /** Which picture: the design image or the brand logo. */
+  src: 'image' | 'logo';
   x: number;
   y: number;
   w: number;
@@ -42,7 +44,15 @@ export type SceneImage = {
   clip: Rect & { rx: number };
 };
 
-export type SceneNode = SceneText | SceneRect | SceneImage;
+export type ScenePath = {
+  kind: 'path';
+  d: string;
+  fill?: string;
+  stroke?: string;
+  strokeWidth?: number;
+};
+
+export type SceneNode = SceneText | SceneRect | SceneImage | ScenePath;
 
 export type WarningKind =
   | 'overflow-lines'
@@ -51,6 +61,8 @@ export type WarningKind =
   | 'below-min'
   | 'code-too-wide'
   | 'contrast'
+  | 'missing-glyph'
+  | 'font-missing'
   | 'image-missing';
 
 export type Warning = {

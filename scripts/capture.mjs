@@ -1,6 +1,6 @@
 // Captures README/LinkedIn media from a running build (npm run build && npm run preview).
 // Usage: node scripts/capture.mjs [baseUrl]
-// Outputs: linkedin/assets/screenshot.png, linkedin/assets/sizes-*.png, public/og.png, linkedin/assets/demo.webm
+// Outputs: linkedin/assets/screenshot.png, sizes-*.png, cover.png, project-card.png, demo.webm; public/og.png
 import { chromium } from '@playwright/test';
 import { copyFileSync, mkdirSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
@@ -45,7 +45,23 @@ async function ready(page) {
   await ctx.close();
 }
 
-// 3. Demo recording.
+// 3. Project card cover (the v1.1 post image), through the real export path.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.addInitScript(skipHint);
+  const page = await ctx.newPage();
+  await ready(page);
+  await page.getByRole('button', { name: 'Project card: CoverLab Project card' }).click();
+  await page.getByRole('button', { name: 'Export' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Export' });
+  await dialog.getByRole('radio', { name: 'PNG' }).click();
+  await dialog.getByRole('radio', { name: '1×' }).click();
+  const [dl] = await Promise.all([page.waitForEvent('download'), dialog.getByRole('button', { name: 'Download PNG' }).click()]);
+  await dl.saveAs(join(assets, 'project-card.png'));
+  await ctx.close();
+}
+
+// 4. Demo recording (v1.1).
 {
   const size = { width: 1280, height: 800 };
   const ctx = await browser.newContext({ viewport: size, recordVideo: { dir: assets, size } });
@@ -53,40 +69,54 @@ async function ready(page) {
   const page = await ctx.newPage();
   await ready(page);
   const pause = (ms) => page.waitForTimeout(ms);
-  await pause(1200);
-
-  for (const label of ['1:1', '4:5', '16:9', '1.91:1']) {
-    await page.getByRole('radio', { name: new RegExp(`^${label.replace('.', '\\.')}`) }).click();
-    await pause(900);
-  }
-  await page.getByRole('button', { name: /Show guides/ }).click();
   await pause(1000);
 
+  // Reflow across sizes.
+  for (const label of ['1:1', '4:5', '16:9', '1.91:1']) {
+    await page.getByRole('radio', { name: new RegExp(`^${label.replace('.', '\\.')}`) }).click();
+    await pause(750);
+  }
+  // A title that cannot fit gets a named warning; undo restores it.
   const title = page.locator('#field-title');
   await title.click();
   await page.keyboard.press('End');
-  await title.pressSequentially(', every platform, every late-night edit, and every stakeholder who wants one more word', {
-    delay: 28,
-  });
-  await pause(1600);
-  await page.getByRole('radio', { name: /^4:5/ }).click();
+  await title.pressSequentially(', every platform, every late-night edit, and one more word', { delay: 24 });
   await pause(1400);
-  await page.getByRole('radio', { name: /^1\.91:1/ }).click();
-  await pause(1000);
   await page.locator('body').click({ position: { x: 640, y: 120 } });
   await page.keyboard.press('Control+z');
-  await pause(1200);
-  await page.getByRole('button', { name: /Show guides/ }).click();
-
-  for (const layout of ['Code snippet', 'Big number', 'Quote', 'Headline']) {
-    await page.getByRole('radio', { name: layout, exact: true }).click();
-    await pause(800);
-  }
-  await page.getByRole('radio', { name: 'Signal theme' }).click();
   await pause(700);
-  await page.getByRole('radio', { name: 'Editorial fonts' }).click();
+
+  // New layouts.
+  for (const layout of ['Project card', 'Before / after', 'Checklist', 'Stat grid', 'Project card']) {
+    await page.getByRole('radio', { name: layout, exact: true }).click();
+    await pause(750);
+  }
+  await page.getByRole('radio', { name: /^4:5/ }).click();
   await pause(900);
+  await page.getByRole('button', { name: /^Light version/ }).click();
+  await pause(900);
+  await page.getByRole('button', { name: /^Dark version/ }).click();
+  await pause(600);
+
+  // Brand kit, share, export.
+  await page.getByRole('button', { name: 'Brand kit' }).click();
+  await pause(1300);
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Share' }).click();
+  await pause(1500);
+  await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Export' }).click();
+  await pause(700);
+  const dialog = page.getByRole('dialog', { name: 'Export' });
+  await dialog.getByRole('radio', { name: 'JPEG' }).click();
+  await pause(600);
+  await dialog.getByRole('radio', { name: 'All 4 sizes (ZIP)' }).click();
+  await pause(900);
+  await dialog.getByRole('radio', { name: 'Carousel PDF' }).click();
+  await pause(500);
+  await dialog.getByRole('button', { name: '+ Stat grid' }).click();
+  await pause(400);
+  await dialog.getByRole('button', { name: '+ Launch checklist' }).click();
   await pause(1600);
 
   const video = page.video();

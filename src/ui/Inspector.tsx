@@ -15,7 +15,8 @@ import {
 import type { Scene, Warning } from '../engine/scene';
 import { useEditor } from '../store/editor';
 import { RadioGroup } from './RadioGroup';
-import { useScene } from './state';
+import { inspectFontFile } from '../render/fonts';
+import { useScene, useUi } from './state';
 
 export function Inspector() {
   const current = useEditor((s) => s.current);
@@ -29,7 +30,9 @@ export function Inspector() {
     >
       <ContentSection design={current} scene={scene} />
       <StyleSection design={current} />
+      <FontSection design={current} />
       <ImageSection design={current} />
+      <LogoSection design={current} />
       <ChecksSection scene={scene} />
     </aside>
   );
@@ -54,16 +57,17 @@ function ContentSection({ design, scene }: { design: Design; scene: Scene | null
   return (
     <Section title="Content">
       <div className="space-y-3">
-        {LAYOUT_FIELDS[design.layoutId].map(({ field, label, multiline }) => {
+        {LAYOUT_FIELDS[design.layoutId].map(({ field, label, multiline, hint }) => {
           const value = design.content[field];
           const fieldWarnings = scene?.warnings.filter((w) => w.field === field && w.severity === 'warning') ?? [];
           const report = scene?.blocks.find((b) => b.field === field);
           const id = `field-${field}`;
           const descId = `${id}-desc`;
+          const hintId = `${id}-hint`;
           const warn = fieldWarnings.length > 0;
           const cls = `w-full rounded-md border bg-white px-2.5 py-1.5 text-sm ${
             warn ? 'border-amber-500 ring-1 ring-amber-400/60' : 'border-hair hover:border-muted'
-          } ${field === 'code' ? 'font-mono text-[13px]' : ''}`;
+          } ${field === 'code' || field === 'stats' ? 'font-mono text-[13px]' : ''}`;
           return (
             <div key={field}>
               <div className="mb-1 flex items-baseline justify-between">
@@ -79,11 +83,11 @@ function ContentSection({ design, scene }: { design: Design; scene: Scene | null
                 <textarea
                   id={id}
                   value={value}
-                  rows={field === 'code' ? 6 : 2}
+                  rows={field === 'code' || field === 'items' || field === 'stats' ? 5 : 2}
                   spellCheck={field !== 'code'}
                   onChange={(e) => setField(field, e.target.value)}
                   aria-invalid={warn || undefined}
-                  aria-describedby={warn ? descId : undefined}
+                  aria-describedby={[warn ? descId : '', hint ? hintId : ''].join(' ').trim() || undefined}
                   className={`${cls} resize-y`}
                 />
               ) : (
@@ -92,9 +96,14 @@ function ContentSection({ design, scene }: { design: Design; scene: Scene | null
                   value={value}
                   onChange={(e) => setField(field, e.target.value)}
                   aria-invalid={warn || undefined}
-                  aria-describedby={warn ? descId : undefined}
+                  aria-describedby={[warn ? descId : '', hint ? hintId : ''].join(' ').trim() || undefined}
                   className={cls}
                 />
+              )}
+              {hint && (
+                <p id={hintId} className="mt-0.5 text-[11px] text-muted">
+                  {hint}
+                </p>
               )}
               {warn && (
                 <p id={descId} className="mt-1 text-xs text-warn-fg">
@@ -120,17 +129,26 @@ function StyleSection({ design }: { design: Design }) {
   const set = useEditor((s) => s.set);
   const baseLabel = useId();
   const swatch = (sel: boolean) =>
-    `h-8 w-8 rounded-full ring-offset-2 ring-offset-panel ${sel ? 'ring-2 ring-signal' : 'ring-1 ring-hair hover:ring-muted'}`;
+    `h-7 w-7 rounded-full ring-offset-2 ring-offset-panel ${sel ? 'ring-2 ring-signal' : 'ring-1 ring-hair hover:ring-muted'}`;
   return (
     <Section title="Style">
       <div className="space-y-4">
         <div>
-          <p className="mb-1.5 text-sm font-medium">Theme</p>
+          <div className="mb-1.5 flex items-center justify-between">
+            <p className="text-sm font-medium">Theme</p>
+            <button
+              type="button"
+              onClick={() => set('themeId', THEMES[design.themeId].partner)}
+              className="rounded px-1.5 py-0.5 text-xs text-muted hover:bg-paste hover:text-ink"
+            >
+              {THEMES[design.themeId].mode === 'dark' ? 'Light' : 'Dark'} version: {THEMES[THEMES[design.themeId].partner].name}
+            </button>
+          </div>
           <RadioGroup
             label="Theme"
             value={design.themeId}
             onChange={(v) => set('themeId', v)}
-            className="flex gap-2.5"
+            className="flex flex-wrap gap-2"
             itemClassName={swatch}
             options={THEME_IDS.map((id) => {
               const t = THEMES[id];
@@ -140,7 +158,7 @@ function StyleSection({ design }: { design: Design }) {
                   : `linear-gradient(${t.background.angle}deg, ${t.background.stops.map((s) => s.color).join(', ')})`;
               return {
                 value: id,
-                label: `${t.name} theme`,
+                label: `${t.name} theme (${t.mode})`,
                 content: (
                   <span className="relative block h-full w-full overflow-hidden rounded-full border border-black/10" style={{ background: bg }} title={t.name}>
                     <span className="absolute bottom-1 right-1 h-2.5 w-2.5 rounded-full" style={{ background: t.accent }} />
@@ -158,7 +176,7 @@ function StyleSection({ design }: { design: Design }) {
             value={design.accent ?? 'theme'}
             onChange={(v) => set('accent', v === 'theme' ? null : v)}
             className="flex items-center gap-2.5"
-            itemClassName={(sel) => `${swatch(sel)} h-7 w-7`}
+            itemClassName={swatch}
             options={[
               {
                 value: 'theme',
@@ -402,3 +420,162 @@ function WarningItem({ w }: { w: Warning }) {
 }
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
+
+function FontSection({ design }: { design: Design }) {
+  const fonts = useEditor((s) => s.customFonts);
+  const { set, addFont, removeFont } = useEditor.getState();
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const chosen = design.customFont;
+
+  async function onFile(file: File) {
+    setBusy(true);
+    setError(null);
+    try {
+      const inspected = await inspectFontFile(file);
+      if (typeof inspected === 'string') {
+        setError(inspected);
+        return;
+      }
+      const assets = useUi.getState().fonts;
+      if (!assets) return;
+      const info = await addFont(inspected);
+      await assets.addCustom(info.id, inspected.buffer, inspected.format);
+      useUi.getState().bumpFonts();
+      set('customFont', { id: info.id, name: info.name, use: chosen?.use ?? 'display' });
+    } catch (e) {
+      setError(`That font could not be loaded: ${(e as Error).message}`);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Section title="Custom font">
+      <input
+        ref={inputRef}
+        type="file"
+        accept=".ttf,.otf,.woff,font/ttf,font/otf,font/woff"
+        className="sr-only"
+        aria-label="Upload font"
+        data-testid="font-input"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = '';
+          if (file) void onFile(file);
+        }}
+      />
+      <div className="space-y-2">
+        <div className="flex gap-2">
+          <label htmlFor="custom-font" className="sr-only">
+            Custom font for this design
+          </label>
+          <select
+            id="custom-font"
+            value={chosen?.id ?? ''}
+            onChange={(e) => {
+              const f = fonts.find((x) => x.id === e.target.value);
+              set('customFont', f ? { id: f.id, name: f.name, use: chosen?.use ?? 'display' } : null);
+            }}
+            className="min-w-0 flex-1 rounded-md border border-hair bg-white px-2 py-1.5 text-sm"
+          >
+            <option value="">None (use the pairing)</option>
+            {fonts.map((f) => (
+              <option key={f.id} value={f.id}>
+                {f.name}
+              </option>
+            ))}
+            {chosen && !fonts.some((f) => f.id === chosen.id) && <option value={chosen.id}>{chosen.name} (not in this browser)</option>}
+          </select>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => inputRef.current?.click()}
+            className="rounded-md border border-hair px-2.5 py-1 text-xs hover:border-muted disabled:opacity-50"
+          >
+            {busy ? 'Reading…' : 'Upload'}
+          </button>
+        </div>
+        {chosen && (
+          <RadioGroup<'display' | 'all'>
+            label="Use the custom font for"
+            value={chosen.use}
+            onChange={(use) => set('customFont', { ...chosen, use })}
+            className="grid grid-cols-2 gap-1"
+            itemClassName={(sel) =>
+              `rounded-md border py-1 text-xs ${sel ? 'border-ink bg-ink text-white' : 'border-hair bg-white hover:border-muted'}`
+            }
+            options={[
+              { value: 'display', label: 'Headings only', content: 'Headings only' },
+              { value: 'all', label: 'All text except code', content: 'All text' },
+            ]}
+          />
+        )}
+        {chosen && fonts.some((f) => f.id === chosen.id) && (
+          <button
+            type="button"
+            onClick={() => void removeFont(chosen.id).then(() => set('customFont', null))}
+            className="text-xs text-muted underline-offset-2 hover:text-err hover:underline"
+          >
+            Delete “{chosen.name}” from this browser
+          </button>
+        )}
+        <p className="text-[11px] leading-relaxed text-muted">
+          TTF, OTF, or WOFF up to 5 MB. Only upload fonts your licence lets you embed: exported SVGs contain the font file.
+        </p>
+        {error && (
+          <p role="alert" className="text-xs text-err">
+            {error}
+          </p>
+        )}
+      </div>
+    </Section>
+  );
+}
+
+function LogoSection({ design }: { design: Design }) {
+  const { setLogo, clearLogo } = useEditor.getState();
+  const urls = useEditor((s) => s.imageUrls);
+  const [error, setError] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const href = design.logo ? urls[design.logo.blobId] : null;
+  return (
+    <Section title="Logo">
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/png,image/jpeg,image/webp,image/svg+xml"
+        className="sr-only"
+        aria-label="Upload logo"
+        data-testid="logo-input"
+        onChange={async (e) => {
+          const file = e.target.files?.[0];
+          e.target.value = '';
+          if (file) setError(await setLogo(file));
+        }}
+      />
+      <div className="flex items-center gap-2">
+        {href ? (
+          <img src={href} alt="Logo on this design" className="h-9 max-w-[140px] rounded border border-hair bg-paste object-contain p-1" />
+        ) : (
+          <span className="text-xs text-muted">No logo on this design</span>
+        )}
+        <button type="button" onClick={() => inputRef.current?.click()} className="rounded-md border border-hair px-2.5 py-1 text-xs hover:border-muted">
+          {design.logo ? 'Replace' : 'Add logo'}
+        </button>
+        {design.logo && (
+          <button type="button" onClick={clearLogo} className="inline-flex items-center gap-1 rounded-md border border-hair px-2.5 py-1 text-xs hover:border-muted">
+            <X size={12} aria-hidden="true" /> Remove
+          </button>
+        )}
+      </div>
+      <p className="mt-2 text-[11px] text-muted">Sits in the footer. Save it once in the Brand kit to add it to new designs.</p>
+      {error && (
+        <p role="alert" className="mt-2 text-xs text-err">
+          {error}
+        </p>
+      )}
+    </Section>
+  );
+}

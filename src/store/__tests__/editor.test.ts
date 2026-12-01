@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { SAMPLES } from '../../data/samples';
 import { flushSaves, useEditor } from '../editor';
 import { memoryPersistence, type Persistence } from '../persistence';
+import type { Design } from '../../engine/design';
 
 let p: Persistence;
 const st = () => useEditor.getState();
@@ -8,15 +10,15 @@ const st = () => useEditor.getState();
 beforeEach(async () => {
   vi.useRealTimers();
   p = memoryPersistence();
-  useEditor.setState({ ready: false, designs: [], current: null, past: [], future: [], imageUrls: {} });
+  useEditor.setState({ ready: false, designs: [], current: null, past: [], future: [], imageUrls: {}, customFonts: [] });
   await st().init(p, true);
 });
 
 describe('editor store', () => {
-  it('seeds the four samples on first run, launch sample first', async () => {
-    expect(st().designs).toHaveLength(4);
+  it('seeds the samples on first run, launch sample first', async () => {
+    expect(st().designs).toHaveLength(SAMPLES.length);
     expect(st().current?.name).toBe('Project 1 of 50: CoverLab');
-    expect(await p.loadDesigns()).toHaveLength(4);
+    expect(await p.loadDesigns()).toHaveLength(SAMPLES.length);
   });
 
   it('undoes and redoes edits', () => {
@@ -66,14 +68,14 @@ describe('editor store', () => {
   it('autosaves edits', async () => {
     st().setField('title', 'Saved title');
     await flushSaves();
-    const saved = (await p.loadDesigns()).find((d) => d.id === st().current!.id);
+    const saved = (await p.loadDesigns()).find((d) => (d as Design).id === st().current!.id) as Design | undefined;
     expect(saved?.content.title).toBe('Saved title');
   });
 
   it('duplicates and opens the copy', async () => {
     const id = st().current!.id;
     await st().duplicate(id);
-    expect(st().designs).toHaveLength(5);
+    expect(st().designs).toHaveLength(SAMPLES.length + 1);
     expect(st().current!.id).not.toBe(id);
     expect(st().current!.name).toMatch(/\(copy\)$/);
   });
@@ -92,4 +94,30 @@ describe('editor store', () => {
     const err = await st().setImage(new File(['x'], 'x.gif', { type: 'image/gif' }));
     expect(err).toMatch(/PNG, JPEG, or WebP/);
   });
+
+  it('applies the brand kit to new designs when enabled, and not when disabled', async () => {
+    await st().setBrandKit({ author: 'Kit Author', themeId: 'mint', accent: '#3B82F6', applyToNew: true });
+    await st().newDesign();
+    expect(st().current).toMatchObject({ themeId: 'mint', accent: '#3B82F6' });
+    expect(st().current!.content.author).toBe('Kit Author');
+    expect(await p.getSetting('brandKit')).toMatchObject({ author: 'Kit Author' });
+    await st().setBrandKit({ applyToNew: false });
+    await st().newDesign();
+    expect(st().current!.themeId).toBe('ink');
+  });
+
+  it('loads designs saved by v1 (missing the new fields)', async () => {
+    const q = memoryPersistence();
+    const v1 = { ...structuredClone(st().current!), id: 'old-one', updatedAt: 9e12 } as Partial<Design>;
+    delete v1.logo;
+    delete v1.customFont;
+    v1.content = { title: 'From v1' } as Design['content'];
+    await q.saveDesign(v1 as Design);
+    await st().init(q, true);
+    expect(st().current!.id).toBe('old-one');
+    expect(st().current!.logo).toBeNull();
+    expect(st().current!.content.items).toBe('');
+    expect(st().current!.content.title).toBe('From v1');
+  });
 });
+

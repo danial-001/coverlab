@@ -25,13 +25,19 @@ describe('sceneToSvg', () => {
     expect(svg).toMatch(/^<svg [^>]*width="1080" height="1350" viewBox="0 0 1080 1350"/);
   });
 
-  it('embeds only the fonts the scene uses', () => {
+  it('embeds only the fonts, and character-set files, the scene uses', () => {
     const scene = buildScene(makeDesign(), m);
+    const asked: string[] = [];
     const svg = sceneToSvg(scene, {
-      embeddedFonts: { 'space-grotesk-700': 'AAAA', 'inter-400': 'BBBB', 'inter-600': 'CCCC', 'fraunces-600': 'ZZZZ' },
+      embedFonts: (face) => {
+        asked.push(face);
+        return [{ base64: `DATA-${face}`, unicodeRange: 'U+0000-00FF', format: 'woff' }];
+      },
     });
     expect(svg).toContain("font-family:'CL Space Grotesk 700'");
-    expect(svg).not.toContain('ZZZZ');
+    expect(svg).toContain('unicode-range:U+0000-00FF');
+    expect(asked).not.toContain('fraunces-600');
+    expect(svg).not.toContain('DATA-fraunces-600');
   });
 
   it('renders a gradient background for the Signal theme', () => {
@@ -64,6 +70,8 @@ describe('export naming and dimensions', () => {
     expect(exportFilename(d, 'png', 1)).toBe('coverlab-project-1-of-50-coverlab-1200x630.png');
     expect(exportFilename(d, 'png', 2)).toBe('coverlab-project-1-of-50-coverlab-1200x630@2x.png');
     expect(exportFilename(d, 'svg', 2)).toBe('coverlab-project-1-of-50-coverlab-1200x630.svg');
+    expect(exportFilename(d, 'jpeg', 1)).toBe('coverlab-project-1-of-50-coverlab-1200x630.jpg');
+    expect(exportFilename(d, 'webp', 2, 'square')).toBe('coverlab-project-1-of-50-coverlab-1080x1080@2x.webp');
   });
 
   it('computes exact pixel sizes', () => {

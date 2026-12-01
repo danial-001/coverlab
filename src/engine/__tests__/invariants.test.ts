@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FONT_PAIR_IDS } from '../../data/fonts';
 import { SAMPLES } from '../../data/samples';
-import { LAYOUT_IDS } from '../design';
+import { EMPTY_CONTENT, LAYOUT_IDS } from '../design';
 import { buildScene } from '../layouts';
 import { SIZE_IDS } from '../sizes';
 import type { SceneText } from '../scene';
@@ -22,9 +22,35 @@ const STRESS = {
   code: Array.from({ length: 24 }, (_, i) => `const value${i} = compute(${i}, options);`).join('\n'),
   number: '1,234,567,890',
   numberLabel: 'a label that is much longer than a label should ever be in a big number card',
+  tags: Array.from({ length: 14 }, (_, i) => `Tag number ${i}`).join(', '),
+  leftLabel: 'A first label that is far too long for a panel',
+  left: 'The first side keeps going with many more words than a comparison panel could ever hold at a readable size, repeated. '.repeat(3),
+  rightLabel: 'Second',
+  right: 'Short.',
+  items: Array.from({ length: 9 }, (_, i) => `Checklist item ${i} with a fairly long description that wraps onto more lines`).join('\n'),
+  stats: Array.from({ length: 6 }, (_, i) => `${i}00,000,000 | a long stat label that needs several lines to show`).join('\n'),
 };
 
-const contents = [...SAMPLES.map((s) => s.content), STRESS];
+/** Latin Extended, Cyrillic, Greek, and Vietnamese text, plus characters no bundled font has. */
+const UNICODE = {
+  ...EMPTY_CONTENT,
+  eyebrow: 'Łódź · Привет · Ελλάδα',
+  title: 'Größenänderung ohne Überlauf — Тест на кириллице',
+  subtitle: 'Tiếng Việt có dấu và ελληνικά γράμματα',
+  author: 'Zoë Ørsted',
+  code: 'const naïve = "ça va";',
+  number: '№ 42',
+  numberLabel: 'дизайн',
+  tags: 'Ünïcödé, Кириллица, Ελληνικά',
+  leftLabel: 'Før',
+  left: 'Ärger mit Größen',
+  rightLabel: 'Après',
+  right: 'Ça marche',
+  items: 'Première\nВторой\nΤρίτο',
+  stats: '42 | ключей\n7 | κλειδιά',
+};
+
+const contents = [...SAMPLES.map((s) => s.content), { ...EMPTY_CONTENT, ...STRESS }, UNICODE];
 
 describe('invariant: text is never silently clipped', () => {
   for (const layoutId of LAYOUT_IDS) {
@@ -58,7 +84,7 @@ describe('invariant: text is never silently clipped', () => {
     }
   }
 
-  it('the four samples render without fit warnings at their own size', () => {
+  it('every sample renders without fit warnings at its own size', () => {
     for (const s of SAMPLES) {
       const scene = buildScene({ ...s, id: 's', createdAt: 0, updatedAt: 0 }, m);
       const fitWarnings = scene.warnings.filter((w) => w.severity === 'warning');

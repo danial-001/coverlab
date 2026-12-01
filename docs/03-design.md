@@ -95,3 +95,20 @@ Code blocks always use JetBrains Mono 400. All fonts are SIL Open Font Licence, 
 - **Announcements:** an `aria-live="polite"` region announces warning count changes and export completion.
 - **Preview semantics:** the card SVG has `role="img"` and an `aria-label` built from its text.
 - **Breakpoints:** ≥ 1200 full three-column; 768–1199 the left rail collapses to icons; < 768 preview-only.
+
+## v1.1 additions
+
+**Layouts.**
+
+| Layout | Composition | Fitting rule |
+|---|---|---|
+| Project card | Series (accent) and progress text on one row, a thin progress bar, name and one-liner, tag chips above the footer | Chips share one size and wrap into at most 1 / 2 / 3 rows (landscape / square / portrait) |
+| Before / after | Title, then two panels side by side (landscape) or stacked; the second panel has an accent outline | Both sides are fitted, then refitted at the smaller size so they match |
+| Checklist | Eyebrow and title, then items with accent check marks | One size for all items; at most 2 lines each; 4 / 6 / 7 items |
+| Stat grid | Eyebrow and title, then up to 4 cells, each with a short accent bar, value and label | Values share one size, labels share one size; 1 row in landscape, 2×2 otherwise |
+
+**Themes.** Every theme now has a partner with the opposite light/dark mode: Ink ↔ Paper, Signal ↔ Sunrise, Forest ↔ Mint, Carbon ↔ Mono. A text button next to "Theme" switches to the partner. New theme colours were chosen to pass 4.5:1 for text, muted text and accent on both background and panel.
+
+**Logo.** It sits at the right end of the footer, on the author line's centre, at most 44 px tall and 200 px wide (scaled). Centred layouts put it under the author. It never gets a background.
+
+**Panels.** Brand kit, Share and Export are popovers on the right of the top bar, in the same visual language as v1: 12 px radius, hairline border, one dark primary button. Export has three modes as a segmented control (This size, All sizes, Carousel). Notes about file size show after export, and the panel stays open so they can be read.

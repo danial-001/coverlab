@@ -13,14 +13,19 @@ export type Theme = {
   accent: string;
   /** Code panel fill. */
   panel: string;
+  mode: 'light' | 'dark';
+  /** The light/dark counterpart used by the theme mode toggle. */
+  partner: ThemeId;
 };
 
-export type ThemeId = 'ink' | 'paper' | 'signal' | 'forest' | 'mono';
-export const THEME_IDS: ThemeId[] = ['ink', 'paper', 'signal', 'forest', 'mono'];
+export type ThemeId = 'ink' | 'paper' | 'signal' | 'sunrise' | 'forest' | 'mint' | 'carbon' | 'mono';
+export const THEME_IDS: ThemeId[] = ['ink', 'paper', 'signal', 'sunrise', 'forest', 'mint', 'carbon', 'mono'];
 
 export const THEMES: Record<ThemeId, Theme> = {
   ink: {
     id: 'ink',
+    mode: 'dark',
+    partner: 'paper',
     name: 'Ink',
     background: '#0F1222',
     backgroundSamples: ['#0F1222'],
@@ -31,6 +36,8 @@ export const THEMES: Record<ThemeId, Theme> = {
   },
   paper: {
     id: 'paper',
+    mode: 'light',
+    partner: 'ink',
     name: 'Paper',
     background: '#F3EEE3',
     backgroundSamples: ['#F3EEE3'],
@@ -41,6 +48,8 @@ export const THEMES: Record<ThemeId, Theme> = {
   },
   signal: {
     id: 'signal',
+    mode: 'dark',
+    partner: 'sunrise',
     name: 'Signal',
     background: {
       type: 'linear',
@@ -58,6 +67,8 @@ export const THEMES: Record<ThemeId, Theme> = {
   },
   forest: {
     id: 'forest',
+    mode: 'dark',
+    partner: 'mint',
     name: 'Forest',
     background: '#0E2A22',
     backgroundSamples: ['#0E2A22'],
@@ -68,6 +79,8 @@ export const THEMES: Record<ThemeId, Theme> = {
   },
   mono: {
     id: 'mono',
+    mode: 'light',
+    partner: 'carbon',
     name: 'Mono',
     background: '#FFFFFF',
     backgroundSamples: ['#FFFFFF'],
@@ -75,5 +88,48 @@ export const THEMES: Record<ThemeId, Theme> = {
     muted: '#454545',
     accent: '#0A0A0A',
     panel: '#F0F0F0',
+  },
+  sunrise: {
+    id: 'sunrise',
+    mode: 'light',
+    partner: 'signal',
+    name: 'Sunrise',
+    background: {
+      type: 'linear',
+      angle: 135,
+      stops: [
+        { offset: 0, color: '#FFE4D1' },
+        { offset: 1, color: '#FFD0E4' },
+      ],
+    },
+    backgroundSamples: ['#FFE4D1', '#FFD0E4'],
+    text: '#2A1030',
+    muted: '#5B3A5E',
+    accent: '#A8204F',
+    panel: '#FFF3EA',
+  },
+  mint: {
+    id: 'mint',
+    mode: 'light',
+    partner: 'forest',
+    name: 'Mint',
+    background: '#E8F3EC',
+    backgroundSamples: ['#E8F3EC'],
+    text: '#0E2A22',
+    muted: '#3B5C50',
+    accent: '#0B6B40',
+    panel: '#D5E8DC',
+  },
+  carbon: {
+    id: 'carbon',
+    mode: 'dark',
+    partner: 'mono',
+    name: 'Carbon',
+    background: '#111214',
+    backgroundSamples: ['#111214'],
+    text: '#F2F2F0',
+    muted: '#A8A8A6',
+    accent: '#F2F2F0',
+    panel: '#202227',
   },
 };

@@ -1,6 +1,9 @@
-import { EMPTY_CONTENT, type Design } from '../engine/design';
+import { EMPTY_CONTENT, type Design } from '../engine/design.js';
 
-type SampleInput = Omit<Design, 'id' | 'createdAt' | 'updatedAt' | 'content' | 'image' | 'accent' | 'typeScale'> & {
+type SampleInput = Omit<
+  Design,
+  'id' | 'createdAt' | 'updatedAt' | 'content' | 'image' | 'accent' | 'typeScale' | 'customFont' | 'logo'
+> & {
   content: Partial<Design['content']>;
   typeScale?: Design['typeScale'];
 };
@@ -11,7 +14,9 @@ function sample(input: SampleInput): Omit<Design, 'id' | 'createdAt' | 'updatedA
   return {
     ...input,
     accent: null,
+    customFont: null,
     image: null,
+    logo: null,
     typeScale: input.typeScale ?? DEFAULT_SCALE,
     content: { ...EMPTY_CONTENT, ...input.content },
   };
@@ -69,6 +74,62 @@ export const SAMPLES = [
     content: {
       title: 'Make every project demonstrate one engineering decision a reviewer can inspect in under a minute.',
       author: '50 Projects Challenge playbook',
+    },
+  }),
+  sample({
+    name: 'Project card: CoverLab',
+    layoutId: 'project',
+    sizeId: 'portrait',
+    themeId: 'ink',
+    fontPairId: 'grotesk',
+    content: {
+      eyebrow: '50 Projects Challenge',
+      number: '01/50',
+      title: 'CoverLab',
+      subtitle: 'Cover images that survive every aspect ratio.',
+      tags: 'Creative, React, TypeScript, opentype.js',
+      author: 'Danial Wajahat',
+    },
+  }),
+  sample({
+    name: 'Before / after',
+    layoutId: 'compare',
+    sizeId: 'og',
+    themeId: 'paper',
+    fontPairId: 'editorial',
+    content: {
+      title: 'Resizing a cover image',
+      leftLabel: 'Before',
+      left: 'Title clipped at 4:5, found after posting.',
+      rightLabel: 'After',
+      right: 'Title reflows, or a warning names the field and the fix.',
+      author: 'CoverLab',
+    },
+  }),
+  sample({
+    name: 'Launch checklist',
+    layoutId: 'checklist',
+    sizeId: 'square',
+    themeId: 'mint',
+    fontPairId: 'technical',
+    content: {
+      eyebrow: 'Definition of done',
+      title: 'Before a project ships',
+      items: 'Product doc approved\nCore behaviour tested\nDeployed with a live URL\nREADME explains one decision',
+      author: 'Danial Wajahat',
+    },
+  }),
+  sample({
+    name: 'Stat grid',
+    layoutId: 'stats',
+    sizeId: 'og',
+    themeId: 'carbon',
+    fontPairId: 'grotesk',
+    content: {
+      eyebrow: 'CoverLab v1.1',
+      title: 'What ships in the box',
+      stats: '10 | layouts\n4 | sizes\n8 | themes\n5 | export formats',
+      author: 'Danial Wajahat',
     },
   }),
 ];

@@ -1,11 +1,11 @@
-import { CODE_FACE, type FaceId, type FontPair } from '../data/fonts';
-import type { Theme } from '../data/themes';
-import { worstContrast } from './contrast';
-import type { Design, Field } from './design';
-import type { Measurer } from './measure';
-import type { BlockReport, Rect, SceneNode, SceneText, Warning } from './scene';
-import type { Size } from './sizes';
-import { wrapText } from './wrap';
+import { CODE_FACE, type FaceId, type FontPair } from '../data/fonts.js';
+import type { Theme } from '../data/themes.js';
+import { worstContrast } from './contrast.js';
+import type { Design, Field } from './design.js';
+import type { Measurer } from './measure.js';
+import type { BlockReport, Rect, SceneNode, SceneText, Warning } from './scene.js';
+import type { Size } from './sizes.js';
+import { wrapText } from './wrap.js';
 
 export type Role =
   | 'eyebrow'
@@ -16,7 +16,12 @@ export type Role =
   | 'subtitle'
   | 'number'
   | 'numberLabel'
-  | 'code';
+  | 'code'
+  | 'chip'
+  | 'compareBody'
+  | 'listItem'
+  | 'statNumber'
+  | 'statLabel';
 
 type FaceKind = 'display' | 'body' | 'label' | 'code';
 
@@ -31,6 +36,11 @@ export const ROLES: Record<Role, { face: FaceKind; step: number; min: number; lh
   number: { face: 'display', step: 7, min: 64, lh: 1.0 },
   numberLabel: { face: 'body', step: 2, min: 20, lh: 1.25 },
   code: { face: 'code', step: 0, min: 14, lh: 1.5 },
+  chip: { face: 'label', step: 0, min: 14, lh: 1.2 },
+  compareBody: { face: 'body', step: 2, min: 20, lh: 1.3 },
+  listItem: { face: 'body', step: 2, min: 20, lh: 1.3 },
+  statNumber: { face: 'display', step: 5, min: 40, lh: 1.0 },
+  statLabel: { face: 'body', step: 1, min: 18, lh: 1.25 },
 };
 
 /** Fraction of the region width text may use, leaving room for renderer differences (ADR 002). */
@@ -47,13 +57,19 @@ export type BlockSpec = {
   gapBefore: number;
   color: string;
   prefix?: string;
+  /** Text to use instead of the field's content (e.g. one cell of the stat grid). */
+  text?: string;
+  /** Caps the preferred size, so sibling blocks can share one size. */
+  maxSize?: number;
 };
 
 export type StackSpec = {
   rect: Rect;
-  align: 'start' | 'middle';
+  align: 'start' | 'middle' | 'end';
   vAlign: 'start' | 'center' | 'end';
   blocks: BlockSpec[];
+  /** Colours behind this stack, for the contrast check; defaults to the theme background. */
+  background?: string[];
 };
 
 export type FitContext = {
@@ -92,7 +108,7 @@ type Working = {
   lh: number;
 };
 
-function faceFor(kind: FaceKind, pair: FontPair): FaceId {
+export function faceFor(kind: FaceKind, pair: FontPair): FaceId {
   if (kind === 'code') return CODE_FACE;
   return pair[kind];
 }
@@ -116,7 +132,7 @@ export function fitStack(ctx: FitContext, spec: StackSpec): StackResult {
   const working: Working[] = [];
 
   for (const block of spec.blocks) {
-    const raw = ctx.design.content[block.field] ?? '';
+    const raw = block.text ?? ctx.design.content[block.field] ?? '';
     if (raw.trim().length === 0) continue;
     const role = ROLES[block.role];
     const isLabel = role.face === 'label';
@@ -127,19 +143,22 @@ export function fitStack(ctx: FitContext, spec: StackSpec): StackResult {
 
     const face = faceFor(role.face, pair);
     const tracking = isLabel ? pair.labelTracking : 0;
-    const pref = preferredSize(ctx, block.role);
+    const pref = Math.min(preferredSize(ctx, block.role), block.maxSize ?? Infinity);
     const min = role.min * k;
     const floor = Math.min(min, pref);
     const isCode = role.face === 'code';
     const maxWidth = (isCode ? spec.rect.w - 2 * codePadding(ctx) : spec.rect.w) * WIDTH_SAFETY;
 
-    if (pref < min - 0.01) {
+    const missing = measurer.missing(text, face);
+    if (missing.length > 0) warnings.push(missingGlyphWarning(block.field, block.label, missing));
+
+    if (preferredSize(ctx, block.role) < min - 0.01) {
       warnings.push({
         id: `below-min:${block.field}`,
         field: block.field,
         kind: 'below-min',
         severity: 'warning',
-        message: `${block.label} is ${Math.round(pref)}px; the readable minimum at this size is ${Math.round(min)}px.`,
+        message: `${block.label} is ${Math.round(preferredSize(ctx, block.role))}px; the readable minimum at this size is ${Math.round(min)}px.`,
         fix: 'Increase the base size in Type scale.',
       });
     }
@@ -255,19 +274,9 @@ export function fitStack(ctx: FitContext, spec: StackSpec): StackResult {
     }
     nodes.push(node);
 
-    const bg = w.isCode ? [theme.panel] : theme.backgroundSamples;
-    const ratio = worstContrast(w.spec.color, bg);
-    const required = w.size >= 48 * k ? 3 : 4.5;
-    if (ratio < required) {
-      warnings.push({
-        id: `contrast:${w.spec.field}`,
-        field: w.spec.field,
-        kind: 'contrast',
-        severity: 'warning',
-        message: `${w.spec.label} has a contrast ratio of ${ratio.toFixed(1)}:1 against the background; it needs at least ${required}:1.`,
-        fix: 'Pick a different accent colour or theme.',
-      });
-    }
+    const bg = w.isCode ? [theme.panel] : (spec.background ?? theme.backgroundSamples);
+    const contrast = contrastWarning(ctx, w.spec.field, w.spec.label, w.spec.color, w.size, bg);
+    if (contrast) warnings.push(contrast);
 
     const blockWarn = warnings.some((x) => x.field === w.spec.field && x.kind !== 'contrast' && x.kind !== 'below-min');
     reports.push({
@@ -331,8 +340,8 @@ function placeBlock(ctx: FitContext, spec: StackSpec, w: Working, top: number): 
   const glyphBox = (ascender - descender) * w.size;
   const inset = w.isCode ? codePadding(ctx) : 0;
   const x0 = spec.rect.x + inset;
-  const anchor = spec.align === 'middle' && !w.isCode ? 'middle' : 'start';
-  const x = anchor === 'middle' ? spec.rect.x + spec.rect.w / 2 : x0;
+  const anchor = w.isCode ? 'start' : spec.align;
+  const x = anchor === 'middle' ? spec.rect.x + spec.rect.w / 2 : anchor === 'end' ? spec.rect.x + spec.rect.w : x0;
 
   const lines = w.lines.map((text, i) => ({
     text,
@@ -340,7 +349,7 @@ function placeBlock(ctx: FitContext, spec: StackSpec, w: Working, top: number): 
     y: top + inset + i * lineBox + (lineBox - glyphBox) / 2 + ascender * w.size,
   }));
   const widest = Math.max(0, ...w.lines.map((l) => ctx.measurer.width(l, w.face, w.size, w.tracking)));
-  const bx = anchor === 'middle' ? x - widest / 2 : x0;
+  const bx = anchor === 'middle' ? x - widest / 2 : anchor === 'end' ? x - widest : x0;
   return {
     kind: 'text',
     field: w.spec.field,
@@ -366,3 +375,39 @@ function charsToCut(measurer: Measurer, w: Working): number {
 function truncate(s: string, n: number): string {
   return s.length > n ? `${s.slice(0, n - 1)}…` : s;
 }
+
+export function missingGlyphWarning(field: Field, label: string, chars: string[]): Warning {
+  const shown = chars.slice(0, 6).map((c) => `“${c}”`).join(' ');
+  return {
+    id: `missing-glyph:${field}`,
+    field,
+    kind: 'missing-glyph',
+    severity: 'warning',
+    message: `${label} uses characters this font cannot draw: ${shown}${chars.length > 6 ? ' …' : ''}`,
+    fix: 'Pick another font pairing, or replace those characters.',
+  };
+}
+
+/** WCAG check: 4.5:1 for normal text, 3:1 for large text (≥ 48px on the reference card). */
+export function contrastWarning(
+  ctx: FitContext,
+  field: Field,
+  label: string,
+  color: string,
+  size: number,
+  background: string[],
+): Warning | null {
+  const ratio = worstContrast(color, background);
+  const required = size >= 48 * ctx.k ? 3 : 4.5;
+  if (ratio >= required) return null;
+  return {
+    id: `contrast:${field}`,
+    field,
+    kind: 'contrast',
+    severity: 'warning',
+    message: `${label} has a contrast ratio of ${ratio.toFixed(1)}:1 against its background; it needs at least ${required}:1.`,
+    fix: 'Pick a different accent colour or theme.',
+  };
+}
+
+export { nextSmaller };

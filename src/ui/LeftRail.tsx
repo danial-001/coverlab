@@ -1,12 +1,16 @@
 import { Copy, Plus, Trash2 } from 'lucide-react';
-import { memo, useMemo, useState } from 'react';
+import * as Popover from '@radix-ui/react-popover';
+import { memo, useMemo, useRef, useState } from 'react';
+import { SAMPLES } from '../data/samples';
+import { download } from '../render/export';
+import { createBackup, restoreBackup } from '../store/backup';
 import { LAYOUT_IDS, LAYOUT_NAMES, type Design, type LayoutId } from '../engine/design';
 import { buildScene } from '../engine/layouts';
 import { SIZES } from '../engine/sizes';
 import { sceneToSvg } from '../render/svg';
 import { useEditor } from '../store/editor';
 import { RadioGroup } from './RadioGroup';
-import { useUi } from './state';
+import { usePictureHrefs, useUi } from './state';
 
 export function LeftRail() {
   const current = useEditor((s) => s.current);
@@ -52,13 +56,14 @@ function LayoutPicker({ design }: { design: Design }) {
 /** A live thumbnail: the user's own design rendered in another layout. */
 const LayoutThumb = memo(function LayoutThumb({ design, layoutId }: { design: Design; layoutId: LayoutId }) {
   const fonts = useUi((s) => s.fonts);
-  const imageUrls = useEditor((s) => s.imageUrls);
-  const href = design.image ? imageUrls[design.image.blobId] : null;
+  const version = useUi((s) => s.fontsVersion);
+  const { imageHref, logoHref } = usePictureHrefs(design);
   const svg = useMemo(() => {
     if (!fonts) return '';
     const scene = buildScene({ ...design, layoutId }, fonts.measurer);
-    return sceneToSvg(scene, { imageHref: href, idPrefix: `t-${layoutId}` });
-  }, [design, layoutId, fonts, href]);
+    return sceneToSvg(scene, { imageHref, logoHref, idPrefix: `t-${layoutId}` });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [design, layoutId, fonts, imageHref, logoHref, version]);
   const s = SIZES[design.sizeId];
   return (
     <div
@@ -73,20 +78,14 @@ const LayoutThumb = memo(function LayoutThumb({ design, layoutId }: { design: De
 function DesignsList() {
   const designs = useEditor((s) => s.designs);
   const currentId = useEditor((s) => s.current?.id);
-  const { open, newDesign, duplicate, remove } = useEditor.getState();
+  const { open, duplicate, remove } = useEditor.getState();
   const [confirming, setConfirming] = useState<string | null>(null);
 
   return (
     <section className="flex-1 p-4">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">Designs</h2>
-        <button
-          type="button"
-          onClick={() => void newDesign()}
-          className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium hover:bg-paste"
-        >
-          <Plus size={14} aria-hidden="true" /> New
-        </button>
+        <NewMenu />
       </div>
       <ul className="space-y-1">
         {designs.map((d) => {
@@ -150,6 +149,113 @@ function DesignsList() {
         })}
       </ul>
       <p className="mt-4 text-[11px] leading-relaxed text-muted">Designs are saved in this browser only. Nothing is uploaded.</p>
+      <BackupControls />
     </section>
+  );
+}
+
+function NewMenu() {
+  const { newDesign } = useEditor.getState();
+  const [open, setOpen] = useState(false);
+  const pick = (i?: number) => {
+    setOpen(false);
+    void newDesign(i);
+  };
+  return (
+    <Popover.Root open={open} onOpenChange={setOpen}>
+      <Popover.Trigger asChild>
+        <button type="button" className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium hover:bg-paste">
+          <Plus size={14} aria-hidden="true" /> New
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content align="start" sideOffset={6} className="z-50 w-64 rounded-lg border border-hair bg-panel p-1 shadow-xl" aria-label="New design">
+          <button type="button" onClick={() => pick()} className="w-full rounded px-2.5 py-1.5 text-left text-sm hover:bg-paste">
+            Blank design
+          </button>
+          <p className="px-2.5 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-muted">From a template</p>
+          {SAMPLES.map((s, i) => (
+            <button key={s.name} type="button" onClick={() => pick(i)} className="w-full rounded px-2.5 py-1.5 text-left text-sm hover:bg-paste">
+              <span className="block truncate">{s.name}</span>
+              <span className="block font-mono text-[11px] text-muted">
+                {LAYOUT_NAMES[s.layoutId]} · {SIZES[s.sizeId].ratioLabel}
+              </span>
+            </button>
+          ))}
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
+function BackupControls() {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [status, setStatus] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function backup() {
+    setBusy(true);
+    try {
+      const blob = await createBackup();
+      download(blob, `coverlab-backup-${new Date().toISOString().slice(0, 10)}.json`);
+      setStatus({ kind: 'ok', text: 'Backup downloaded.' });
+    } catch (e) {
+      setStatus({ kind: 'error', text: `Backup failed: ${(e as Error).message}` });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function restore(file: File) {
+    setBusy(true);
+    try {
+      const r = await restoreBackup(file, async (id, buf, format) => {
+        const fonts = useUi.getState().fonts;
+        if (fonts) await fonts.addCustom(id, buf, format);
+      });
+      useUi.getState().bumpFonts();
+      if (typeof r === 'string') setStatus({ kind: 'error', text: r });
+      else
+        setStatus({
+          kind: 'ok',
+          text:
+            `Restored ${r.designs} design${r.designs === 1 ? '' : 's'}` +
+            (r.fonts ? `, ${r.fonts} font${r.fonts === 1 ? '' : 's'}` : '') +
+            (r.brandKitRestored ? ', and the brand kit' : '') +
+            (r.skipped ? ` (${r.skipped} skipped)` : '') +
+            '.',
+        });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-2">
+      <input
+        ref={inputRef}
+        type="file"
+        accept="application/json,.json"
+        className="sr-only"
+        aria-label="Restore from backup file"
+        data-testid="restore-input"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = '';
+          if (file) void restore(file);
+        }}
+      />
+      <button type="button" disabled={busy} onClick={() => void backup()} className="rounded border border-hair px-2 py-1 text-[11px] hover:border-muted disabled:opacity-50">
+        Back up all
+      </button>
+      <button type="button" disabled={busy} onClick={() => inputRef.current?.click()} className="rounded border border-hair px-2 py-1 text-[11px] hover:border-muted disabled:opacity-50">
+        Restore…
+      </button>
+      {status && (
+        <p role={status.kind === 'error' ? 'alert' : 'status'} className={`w-full text-[11px] ${status.kind === 'error' ? 'text-err' : 'text-ok-fg'}`}>
+          {status.text}
+        </p>
+      )}
+    </div>
   );
 }

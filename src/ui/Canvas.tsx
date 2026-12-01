@@ -3,11 +3,10 @@ import type { Scene } from '../engine/scene';
 import { SIZES } from '../engine/sizes';
 import { sceneToSvg } from '../render/svg';
 import { useEditor } from '../store/editor';
-import { useScene, useUi } from './state';
+import { usePictureHrefs, useScene, useUi } from './state';
 
 export function Canvas() {
   const current = useEditor((s) => s.current);
-  const imageUrls = useEditor((s) => s.imageUrls);
   const showGuides = useEditor((s) => s.showGuides);
   const fontError = useUi((s) => s.fontError);
   const scene = useScene(current);
@@ -28,8 +27,11 @@ export function Canvas() {
   const ratio = size.width / size.height;
   const cardWidth = Math.max(160, Math.min(board.w - 48, (board.h - 72) * ratio));
 
-  const imageHref = current?.image ? (imageUrls[current.image.blobId] ?? null) : null;
-  const svg = useMemo(() => (scene ? sceneToSvg(scene, { imageHref, idPrefix: 'pv' }) : ''), [scene, imageHref]);
+  const { imageHref, logoHref } = usePictureHrefs(current);
+  const svg = useMemo(
+    () => (scene ? sceneToSvg(scene, { imageHref, logoHref, idPrefix: 'pv' }) : ''),
+    [scene, imageHref, logoHref],
+  );
 
   useWarningAnnouncements(scene);
 
@@ -142,9 +144,9 @@ function Guides({ scene }: { scene: Scene }) {
       {showCrop && (
         <rect x={0} y={(H - cropH) / 2} width={W} height={cropH} fill="none" stroke="#FF3DCB" strokeWidth={stroke * 1.5} strokeDasharray={`${stroke * 2} ${stroke * 3}`} />
       )}
-      {scene.blocks.map((b) => (
+      {scene.blocks.map((b, i) => (
         <rect
-          key={b.field}
+          key={`${b.field}-${i}`}
           x={b.bounds.x}
           y={b.bounds.y}
           width={Math.max(b.bounds.w, 1)}

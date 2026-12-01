@@ -1,13 +1,19 @@
 import { create } from 'zustand';
 import { SAMPLES } from '../data/samples';
-import { EMPTY_CONTENT, type Design, type Field } from '../engine/design';
+import { EMPTY_CONTENT, type BrandKit, type Design, type DesignLogo, type Field } from '../engine/design';
+import { applyBrandKit, DEFAULT_BRAND_KIT, normalizeBrandKit, normalizeDesign } from '../engine/schema';
+import type { FontFormat, InspectedFont } from '../render/fonts';
 import type { Persistence } from './persistence';
 
 export const MAX_HISTORY = 100;
 export const COALESCE_MS = 800;
 export const SAVE_DEBOUNCE_MS = 400;
 export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+export const MAX_LOGO_BYTES = 2 * 1024 * 1024;
 export const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
+export const LOGO_TYPES = [...IMAGE_TYPES, 'image/svg+xml'];
+
+export type CustomFontInfo = { id: string; name: string; format: FontFormat };
 
 type EditorState = {
   ready: boolean;
@@ -17,8 +23,11 @@ type EditorState = {
   current: Design | null;
   past: Design[];
   future: Design[];
+  /** Object URLs for stored pictures (design images and logos), by blob id. */
   imageUrls: Record<string, string>;
   showGuides: boolean;
+  brandKit: BrandKit;
+  customFonts: CustomFontInfo[];
 };
 
 type EditorActions = {
@@ -30,12 +39,25 @@ type EditorActions = {
   redo(): void;
   open(id: string): Promise<void>;
   newDesign(sampleIndex?: number): Promise<void>;
+  addDesign(design: Design): Promise<void>;
   duplicate(id: string): Promise<void>;
   remove(id: string): Promise<void>;
   setImage(file: File): Promise<string | null>;
   clearImage(): void;
-  getImageBlob(): Promise<Blob | null>;
+  setLogo(file: File): Promise<string | null>;
+  clearLogo(): void;
+  getBlob(blobId: string | undefined): Promise<Blob | null>;
+  /** Saves a picture and returns its blob id. */
+  storePicture(blob: Blob): Promise<string>;
+  getImageBlob(design?: Design | null): Promise<Blob | null>;
+  getLogoBlob(design?: Design | null): Promise<Blob | null>;
   toggleGuides(): void;
+  setBrandKit(patch: Partial<BrandKit>): Promise<void>;
+  setBrandKitLogo(file: File): Promise<string | null>;
+  applyBrandKitToCurrent(): void;
+  addFont(font: InspectedFont): Promise<CustomFontInfo>;
+  removeFont(id: string): Promise<void>;
+  getFontBuffer(id: string): Promise<ArrayBuffer | null>;
 };
 
 export type EditorStore = EditorState & EditorActions;
@@ -85,17 +107,52 @@ function blankDesign(now: number): Design {
   };
 }
 
+async function readImage(file: File, types: string[], maxBytes: number): Promise<{ width: number; height: number } | string> {
+  if (!types.includes(file.type)) return types.includes('image/svg+xml') ? 'Use a PNG, JPEG, WebP, or SVG image.' : 'Use a PNG, JPEG, or WebP image.';
+  if (file.size > maxBytes) return `That image is larger than ${Math.round(maxBytes / 1024 / 1024)} MB.`;
+  try {
+    if (file.type === 'image/svg+xml') {
+      // createImageBitmap does not accept SVG everywhere; decode through an <img>.
+      const url = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        if (!img.naturalWidth || !img.naturalHeight) return 'That SVG has no size. Add width and height to it.';
+        return { width: img.naturalWidth, height: img.naturalHeight };
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+    const bmp = await createImageBitmap(file);
+    const size = { width: bmp.width, height: bmp.height };
+    bmp.close();
+    return size;
+  } catch {
+    return 'That file could not be read as an image.';
+  }
+}
+
 export const useEditor = create<EditorStore>((set, get) => {
-  async function loadImageUrl(design: Design | null) {
-    if (!design?.image || !persistence) return;
-    const { blobId } = design.image;
-    if (get().imageUrls[blobId]) return;
+  async function loadUrl(blobId: string | undefined) {
+    if (!blobId || !persistence || get().imageUrls[blobId]) return;
     const blob = await persistence.getImage(blobId);
     if (blob) set((s) => ({ imageUrls: { ...s.imageUrls, [blobId]: URL.createObjectURL(blob) } }));
+  }
+  async function loadPictures(design: Design | null) {
+    await Promise.all([loadUrl(design?.image?.blobId), loadUrl(design?.logo?.blobId)]);
   }
 
   function replace(design: Design) {
     set((s) => ({ designs: s.designs.map((d) => (d.id === design.id ? design : d)) }));
+  }
+
+  async function storeLogo(file: File): Promise<DesignLogo | string> {
+    const r = await readImage(file, LOGO_TYPES, MAX_LOGO_BYTES);
+    if (typeof r === 'string') return r;
+    const blobId = persistence ? await persistence.saveImage(file) : crypto.randomUUID();
+    set((s) => ({ imageUrls: { ...s.imageUrls, [blobId]: URL.createObjectURL(file) } }));
+    return { blobId, ...r };
   }
 
   return {
@@ -107,20 +164,28 @@ export const useEditor = create<EditorStore>((set, get) => {
     future: [],
     imageUrls: {},
     showGuides: false,
+    brandKit: { ...DEFAULT_BRAND_KIT },
+    customFonts: [],
 
     async init(p, storageOk) {
       persistence = p;
-      let designs = await p.loadDesigns();
+      const now = Date.now();
+      const raw = await p.loadDesigns();
+      // Older versions saved fewer fields; normalizing fills them in.
+      let designs = raw
+        .map((r) => normalizeDesign(r, { newId: () => crypto.randomUUID(), now }))
+        .filter((d): d is Design => d !== null);
       if (designs.length === 0) {
-        const now = Date.now();
         // Newest first: the launch sample ends up on top.
         designs = SAMPLES.map((_, i) => fromSample(i, now - i));
         await Promise.all(designs.map((d) => p.saveDesign(d)));
       }
       designs.sort((a, b) => b.updatedAt - a.updatedAt);
+      const brandKit = normalizeBrandKit(await p.getSetting('brandKit'));
+      const customFonts = (await p.loadFonts()).map(({ id, name, format }) => ({ id, name, format }));
       const current = designs[0] ?? null;
-      set({ ready: true, storageOk, designs, current, past: [], future: [] });
-      await loadImageUrl(current);
+      set({ ready: true, storageOk, designs, current, past: [], future: [], brandKit, customFonts });
+      await Promise.all([loadPictures(current), loadUrl(brandKit.logo?.blobId)]);
     },
 
     update(recipe, coalesceKey) {
@@ -173,15 +238,22 @@ export const useEditor = create<EditorStore>((set, get) => {
       if (!design) return;
       lastKey = null;
       set({ current: design, past: [], future: [] });
-      await loadImageUrl(design);
+      await loadPictures(design);
     },
 
     async newDesign(sampleIndex) {
       const now = Date.now();
-      const design = sampleIndex === undefined ? blankDesign(now) : fromSample(sampleIndex, now);
+      let design = sampleIndex === undefined ? blankDesign(now) : fromSample(sampleIndex, now);
+      const kit = get().brandKit;
+      if (kit.applyToNew) design = applyBrandKit(design, kit);
+      await get().addDesign(design);
+    },
+
+    async addDesign(design) {
       set((s) => ({ designs: [design, ...s.designs], current: design, past: [], future: [] }));
       lastKey = null;
       await persistence?.saveDesign(design);
+      await loadPictures(design);
     },
 
     async duplicate(id) {
@@ -189,13 +261,11 @@ export const useEditor = create<EditorStore>((set, get) => {
       if (!src) return;
       const now = Date.now();
       const copy: Design = { ...structuredClone(src), id: crypto.randomUUID(), name: `${src.name} (copy)`, createdAt: now, updatedAt: now };
-      set((s) => ({ designs: [copy, ...s.designs], current: copy, past: [], future: [] }));
-      lastKey = null;
-      await persistence?.saveDesign(copy);
+      await get().addDesign(copy);
     },
 
     async remove(id) {
-      const { designs, current } = get();
+      const { designs, current, brandKit } = get();
       const target = designs.find((d) => d.id === id);
       if (!target) return;
       const rest = designs.filter((d) => d.id !== id);
@@ -203,9 +273,11 @@ export const useEditor = create<EditorStore>((set, get) => {
       if (t) clearTimeout(t);
       saveTimers.delete(id);
       await persistence?.deleteDesign(id);
-      // Delete the image only if no other design uses it (duplicates share blobs).
-      if (target.image && !rest.some((d) => d.image?.blobId === target.image!.blobId)) {
-        await persistence?.deleteImage(target.image.blobId);
+      // Delete pictures only if nothing else uses them (duplicates and the brand kit share blobs).
+      const inUse = (blobId: string) =>
+        rest.some((d) => d.image?.blobId === blobId || d.logo?.blobId === blobId) || brandKit.logo?.blobId === blobId;
+      for (const blobId of [target.image?.blobId, target.logo?.blobId]) {
+        if (blobId && !inUse(blobId)) await persistence?.deleteImage(blobId);
       }
       if (rest.length === 0) {
         set({ designs: [] });
@@ -217,21 +289,11 @@ export const useEditor = create<EditorStore>((set, get) => {
     },
 
     async setImage(file) {
-      if (!IMAGE_TYPES.includes(file.type)) return 'Use a PNG, JPEG, or WebP image.';
-      if (file.size > MAX_IMAGE_BYTES) return 'That image is larger than 8 MB.';
-      let width: number;
-      let height: number;
-      try {
-        const bmp = await createImageBitmap(file);
-        width = bmp.width;
-        height = bmp.height;
-        bmp.close();
-      } catch {
-        return 'That file could not be read as an image.';
-      }
+      const r = await readImage(file, IMAGE_TYPES, MAX_IMAGE_BYTES);
+      if (typeof r === 'string') return r;
       const blobId = persistence ? await persistence.saveImage(file) : crypto.randomUUID();
       set((s) => ({ imageUrls: { ...s.imageUrls, [blobId]: URL.createObjectURL(file) } }));
-      get().update((d) => ({ ...d, image: { blobId, width, height, focalX: 0.5, focalY: 0.5 } }));
+      get().update((d) => ({ ...d, image: { blobId, ...r, focalX: 0.5, focalY: 0.5 } }));
       return null;
     },
 
@@ -239,17 +301,77 @@ export const useEditor = create<EditorStore>((set, get) => {
       get().update((d) => ({ ...d, image: null }));
     },
 
-    async getImageBlob() {
-      const img = get().current?.image;
-      if (!img) return null;
-      const fromDb = await persistence?.getImage(img.blobId);
+    async setLogo(file) {
+      const logo = await storeLogo(file);
+      if (typeof logo === 'string') return logo;
+      get().update((d) => ({ ...d, logo }));
+      return null;
+    },
+
+    clearLogo() {
+      get().update((d) => ({ ...d, logo: null }));
+    },
+
+    async getBlob(blobId) {
+      if (!blobId) return null;
+      const fromDb = await persistence?.getImage(blobId);
       if (fromDb) return fromDb;
-      const url = get().imageUrls[img.blobId];
+      const url = get().imageUrls[blobId];
       return url ? await (await fetch(url)).blob() : null;
+    },
+
+    async storePicture(blob) {
+      const blobId = persistence ? await persistence.saveImage(blob) : crypto.randomUUID();
+      set((s) => ({ imageUrls: { ...s.imageUrls, [blobId]: URL.createObjectURL(blob) } }));
+      return blobId;
+    },
+
+    getImageBlob(design) {
+      return get().getBlob((design === undefined ? get().current : design)?.image?.blobId);
+    },
+
+    getLogoBlob(design) {
+      return get().getBlob((design === undefined ? get().current : design)?.logo?.blobId);
     },
 
     toggleGuides() {
       set((s) => ({ showGuides: !s.showGuides }));
+    },
+
+    async setBrandKit(patch) {
+      const brandKit = { ...get().brandKit, ...patch };
+      set({ brandKit });
+      await persistence?.setSetting('brandKit', brandKit);
+    },
+
+    async setBrandKitLogo(file) {
+      const logo = await storeLogo(file);
+      if (typeof logo === 'string') return logo;
+      await get().setBrandKit({ logo });
+      return null;
+    },
+
+    applyBrandKitToCurrent() {
+      const kit = get().brandKit;
+      get().update((d) => applyBrandKit(d, kit));
+    },
+
+    async addFont(font) {
+      const info: CustomFontInfo = { id: crypto.randomUUID(), name: font.name, format: font.format };
+      await persistence?.saveFont({ ...info, blob: new Blob([font.buffer]) });
+      set((s) => ({ customFonts: [...s.customFonts, info] }));
+      return info;
+    },
+
+    async removeFont(id) {
+      await persistence?.deleteFont(id);
+      set((s) => ({ customFonts: s.customFonts.filter((f) => f.id !== id) }));
+      if (get().brandKit.customFont?.id === id) await get().setBrandKit({ customFont: null });
+    },
+
+    async getFontBuffer(id) {
+      const rec = (await persistence?.loadFonts())?.find((f) => f.id === id);
+      return rec ? await rec.blob.arrayBuffer() : null;
     },
   };
 });

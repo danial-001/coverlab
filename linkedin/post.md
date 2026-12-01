@@ -1,6 +1,6 @@
 # LinkedIn post — #50 CoverLab (Project 1 of 50)
 
-Status: **Draft** — awaiting Danial's approval
+Status: **Draft (v1.1)** — awaiting Danial's approval. Not posted.
 
 ## Post
 
@@ -10,19 +10,21 @@ Project 1 of 50: CoverLab 🎨
 
 You write a post, make a nice cover image at 1200×630, then need a square version for the feed and a portrait one for mobile. Resize it and the title overflows, gets cropped, or shrinks until nobody can read it. Usually you only notice after you've posted.
 
-CoverLab treats layouts as rules instead of fixed positions. A small text-fit engine measures the real font files, breaks lines itself, and shrinks text until it fits. If it can't fit at a readable size, it tells you exactly why: "Title needs 4 lines; this layout allows 3. Shorten it by about 29 characters."
+CoverLab treats layouts as rules instead of fixed positions. A small text-fit engine measures the real font files (advances, kerning, ligatures), breaks lines itself, and shrinks text until it fits. If it can't fit at a readable size, it tells you exactly why: "Title needs 4 lines; this layout allows 3. Shorten it by about 29 characters."
 
-The decision I'm happiest with: the preview, the SVG export and the PNG export all come from the same SVG. There's no second render path that can drift. The end-to-end tests compare the exported PNG with the on-screen preview pixel by pixel in Chrome's and Safari's engines, and they match.
+The decision I'm happiest with: one layout engine and one SVG serializer produce everything. That covers the preview, the PNG/JPEG/WebP/SVG exports, a ZIP of all four sizes, a carousel PDF, and an image API that renders the same card on the server. The tests check that they agree:
+→ exported PNG vs on-screen preview: ≤ 0.001% of pixels differ
+→ server-rendered PNG vs browser export: < 0.5% (anti-aliasing only)
 
 What's in it:
-→ 6 layouts, 4 sizes, live reflow when you switch
-→ Warnings for overflow, readability and contrast
-→ PNG and SVG export, no account, nothing leaves your browser
-→ 67 unit tests + 16 end-to-end runs in CI
+→ 10 layouts, 4 sizes, 8 themes in light/dark pairs
+→ Warnings for overflow, readability, contrast, and characters a font can't draw
+→ Brand kit, your own fonts, share links that never touch a server
+→ 127 unit tests + 38 end-to-end runs in Chrome's and Safari's engines
 
 It also made the cover image for this post.
 
-🔗 Live demo: https://coverlab-mu.vercel.app
+🔗 Live demo: https://coverlab-danialwajahat.vercel.app
 💻 Code: https://github.com/danial-001/coverlab
 
 Next up: LoanShelf, equipment lending for labs and small production teams.
@@ -31,13 +33,14 @@ Next up: LoanShelf, equipment lending for labs and small production teams.
 
 ## Media
 
-- [x] Demo video (25s): `assets/demo.mp4` (upload this as the post video)
-- [x] Cover image: `assets/cover.png`
+- [x] Demo video (24s, v1.1): `assets/demo.mp4` (upload this as the post video)
+- [x] Cover image, Project card layout 4:5: `assets/project-card.png` (use instead of the video if you prefer an image post)
+- [x] Link-preview cover 1200×630: `assets/cover.png`
 - [x] Editor screenshot: `assets/screenshot.png`
 
 ## Checklist
 
-- [x] No invented metrics or claims (test counts and pixel comparison are from docs/04-qa.md)
+- [x] No invented metrics or claims (every number is from docs/04-qa.md)
 - [x] Simulated parts: none
-- [x] Links work when logged out (repo public 2026-12-01; demo, repo and README images return 200)
+- [x] Links work when logged out (repo public; live site and image API checked without login)
 - [ ] Danial approved the final text
