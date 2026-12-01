@@ -24,7 +24,12 @@ const fields = {
 };
 for (const [k, v] of Object.entries(fields)) await page.locator(`#field-${k}`).fill(v);
 await page.getByRole('tab', { name: 'Appearance', exact: true }).click();
-await page.getByRole('radio', { name: 'Shapes', exact: true }).click();
+await page.getByRole('button', { name: /^Light version:/ }).click(); // Paper theme
+// A real screenshot of the app (All sizes view) in a browser frame.
+await page.getByRole('radio', { name: 'Browser frame', exact: true }).click();
+await page.getByRole('tab', { name: 'Assets', exact: true }).click();
+await page.getByTestId('image-input').setInputFiles(process.argv[3] ?? 'docs/launch/coverlab-responsive.png');
+await page.getByTestId('card-preview').locator('image').first().waitFor();
 await page.locator('main').click({ position: { x: 4, y: 4 } });
 await page.keyboard.press('4'); // 16:9
 await page.getByTestId('fit-status').filter({ hasText: 'All text fits' }).waitFor();
