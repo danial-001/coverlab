@@ -1,6 +1,6 @@
 import { deflateSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
-import { applyBrandKit, DEFAULT_BRAND_KIT, normalizeBrandKit, normalizeDesign } from '../schema';
+import { applyBrandKit, defaultBrandKit, normalizeBrandKit, normalizeBrandKitStore, normalizeDesign } from '../schema';
 import { base64url, fromSharePayload, MAX_PAYLOAD_CHARS, toSharePayload } from '../share';
 import { makeDesign } from './helpers';
 
@@ -49,7 +49,7 @@ describe('normalizeDesign', () => {
 
 describe('brand kit', () => {
   it('applies look and author, keeps the content', () => {
-    const kit = { ...DEFAULT_BRAND_KIT, author: 'Brand Name', themeId: 'mint' as const, accent: '#3B82F6' };
+    const kit = { ...defaultBrandKit(), author: 'Brand Name', themeId: 'mint' as const, accent: '#3B82F6' };
     const d = applyBrandKit(makeDesign(), kit);
     expect(d.themeId).toBe('mint');
     expect(d.accent).toBe('#3B82F6');
@@ -58,8 +58,28 @@ describe('brand kit', () => {
   });
 
   it('normalizes stored kits', () => {
-    expect(normalizeBrandKit(undefined)).toEqual(DEFAULT_BRAND_KIT);
-    expect(normalizeBrandKit({ themeId: 'nope', applyToNew: false }).applyToNew).toBe(false);
+    expect(normalizeBrandKit(undefined)).toEqual(defaultBrandKit());
+    const k = normalizeBrandKit({ themeId: 'nope', palette: ['#ff0000', 'red', '#FF0000', '#00ff00'], name: '  ' });
+    expect(k).toMatchObject({ themeId: 'ink', name: 'Default', palette: ['#FF0000', '#00FF00'] });
+  });
+
+  it('migrates the v1.1 single kit into a named default kit', () => {
+    const legacy = { author: 'Old Author', themeId: 'mint', fontPairId: 'editorial', accent: '#3B82F6', customFont: null, logo: null, applyToNew: true };
+    const store = normalizeBrandKitStore(undefined, legacy);
+    expect(store.kits).toHaveLength(1);
+    expect(store.kits[0]).toMatchObject({ id: 'default', name: 'Default', author: 'Old Author', themeId: 'mint' });
+    expect(store.defaultId).toBe('default');
+    expect(normalizeBrandKitStore(undefined, { ...legacy, applyToNew: false }).defaultId).toBeNull();
+    expect(normalizeBrandKitStore(undefined, undefined)).toEqual({ kits: [], defaultId: null });
+  });
+
+  it('keeps several kits, drops duplicates and unknown default ids', () => {
+    const store = normalizeBrandKitStore(
+      { kits: [{ id: 'a', name: 'A' }, { id: 'b', name: 'B' }, { id: 'a', name: 'dup' }], defaultId: 'zzz' },
+      undefined,
+    );
+    expect(store.kits.map((k) => k.name)).toEqual(['A', 'B']);
+    expect(store.defaultId).toBeNull();
   });
 });
 
@@ -68,7 +88,7 @@ describe('share links (ADR 008)', () => {
     const src = makeDesign({
       layoutId: 'stats',
       accent: '#FFD24A',
-      image: { blobId: 'img', width: 10, height: 10, focalX: 0.5, focalY: 0.5 },
+      image: { blobId: 'img', width: 10, height: 10, focalX: 0.5, focalY: 0.5, fit: 'fill', scale: 1 },
       logo: { blobId: 'logo', width: 10, height: 10 },
       customFont: { id: 'font', name: 'F', use: 'all' },
       content: { title: 'Ünïcödé — Привет', stats: '1 | a\n2 | b' } as never,
@@ -87,6 +107,21 @@ describe('share links (ADR 008)', () => {
     expect(r.design.customFont).toBeNull();
   });
 
+  it('carries composition, per-size overrides, decor, and layout revision (v2)', () => {
+    const src = makeDesign({
+      decor: 'grid',
+      composition: { density: 'spacious', vAlign: 'end', align: 'center', leading: 'loose', tracking: 0.02 },
+      overrides: { portrait: { density: 'compact', focalX: 0.2 } },
+    });
+    const r = fromSharePayload(toSharePayload(src), opts);
+    expect(r.ok && r.design).toMatchObject({
+      decor: 'grid',
+      layoutRevision: 2,
+      composition: src.composition,
+      overrides: { portrait: { density: 'compact', focalX: 0.2 } },
+    });
+  });
+
   it('keeps typical links short', () => {
     expect(toSharePayload(makeDesign()).length).toBeLessThan(500);
   });
@@ -96,7 +131,10 @@ describe('share links (ADR 008)', () => {
     expect(fromSharePayload('AAAA', opts)).toMatchObject({ ok: false });
     expect(fromSharePayload('A'.repeat(MAX_PAYLOAD_CHARS + 1), opts)).toMatchObject({ ok: false, error: expect.stringMatching(/too long/) });
     const other = base64url(deflateSync(new TextEncoder().encode(JSON.stringify({ v: 99, d: {} }))));
-    expect(fromSharePayload(other, opts)).toMatchObject({ ok: false, error: expect.stringMatching(/different version/) });
+    expect(fromSharePayload(other, opts)).toMatchObject({ ok: false, error: expect.stringMatching(/newer version/) });
+    const v1 = base64url(deflateSync(new TextEncoder().encode(JSON.stringify({ v: 1, d: { name: 'Old link', layoutId: 'quote', content: { title: 'Hi' } } }))));
+    const r = fromSharePayload(v1, opts);
+    expect(r).toMatchObject({ ok: true, design: { name: 'Old link', layoutId: 'quote', layoutRevision: 1, decor: 'none' } });
   });
 
   it('refuses payloads that expand to too much data', () => {

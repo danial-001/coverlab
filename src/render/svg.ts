@@ -140,10 +140,19 @@ function nodeToSvg(node: SceneNode, id: string, defs: string[], opts: SvgOptions
       ];
       return `<rect ${attrs.filter(Boolean).join(' ')}/>`;
     }
+    case 'glow': {
+      defs.push(
+        `<radialGradient id="${id}-g" cx="${n(node.cx)}" cy="${n(node.cy)}" r="${n(node.r)}" gradientUnits="userSpaceOnUse">` +
+          `<stop offset="0" stop-color="${node.color}" stop-opacity="${node.opacity}"/>` +
+          `<stop offset="1" stop-color="${node.color}" stop-opacity="0"/></radialGradient>`,
+      );
+      return `<circle cx="${n(node.cx)}" cy="${n(node.cy)}" r="${n(node.r)}" fill="url(#${id}-g)"/>`;
+    }
     case 'path': {
       const attrs = [
         `d="${node.d}"`,
         `fill="${node.fill ?? 'none'}"`,
+        node.opacity !== undefined ? `opacity="${node.opacity}"` : '',
         node.stroke
           ? `stroke="${node.stroke}" stroke-width="${n(node.strokeWidth ?? 1)}" stroke-linecap="round" stroke-linejoin="round"`
           : '',

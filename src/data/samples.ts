@@ -1,24 +1,35 @@
-import { EMPTY_CONTENT, type Design } from '../engine/design.js';
+import { DEFAULT_COMPOSITION, EMPTY_CONTENT, SCHEMA_VERSION, type Design } from '../engine/design.js';
 
-type SampleInput = Omit<
-  Design,
-  'id' | 'createdAt' | 'updatedAt' | 'content' | 'image' | 'accent' | 'typeScale' | 'customFont' | 'logo'
-> & {
-  content: Partial<Design['content']>;
-  typeScale?: Design['typeScale'];
-};
+export type DesignSeed = Omit<Design, 'id' | 'createdAt' | 'updatedAt'>;
+
+type SampleInput = Pick<Design, 'name' | 'layoutId' | 'sizeId' | 'themeId' | 'fontPairId'> &
+  Partial<Pick<Design, 'accent' | 'composition' | 'decor' | 'typeScale' | 'overrides'>> & {
+    content: Partial<Design['content']>;
+  };
 
 const DEFAULT_SCALE: Design['typeScale'] = { base: 22, ratio: 1.333 };
 
-function sample(input: SampleInput): Omit<Design, 'id' | 'createdAt' | 'updatedAt'> {
+/** A complete new design (layout revision 2) from the fields that matter for a sample or preset. */
+export function sample(input: SampleInput): DesignSeed {
   return {
-    ...input,
-    accent: null,
+    name: input.name,
+    layoutId: input.layoutId,
+    sizeId: input.sizeId,
+    themeId: input.themeId,
+    fontPairId: input.fontPairId,
+    accent: input.accent ?? null,
     customFont: null,
     image: null,
     logo: null,
     typeScale: input.typeScale ?? DEFAULT_SCALE,
     content: { ...EMPTY_CONTENT, ...input.content },
+    schemaVersion: SCHEMA_VERSION,
+    layoutRevision: 2,
+    composition: { ...DEFAULT_COMPOSITION, ...input.composition },
+    overrides: input.overrides ?? {},
+    decor: input.decor ?? 'none',
+    collection: null,
+    deletedAt: null,
   };
 }
 

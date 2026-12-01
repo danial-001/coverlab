@@ -12,7 +12,14 @@ import {
   FIELDS,
   LAYOUT_IDS,
   SCALE_RATIOS,
+  DEFAULT_COMPOSITION,
+  DECORS,
+  DENSITIES,
+  SCHEMA_VERSION,
   type BrandKit,
+  type Composition,
+  type Decor,
+  type SizeOverride,
   type Content,
   type CustomFontChoice,
   type Design,
@@ -60,7 +67,15 @@ function normalizeImage(v: unknown): DesignImage | null {
   const width = num(v.width, 0, 100_000, 0);
   const height = num(v.height, 0, 100_000, 0);
   if (width <= 0 || height <= 0) return null;
-  return { blobId: v.blobId, width, height, focalX: num(v.focalX, 0, 1, 0.5), focalY: num(v.focalY, 0, 1, 0.5) };
+  return {
+    blobId: v.blobId,
+    width,
+    height,
+    focalX: num(v.focalX, 0, 1, 0.5),
+    focalY: num(v.focalY, 0, 1, 0.5),
+    fit: oneOf(v.fit, ['fill', 'fit'] as const, 'fill'),
+    scale: num(v.scale, 1, 3, 1),
+  };
 }
 
 export function normalizeLogo(v: unknown): DesignLogo | null {
@@ -71,6 +86,39 @@ export function normalizeLogo(v: unknown): DesignLogo | null {
 export function normalizeCustomFont(v: unknown): CustomFontChoice | null {
   if (!isObj(v) || typeof v.id !== 'string' || !ID_RE.test(v.id)) return null;
   return { id: v.id, name: str(v.name, 60, 'Custom font') || 'Custom font', use: oneOf(v.use, ['display', 'all'] as const, 'display') };
+}
+
+const V_ALIGNS = ['auto', 'start', 'center', 'end'] as const;
+const ALIGNS = ['auto', 'start', 'center'] as const;
+const LEADINGS = ['tight', 'normal', 'loose'] as const;
+
+export function normalizeComposition(v: unknown): Composition {
+  const src = isObj(v) ? v : {};
+  return {
+    density: oneOf(src.density, DENSITIES, DEFAULT_COMPOSITION.density),
+    vAlign: oneOf(src.vAlign, V_ALIGNS, DEFAULT_COMPOSITION.vAlign),
+    align: oneOf(src.align, ALIGNS, DEFAULT_COMPOSITION.align),
+    leading: oneOf(src.leading, LEADINGS, DEFAULT_COMPOSITION.leading),
+    tracking: Math.round(num(src.tracking, -0.03, 0.06, 0) * 1000) / 1000,
+  };
+}
+
+export function normalizeOverrides(v: unknown): Partial<Record<SizeId, SizeOverride>> {
+  const out: Partial<Record<SizeId, SizeOverride>> = {};
+  if (!isObj(v)) return out;
+  for (const sizeId of SIZE_IDS) {
+    const o = v[sizeId];
+    if (!isObj(o)) continue;
+    const r: SizeOverride = {};
+    if (o.density !== undefined) r.density = oneOf(o.density, DENSITIES, 'balanced');
+    if (o.vAlign !== undefined) r.vAlign = oneOf(o.vAlign, V_ALIGNS, 'auto');
+    if (o.align !== undefined) r.align = oneOf(o.align, ALIGNS, 'auto');
+    if (typeof o.focalX === 'number') r.focalX = num(o.focalX, 0, 1, 0.5);
+    if (typeof o.focalY === 'number') r.focalY = num(o.focalY, 0, 1, 0.5);
+    if (typeof o.imageScale === 'number') r.imageScale = num(o.imageScale, 1, 3, 1);
+    if (Object.keys(r).length) out[sizeId] = r;
+  }
+  return out;
 }
 
 export type NormalizeOptions = { newId: () => string; now: number };
@@ -93,32 +141,64 @@ export function normalizeDesign(raw: unknown, opts: NormalizeOptions): Design | 
     content: normalizeContent(raw.content),
     image: normalizeImage(raw.image),
     logo: normalizeLogo(raw.logo),
+    schemaVersion: SCHEMA_VERSION,
+    // Records saved before v1.2 have no revision: keep their v1.1 compositions.
+    layoutRevision: raw.layoutRevision === 2 ? 2 : 1,
+    composition: normalizeComposition(raw.composition),
+    overrides: normalizeOverrides(raw.overrides),
+    decor: oneOf<Decor>(raw.decor, DECORS, 'none'),
+    collection: typeof raw.collection === 'string' && raw.collection.trim() ? str(raw.collection.trim(), 40) : null,
+    deletedAt: typeof raw.deletedAt === 'number' && Number.isFinite(raw.deletedAt) ? raw.deletedAt : null,
     createdAt: num(raw.createdAt, 0, 8.64e15, opts.now),
     updatedAt: num(raw.updatedAt, 0, 8.64e15, opts.now),
   };
 }
 
-export const DEFAULT_BRAND_KIT: BrandKit = {
-  author: '',
-  themeId: 'ink',
-  fontPairId: 'grotesk',
-  accent: null,
-  customFont: null,
-  logo: null,
-  applyToNew: true,
-};
+export const MAX_KITS = 12;
+export const MAX_PALETTE = 8;
 
-export function normalizeBrandKit(raw: unknown): BrandKit {
-  if (!isObj(raw)) return { ...DEFAULT_BRAND_KIT };
+export function defaultBrandKit(id = 'default', name = 'Default'): BrandKit {
+  return { id, name, palette: [], author: '', themeId: 'ink', fontPairId: 'grotesk', accent: null, customFont: null, logo: null };
+}
+
+export function normalizeBrandKit(raw: unknown, fallbackId = 'default'): BrandKit {
+  if (!isObj(raw)) return defaultBrandKit(fallbackId);
+  const palette = Array.isArray(raw.palette) ? raw.palette.map(normalizeAccent).filter((c): c is string => !!c) : [];
   return {
+    id: typeof raw.id === 'string' && ID_RE.test(raw.id) ? raw.id : fallbackId,
+    name: str(raw.name, 40, 'Default').trim() || 'Default',
+    palette: [...new Set(palette)].slice(0, MAX_PALETTE),
     author: str(raw.author, 200),
     themeId: oneOf<ThemeId>(raw.themeId, THEME_IDS, 'ink'),
     fontPairId: oneOf<FontPairId>(raw.fontPairId, FONT_PAIR_IDS, 'grotesk'),
     accent: normalizeAccent(raw.accent),
     customFont: normalizeCustomFont(raw.customFont),
     logo: normalizeLogo(raw.logo),
-    applyToNew: raw.applyToNew !== false,
   };
+}
+
+/** All kits plus which one new designs use (null: none). */
+export type BrandKitStore = { kits: BrandKit[]; defaultId: string | null };
+
+/**
+ * Reads the stored kits. v1.1 kept one kit under 'brandKit' with an
+ * applyToNew flag; it becomes the kit named "Default".
+ */
+export function normalizeBrandKitStore(stored: unknown, legacy: unknown): BrandKitStore {
+  if (isObj(stored) && Array.isArray(stored.kits)) {
+    const seen = new Set<string>();
+    const kits = stored.kits
+      .map((k, i) => normalizeBrandKit(k, `kit-${i}`))
+      .filter((k) => (seen.has(k.id) ? false : (seen.add(k.id), true)))
+      .slice(0, MAX_KITS);
+    const defaultId = typeof stored.defaultId === 'string' && kits.some((k) => k.id === stored.defaultId) ? stored.defaultId : null;
+    return { kits, defaultId };
+  }
+  if (isObj(legacy)) {
+    const kit = normalizeBrandKit({ ...legacy, id: 'default', name: 'Default' });
+    return { kits: [kit], defaultId: legacy.applyToNew === false ? null : 'default' };
+  }
+  return { kits: [], defaultId: null };
 }
 
 /** Applies a brand kit's look (not its content, apart from the author line). */

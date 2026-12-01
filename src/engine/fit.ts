@@ -80,6 +80,14 @@ export type FitContext = {
   theme: Theme;
   /** Scale factor relative to the reference card. */
   k: number;
+  /** Multiplies every role's line height (composition leading; 1 = layout default). */
+  leading?: number;
+  /** Extra letter spacing for display text, in em (composition tracking). */
+  displayTracking?: number;
+  /** Multiplies gaps between blocks (composition density). */
+  gapScale?: number;
+  /** Background colours under a rectangle, when decor makes them vary by position. */
+  backgroundAt?: (r: Rect) => string[];
 };
 
 export type StackResult = {
@@ -142,7 +150,7 @@ export function fitStack(ctx: FitContext, spec: StackSpec): StackResult {
     if (isLabel && pair.labelUppercase) text = text.toUpperCase();
 
     const face = faceFor(role.face, pair);
-    const tracking = isLabel ? pair.labelTracking : 0;
+    const tracking = isLabel ? pair.labelTracking : role.face === 'display' ? (ctx.displayTracking ?? 0) : 0;
     const pref = Math.min(preferredSize(ctx, block.role), block.maxSize ?? Infinity);
     const min = role.min * k;
     const floor = Math.min(min, pref);
@@ -176,7 +184,7 @@ export function fitStack(ctx: FitContext, spec: StackSpec): StackResult {
       brokeWord: false,
       maxWidth,
       isCode,
-      lh: role.lh,
+      lh: role.lh * (ctx.leading ?? 1),
     };
     if (isCode) fitCode(ctx, w, warnings);
     else fitLines(measurer, w);
@@ -184,7 +192,7 @@ export function fitStack(ctx: FitContext, spec: StackSpec): StackResult {
   }
 
   const gapsAndHeights = () =>
-    working.reduce((sum, w, i) => sum + (i > 0 ? w.spec.gapBefore : 0) + blockHeight(ctx, w), 0);
+    working.reduce((sum, w, i) => sum + (i > 0 ? w.spec.gapBefore * (ctx.gapScale ?? 1) : 0) + blockHeight(ctx, w), 0);
 
   let total = gapsAndHeights();
   let heightOverflow = false;
@@ -258,7 +266,7 @@ export function fitStack(ctx: FitContext, spec: StackSpec): StackResult {
   const reports: BlockReport[] = [];
   let y = top;
   working.forEach((w, i) => {
-    if (i > 0) y += w.spec.gapBefore;
+    if (i > 0) y += w.spec.gapBefore * (ctx.gapScale ?? 1);
     const h = blockHeight(ctx, w);
     const node = placeBlock(ctx, spec, w, y);
     if (w.isCode) {
@@ -274,7 +282,9 @@ export function fitStack(ctx: FitContext, spec: StackSpec): StackResult {
     }
     nodes.push(node);
 
-    const bg = w.isCode ? [theme.panel] : (spec.background ?? theme.backgroundSamples);
+    const bg = w.isCode
+      ? [theme.panel]
+      : (spec.background ?? (ctx.backgroundAt ? ctx.backgroundAt(node.bounds) : theme.backgroundSamples));
     const contrast = contrastWarning(ctx, w.spec.field, w.spec.label, w.spec.color, w.size, bg);
     if (contrast) warnings.push(contrast);
 

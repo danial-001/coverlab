@@ -50,9 +50,20 @@ export type ScenePath = {
   fill?: string;
   stroke?: string;
   strokeWidth?: number;
+  opacity?: number;
 };
 
-export type SceneNode = SceneText | SceneRect | SceneImage | ScenePath;
+/** A soft radial glow (decor): colour at the centre fading to transparent at r. */
+export type SceneGlow = {
+  kind: 'glow';
+  cx: number;
+  cy: number;
+  r: number;
+  color: string;
+  opacity: number;
+};
+
+export type SceneNode = SceneText | SceneRect | SceneImage | ScenePath | SceneGlow;
 
 export type WarningKind =
   | 'overflow-lines'

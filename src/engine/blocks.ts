@@ -55,7 +55,7 @@ export function fitChecklist(
       return r.lines;
     });
     const gap = size * 0.55;
-    const height = wrapped.reduce((h, lines, i) => h + (i > 0 ? gap : 0) + lines.length * size * role.lh, 0);
+    const height = wrapped.reduce((h, lines, i) => h + (i > 0 ? gap : 0) + lines.length * size * role.lh * (ctx.leading ?? 1), 0);
     const tooManyLines = wrapped.some((l) => l.length > opts.maxLinesPerItem);
     return { size, markSize, indent, wrapped, gap, height, brokeWord, tooManyLines };
   };
@@ -106,11 +106,12 @@ export function fitChecklist(
       fix: 'Shorten or hyphenate that word.',
     });
   }
-  const contrast = contrastWarning(ctx, opts.field, opts.label, opts.color, size, theme.backgroundSamples);
+  const bgs = ctx.backgroundAt ? ctx.backgroundAt({ ...opts.rect, h: res.height }) : theme.backgroundSamples;
+  const contrast = contrastWarning(ctx, opts.field, opts.label, opts.color, size, bgs);
   if (contrast) warnings.push(contrast);
 
   const { ascender, descender } = measurer.metrics(face);
-  const lineBox = size * role.lh;
+  const lineBox = size * role.lh * (ctx.leading ?? 1);
   const glyphBox = (ascender - descender) * size;
   const nodes: SceneNode[] = [];
   const top = opts.rect.y + Math.max(0, (opts.rect.h - res.height) / 2);

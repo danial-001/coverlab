@@ -78,7 +78,55 @@ export type DesignImage = {
   /** Focal point, 0..1 from the left/top edge. */
   focalX: number;
   focalY: number;
+  /** 'fill' crops to cover the image area; 'fit' shows the whole image inside it. */
+  fit: ImageFit;
+  /** Extra zoom for 'fill' (1 = cover exactly, up to 3). */
+  scale: number;
 };
+
+export type ImageFit = 'fill' | 'fit';
+
+/** How much breathing room a layout gets: padding and gaps scale together. */
+export type Density = 'compact' | 'balanced' | 'spacious';
+export const DENSITIES: Density[] = ['compact', 'balanced', 'spacious'];
+export const DENSITY_FACTOR: Record<Density, number> = { compact: 0.78, balanced: 1, spacious: 1.28 };
+
+/** 'auto' keeps the layout's own choice for the aspect class. */
+export type VAlignChoice = 'auto' | 'start' | 'center' | 'end';
+export type AlignChoice = 'auto' | 'start' | 'center';
+export type Leading = 'tight' | 'normal' | 'loose';
+export const LEADING_FACTOR: Record<Leading, number> = { tight: 0.92, normal: 1, loose: 1.12 };
+
+export type Composition = {
+  density: Density;
+  vAlign: VAlignChoice;
+  align: AlignChoice;
+  leading: Leading;
+  /** Extra letter spacing for display text, in em (-0.03..0.06). */
+  tracking: number;
+};
+
+export const DEFAULT_COMPOSITION: Composition = { density: 'balanced', vAlign: 'auto', align: 'auto', leading: 'normal', tracking: 0 };
+
+/** Per-size presentation overrides. Content is shared; only presentation can differ per size. */
+export type SizeOverride = Partial<Pick<Composition, 'density' | 'vAlign' | 'align'>> & {
+  focalX?: number;
+  focalY?: number;
+  imageScale?: number;
+};
+
+/** Background treatments used by presets. All are drawn by the engine, so every output shows them. */
+export type Decor = 'none' | 'grid' | 'shapes' | 'glow' | 'frame';
+export const DECORS: Decor[] = ['none', 'grid', 'shapes', 'glow', 'frame'];
+export const DECOR_NAMES: Record<Decor, string> = {
+  none: 'None',
+  grid: 'Grid',
+  shapes: 'Shapes',
+  glow: 'Glow',
+  frame: 'Browser frame',
+};
+
+export const SCHEMA_VERSION = 2;
 
 export type DesignLogo = {
   blobId: string;
@@ -109,19 +157,54 @@ export type Design = {
   content: Content;
   image: DesignImage | null;
   logo: DesignLogo | null;
+  /** Stored-data version (see schema.ts). */
+  schemaVersion: number;
+  /**
+   * Layout behaviour revision. 1 = v1.0/1.1 compositions, kept for designs made
+   * then so they render unchanged; 2 = improved portrait compositions.
+   */
+  layoutRevision: 1 | 2;
+  composition: Composition;
+  overrides: Partial<Record<SizeId, SizeOverride>>;
+  decor: Decor;
+  /** Optional collection name for grouping in the library. */
+  collection: string | null;
+  /** Set when the design is in the trash. */
+  deletedAt: number | null;
   createdAt: number;
   updatedAt: number;
 };
 
+/** Composition for one size: design-level values with that size's overrides applied. */
+export function compositionFor(design: Design, sizeId: SizeId = design.sizeId): Composition & { focalX?: number; focalY?: number; imageScale?: number } {
+  const o = design.overrides[sizeId] ?? {};
+  return {
+    ...design.composition,
+    ...(o.density ? { density: o.density } : {}),
+    ...(o.vAlign ? { vAlign: o.vAlign } : {}),
+    ...(o.align ? { align: o.align } : {}),
+    focalX: o.focalX,
+    focalY: o.focalY,
+    imageScale: o.imageScale,
+  };
+}
+
+/** Which layouts draw the design image (others ignore it). */
+export const IMAGE_LAYOUTS: LayoutId[] = ['split', 'project'];
+
 /** Saved once, applied to new designs (and on request to the current one). */
 export type BrandKit = {
+  /** Named kits (v1.2); the v1.1 single kit migrates to "Default". */
+  id: string;
+  name: string;
+  /** Extra brand colours offered as accent swatches. */
+  palette: string[];
   author: string;
   themeId: ThemeId;
   fontPairId: FontPairId;
   accent: string | null;
   customFont: CustomFontChoice | null;
   logo: DesignLogo | null;
-  applyToNew: boolean;
 };
 
 export const ACCENT_OPTIONS = ['#FF6A3D', '#FFD24A', '#7BE3A9', '#3B82F6', '#E11D48'] as const;

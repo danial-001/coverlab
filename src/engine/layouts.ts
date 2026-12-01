@@ -1,7 +1,8 @@
 import { customFaceId, FONT_PAIRS, type FontPair } from '../data/fonts.js';
 import { THEMES } from '../data/themes.js';
 import { fitChecklist, fitChips, splitItems, type ListResult } from './blocks.js';
-import { LAYOUT_FIELDS, type Design, type Field } from './design.js';
+import { compositionFor, DENSITY_FACTOR, LAYOUT_FIELDS, LEADING_FACTOR, type Design, type Field } from './design.js';
+import { planDecor } from './decor.js';
 import { fitStack, preferredSize, WIDTH_SAFETY, type BlockSpec, type FitContext, type StackResult, type StackSpec } from './fit.js';
 import type { Measurer } from './measure.js';
 import type { Rect, Scene, SceneNode, Warning } from './scene.js';
@@ -13,12 +14,94 @@ type LayoutCtx = FitContext & {
   p: number;
   cls: AspectClass;
   accent: string;
+  /** Composition for this size (design values with per-size overrides). */
+  comp: ReturnType<typeof compositionFor>;
+  rev: 1 | 2;
   nodes: SceneNode[];
   warnings: Warning[];
   reports: Scene['blocks'];
 };
 
 const byClass = <T,>(cls: AspectClass, v: Record<AspectClass, T>): T => v[cls];
+
+type VAlign = StackSpec['vAlign'];
+
+/**
+ * Main-stack vertical alignment: the composition's explicit choice, otherwise
+ * the layout default. Revision 2 designs use the improved default when given.
+ */
+function va(ctx: LayoutCtx, def: VAlign, rev2?: VAlign): VAlign {
+  if (ctx.comp.vAlign !== 'auto') return ctx.comp.vAlign;
+  return ctx.rev === 2 && rev2 ? rev2 : def;
+}
+
+/** Horizontal alignment of the main text: the composition's choice or the layout default. */
+function al(ctx: LayoutCtx, def: 'start' | 'middle'): 'start' | 'middle' {
+  if (ctx.comp.align === 'center') return 'middle';
+  if (ctx.comp.align === 'start') return 'start';
+  return def;
+}
+
+/** Draws the design image into `area`: crop to fill (focal point, zoom) or fit inside. */
+function placeImage(ctx: LayoutCtx, area: Rect, rx: number): void {
+  const img = ctx.design.image!;
+  const fx = ctx.comp.focalX ?? img.focalX;
+  const fy = ctx.comp.focalY ?? img.focalY;
+  if (img.fit === 'fit') {
+    const s = Math.min(area.w / img.width, area.h / img.height);
+    const dw = img.width * s;
+    const dh = img.height * s;
+    ctx.nodes.push({ kind: 'rect', ...area, rx, fill: ctx.theme.panel });
+    const x = area.x + (area.w - dw) / 2;
+    const y = area.y + (area.h - dh) / 2;
+    ctx.nodes.push({ kind: 'image', src: 'image', x, y, w: dw, h: dh, clip: { ...area, rx } });
+    return;
+  }
+  const scale = ctx.comp.imageScale ?? img.scale;
+  const s = Math.max(area.w / img.width, area.h / img.height) * scale;
+  const dw = img.width * s;
+  const dh = img.height * s;
+  ctx.nodes.push({
+    kind: 'image',
+    src: 'image',
+    x: area.x - (dw - area.w) * fx,
+    y: area.y - (dh - area.h) * fy,
+    w: dw,
+    h: dh,
+    clip: { ...area, rx },
+  });
+}
+
+/** An original, generic browser-window frame; returns the content area inside it. */
+function browserFrame(ctx: LayoutCtx, r: Rect): Rect {
+  const { k, theme, accent } = ctx;
+  const bar = 30 * k;
+  const rx = 12 * k;
+  ctx.nodes.push({ kind: 'rect', ...r, rx, fill: theme.panel, stroke: theme.muted, strokeWidth: 1.5 * k });
+  const dot = 5 * k;
+  [accent, theme.muted, theme.muted].forEach((fill, i) => {
+    const cx = r.x + 18 * k + i * 16 * k;
+    ctx.nodes.push({ kind: 'rect', x: cx - dot, y: r.y + bar / 2 - dot, w: 2 * dot, h: 2 * dot, rx: dot, fill });
+  });
+  const inset = 2 * k;
+  return { x: r.x + inset, y: r.y + bar, w: r.w - 2 * inset, h: r.h - bar - inset };
+}
+
+/** Clearly-placeholder skeleton lines shown inside an empty frame. */
+function skeleton(ctx: LayoutCtx, r: Rect): void {
+  const { k, theme } = ctx;
+  const fill = theme.backgroundSamples[0]!;
+  const pad = 22 * k;
+  const lines = [0.55, 0.85, 0.7, 0.4];
+  ctx.nodes.push({ kind: 'rect', x: r.x + pad, y: r.y + pad, w: r.w * 0.3, h: 14 * k, rx: 4 * k, fill, opacity: 0.9 });
+  lines.forEach((f, i) => {
+    ctx.nodes.push({ kind: 'rect', x: r.x + pad, y: r.y + pad + (40 + i * 26) * k, w: (r.w - 2 * pad) * f, h: 10 * k, rx: 4 * k, fill, opacity: 0.6 });
+  });
+  const boxTop = r.y + pad + (40 + lines.length * 26 + 12) * k;
+  if (boxTop + 40 * k < r.y + r.h - pad) {
+    ctx.nodes.push({ kind: 'rect', x: r.x + pad, y: boxTop, w: r.w - 2 * pad, h: r.y + r.h - pad - boxTop, rx: 8 * k, fill, opacity: 0.45 });
+  }
+}
 
 function label(ctx: LayoutCtx, field: Field): string {
   return LAYOUT_FIELDS[ctx.design.layoutId].find((f) => f.field === field)?.label ?? field;
@@ -82,20 +165,21 @@ function footer(ctx: LayoutCtx, x: number, w: number, bottom: number, align: 'st
     ctx.nodes.push({ kind: 'image', src: 'logo', x: lx, y: ly, w: lw, h: lh, clip: { x: lx, y: ly, w: lw, h: lh, rx: 0 } });
     top = Math.min(top, ly);
   }
-  return top < bottom ? top - 40 * k : bottom;
+  return top < bottom ? top - 40 * k * (ctx.gapScale ?? 1) : bottom;
 }
 
 function headline(ctx: LayoutCtx): void {
   const { p, W, H, k, cls, theme, accent } = ctx;
-  ctx.nodes.push({ kind: 'rect', x: p, y: p, w: 56 * k, h: 6 * k, fill: accent });
-  const end = footer(ctx, p, W - 2 * p, H - p, 'start');
+  const align = al(ctx, 'start');
+  ctx.nodes.push({ kind: 'rect', x: align === 'middle' ? (W - 56 * k) / 2 : p, y: p, w: 56 * k, h: 6 * k, fill: accent });
+  const end = footer(ctx, p, W - 2 * p, H - p, align);
   const top = p + 6 * k + 32 * k;
   collect(
     ctx,
     fitStack(ctx, {
       rect: { x: p, y: top, w: W - 2 * p, h: end - top },
-      align: 'start',
-      vAlign: byClass(cls, { landscape: 'center', square: 'end', portrait: 'end' }),
+      align,
+      vAlign: va(ctx, byClass(cls, { landscape: 'center', square: 'end', portrait: 'end' }), cls === 'portrait' ? 'center' : undefined),
       blocks: [
         block(ctx, { field: 'eyebrow', role: 'eyebrow', maxLines: 1, priority: 4, gapBefore: 0, color: accent }),
         block(ctx, {
@@ -133,13 +217,14 @@ function statement(ctx: LayoutCtx): void {
     rx: 10 * k,
     opacity: 0.7,
   });
-  const end = footer(ctx, p, W - 2 * p, H - p, 'middle');
+  const align = al(ctx, 'middle');
+  const end = footer(ctx, p, W - 2 * p, H - p, align);
   collect(
     ctx,
     fitStack(ctx, {
       rect: { x: p, y: p, w: W - 2 * p, h: end - p },
-      align: 'middle',
-      vAlign: 'center',
+      align,
+      vAlign: va(ctx, 'center'),
       blocks: [
         block(ctx, {
           field: 'title',
@@ -156,30 +241,30 @@ function statement(ctx: LayoutCtx): void {
 
 function split(ctx: LayoutCtx): void {
   const { p, W, H, k, cls, theme, accent, design } = ctx;
+  const framed = design.decor === 'frame';
   let imageRect: Rect;
   let textRect: Rect;
   if (cls === 'landscape') {
-    imageRect = { x: W * 0.56, y: 0, w: W * 0.44, h: H };
-    textRect = { x: p, y: p, w: W * 0.56 - p - p * 0.75, h: H - 2 * p };
+    imageRect = framed ? { x: W * 0.52, y: p, w: W * 0.48 - p, h: H - 2 * p } : { x: W * 0.56, y: 0, w: W * 0.44, h: H };
+    textRect = { x: p, y: p, w: (framed ? W * 0.52 : W * 0.56) - p - p * 0.75, h: H - 2 * p };
   } else {
     const ih = H * (cls === 'square' ? 0.44 : 0.5);
-    imageRect = { x: 0, y: 0, w: W, h: ih };
+    imageRect = framed ? { x: p, y: p, w: W - 2 * p, h: ih - p * 0.5 } : { x: 0, y: 0, w: W, h: ih };
     textRect = { x: p, y: ih + p * 0.75, w: W - 2 * p, h: H - ih - p * 0.75 - p };
   }
+  const contentRect = framed ? browserFrame(ctx, imageRect) : imageRect;
 
   if (design.image) {
-    const { width: iw, height: ih, focalX, focalY } = design.image;
-    const s = Math.max(imageRect.w / iw, imageRect.h / ih);
-    const dw = iw * s;
-    const dh = ih * s;
-    ctx.nodes.push({
-      kind: 'image',
-      src: 'image',
-      x: imageRect.x - (dw - imageRect.w) * focalX,
-      y: imageRect.y - (dh - imageRect.h) * focalY,
-      w: dw,
-      h: dh,
-      clip: { ...imageRect, rx: 0 },
+    placeImage(ctx, contentRect, 0);
+  } else if (framed) {
+    skeleton(ctx, contentRect);
+    ctx.warnings.push({
+      id: 'image-missing:split',
+      field: null,
+      kind: 'image-missing',
+      severity: 'info',
+      message: 'The browser frame shows placeholder lines until you add a screenshot.',
+      fix: 'Add a screenshot under Assets → Image.',
     });
   } else {
     ctx.nodes.push({ kind: 'rect', ...imageRect, fill: theme.panel });
@@ -200,17 +285,18 @@ function split(ctx: LayoutCtx): void {
       kind: 'image-missing',
       severity: 'info',
       message: 'This layout has no image yet, so it shows a placeholder shape.',
-      fix: 'Add an image in the Image section.',
+      fix: 'Add an image under Assets → Image.',
     });
   }
 
-  const end = footer(ctx, textRect.x, textRect.w, textRect.y + textRect.h, 'start');
+  const align = al(ctx, 'start');
+  const end = footer(ctx, textRect.x, textRect.w, textRect.y + textRect.h, align);
   collect(
     ctx,
     fitStack(ctx, {
       rect: { ...textRect, h: end - textRect.y },
-      align: 'start',
-      vAlign: cls === 'landscape' ? 'center' : 'start',
+      align,
+      vAlign: va(ctx, cls === 'landscape' ? 'center' : 'start'),
       blocks: [
         block(ctx, { field: 'eyebrow', role: 'eyebrow', maxLines: 1, priority: 4, gapBefore: 0, color: accent }),
         block(ctx, {
@@ -242,7 +328,7 @@ function code(ctx: LayoutCtx): void {
     fitStack(ctx, {
       rect: { x: p, y: p, w: W - 2 * p, h: end - p },
       align: 'start',
-      vAlign: cls === 'landscape' ? 'center' : 'start',
+      vAlign: va(ctx, cls === 'landscape' ? 'center' : 'start'),
       blocks: [
         block(ctx, { field: 'eyebrow', role: 'eyebrow', maxLines: 1, priority: 4, gapBefore: 0, color: accent }),
         block(ctx, {
@@ -268,15 +354,16 @@ function code(ctx: LayoutCtx): void {
 
 function number(ctx: LayoutCtx): void {
   const { p, W, H, k, cls, theme, accent } = ctx;
-  const end = footer(ctx, p, W - 2 * p, H - p, 'start');
-  ctx.nodes.push({ kind: 'rect', x: p, y: p, w: 56 * k, h: 6 * k, fill: accent });
+  const align = al(ctx, 'start');
+  const end = footer(ctx, p, W - 2 * p, H - p, align);
+  ctx.nodes.push({ kind: 'rect', x: align === 'middle' ? (W - 56 * k) / 2 : p, y: p, w: 56 * k, h: 6 * k, fill: accent });
   const top = p + 6 * k + 28 * k;
   collect(
     ctx,
     fitStack(ctx, {
       rect: { x: p, y: top, w: W - 2 * p, h: end - top },
-      align: 'start',
-      vAlign: byClass(cls, { landscape: 'center', square: 'center', portrait: 'end' }),
+      align,
+      vAlign: va(ctx, byClass(cls, { landscape: 'center', square: 'center', portrait: 'end' }), 'center'),
       blocks: [
         block(ctx, { field: 'eyebrow', role: 'eyebrow', maxLines: 1, priority: 4, gapBefore: 0, color: theme.muted }),
         block(ctx, { field: 'number', role: 'number', maxLines: 1, priority: 1, gapBefore: 10 * k, color: accent }),
@@ -304,19 +391,20 @@ function quote(ctx: LayoutCtx): void {
     face: pair.display,
     size: markSize,
     fill: accent,
-    anchor: 'start',
+    anchor: al(ctx, 'start') === 'middle' ? 'middle' : 'start',
     tracking: 0,
-    lines: [{ text: '“', x: p - 4 * k, y: markBaseline }],
+    lines: [{ text: '“', x: al(ctx, 'start') === 'middle' ? W / 2 : p - 4 * k, y: markBaseline }],
     bounds: { x: p, y: p, w: markSize * 0.5, h: markSize * 0.5 },
   });
-  const end = footer(ctx, p, W - 2 * p, H - p, 'start', '— ');
+  const align = al(ctx, 'start');
+  const end = footer(ctx, p, W - 2 * p, H - p, align, '— ');
   const top = p + markSize * 0.42;
   collect(
     ctx,
     fitStack(ctx, {
       rect: { x: p, y: top, w: W - 2 * p, h: end - top },
-      align: 'start',
-      vAlign: 'center',
+      align,
+      vAlign: va(ctx, 'center'),
       blocks: [
         block(ctx, {
           field: 'title',
@@ -334,13 +422,18 @@ function quote(ctx: LayoutCtx): void {
 function project(ctx: LayoutCtx): void {
   const { p, W, H, k, cls, theme, accent, pair, measurer, design } = ctx;
   const footerTop = footer(ctx, p, W - 2 * p, H - p, 'start');
+  // An optional screenshot (revision 2 designs; v1.1 cards ignored the image) takes the
+  // right column in landscape, or a band under the progress bar otherwise.
+  const shot = ctx.rev === 2 ? design.image : null;
+  const sideImage = !!shot && cls === 'landscape';
+  const textW = sideImage ? (W - 2 * p) * 0.56 : W - 2 * p;
 
   // Tag chips sit directly above the footer.
   const chips = fitChips(ctx, {
     field: 'tags',
     label: label(ctx, 'tags'),
     x: p,
-    w: W - 2 * p,
+    w: textW,
     maxRows: byClass(cls, { landscape: 1, square: 2, portrait: 3 }),
     fill: theme.panel,
     color: theme.text,
@@ -391,12 +484,21 @@ function project(ctx: LayoutCtx): void {
   }
   top += byClass(cls, { landscape: 28, square: 40, portrait: 48 }) * k;
 
+  if (shot) {
+    const framed = design.decor === 'frame';
+    const box: Rect = sideImage
+      ? { x: p + textW + 40 * k, y: top, w: W - p - (p + textW + 40 * k), h: footerTop - top - 8 * k }
+      : { x: p, y: top, w: W - 2 * p, h: (end - top) * 0.46 };
+    placeImage(ctx, framed ? browserFrame(ctx, box) : box, framed ? 0 : 14 * k);
+    if (!sideImage) top = box.y + box.h + 36 * k;
+  }
+
   collect(
     ctx,
     fitStack(ctx, {
-      rect: { x: p, y: top, w: W - 2 * p, h: end - top },
-      align: 'start',
-      vAlign: byClass(cls, { landscape: 'center', square: 'end', portrait: 'end' }),
+      rect: { x: p, y: top, w: textW, h: end - top },
+      align: al(ctx, 'start'),
+      vAlign: va(ctx, byClass(cls, { landscape: 'center', square: 'end', portrait: 'end' }), shot ? 'start' : 'center'),
       blocks: [
         block(ctx, {
           field: 'title',
@@ -445,7 +547,7 @@ function header(ctx: LayoutCtx, end: number, share: number, withEyebrow: boolean
   );
   const r = collect(
     ctx,
-    fitStack(ctx, { rect: { x: p, y: p, w: W - 2 * p, h: (end - p) * share }, align: 'start', vAlign: 'start', blocks }),
+    fitStack(ctx, { rect: { x: p, y: p, w: W - 2 * p, h: (end - p) * share }, align: al(ctx, 'start'), vAlign: 'start', blocks }),
   );
   return r.height > 0 ? p + r.height + 36 * k : p;
 }
@@ -639,8 +741,27 @@ function effectivePair(design: Design, measurer: Measurer, warnings: Warning[]):
 export function buildScene(design: Design, measurer: Measurer): Scene {
   const size = SIZES[design.sizeId];
   const k = sizeFactor(size);
-  const p = Math.round(64 * k);
-  const theme = THEMES[design.themeId];
+  const comp = compositionFor(design);
+  const density = DENSITY_FACTOR[comp.density];
+  // Density scales the outer padding and the gaps between blocks; 'balanced' is the v1.1 spacing.
+  const p = Math.round(64 * k * density);
+  const baseTheme = THEMES[design.themeId];
+  const accent = design.accent ?? baseTheme.accent;
+  const cls = aspectClass(size);
+  const plan = planDecor(design.decor, {
+    W: size.width,
+    H: size.height,
+    p,
+    k,
+    cls,
+    theme: baseTheme,
+    accent,
+    safe: { x: p, y: p, w: size.width - 2 * p, h: size.height - 2 * p },
+  });
+  // Text is checked against every colour it may sit on, including decor blends.
+  const theme = plan.samples.length
+    ? { ...baseTheme, backgroundSamples: [...baseTheme.backgroundSamples, ...plan.samples] }
+    : baseTheme;
   const early: Warning[] = [];
   const ctx: LayoutCtx = {
     measurer,
@@ -649,12 +770,18 @@ export function buildScene(design: Design, measurer: Measurer): Scene {
     pair: effectivePair(design, measurer, early),
     theme,
     k,
-    W: size.width,
-    H: size.height,
+    leading: LEADING_FACTOR[comp.leading],
+    displayTracking: comp.tracking,
+    gapScale: density,
+    backgroundAt: plan.samplesAt ? (r) => [...theme.backgroundSamples, ...plan.samplesAt!(r)] : undefined,
+    W: plan.area.W,
+    H: plan.area.H,
     p,
-    cls: aspectClass(size),
-    accent: design.accent ?? theme.accent,
-    nodes: [],
+    cls,
+    accent,
+    comp,
+    rev: design.layoutRevision,
+    nodes: [...plan.nodes],
     warnings: early,
     reports: [],
   };
@@ -676,7 +803,7 @@ export function buildScene(design: Design, measurer: Measurer): Scene {
     nodes: ctx.nodes,
     warnings,
     blocks: ctx.reports,
-    safeArea: { x: p, y: p, w: size.width - 2 * p, h: size.height - 2 * p },
+    safeArea: { x: p, y: p, w: ctx.W - 2 * p, h: ctx.H - 2 * p },
     ariaLabel: ariaLabel || 'Empty cover image',
   };
 }

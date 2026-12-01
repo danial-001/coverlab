@@ -75,7 +75,7 @@ describe('text-fit solver with real fonts', () => {
 
   it('crops an image around its focal point', () => {
     const scene = buildScene(
-      makeDesign({ layoutId: 'split', image: { blobId: 'x', width: 2000, height: 1000, focalX: 1, focalY: 0.5 } }),
+      makeDesign({ layoutId: 'split', image: { blobId: 'x', width: 2000, height: 1000, focalX: 1, focalY: 0.5, fit: 'fill', scale: 1 } }),
       m,
     );
     const img = scene.nodes.find((n) => n.kind === 'image');

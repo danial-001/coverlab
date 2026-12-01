@@ -1,0 +1,3362 @@
+[
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "headline",
+   "sizeId": "og",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-headline-og-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "c99200f2590d16aa15c5ebc831e6c010c456bb07e3942859125c3d08e1b5c69e"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "headline",
+   "sizeId": "og",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-headline-og-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "5cd731a21e6cb19bf340697b4c3703a0fe0eb0df46ac46240b399ac85ba30bcd"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "headline",
+   "sizeId": "square",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-headline-square-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "df7797e25fe553565b1baeee9b67df4e41b91d150c40f0aa7e4a113d4e49a004"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "headline",
+   "sizeId": "square",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-headline-square-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "ff63315f2a33f3587bee9f16282c3cbb7384b6fcd98fd10d4354b3d8d630fb7b"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "headline",
+   "sizeId": "portrait",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-headline-portrait-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "e69cdf79c6d7df64fba83f7a252553b22d24d1dbef0152eb0b3d48fd2a80b900"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "headline",
+   "sizeId": "portrait",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-headline-portrait-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "dafaab95fe0d011bc521df211cbfa0953731d65f523908cb8f26fec2c38bcd9b"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "headline",
+   "sizeId": "wide",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-headline-wide-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "c77589ca0dd714f1f869ce251d4f02579c47f9054331238315318961319a1d8a"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "headline",
+   "sizeId": "wide",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-headline-wide-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "440c4b1ba96ea1adced77cd9da1bf62533d281435c65e609e16ee207e0a17ef2"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "statement",
+   "sizeId": "og",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-statement-og-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "ec34d798f7045483691143370a3b7fdbc41e604e4a5b33672daf30a48e2cb3bd"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "statement",
+   "sizeId": "og",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-statement-og-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "9b62015d5fd7254e5e2f04ebd82eb2f70f49f0cec941bbde9dc4425a5efd8c65"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "statement",
+   "sizeId": "square",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-statement-square-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "da48f0fbbf4bbe63c3eb604306dfff9f247e69d98b370cd621d90ac15e261813"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "statement",
+   "sizeId": "square",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-statement-square-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "60916d2157db6af9973723c85463dd1b107b96e6ba0e27ee636af68a815b231b"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "statement",
+   "sizeId": "portrait",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-statement-portrait-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "3c4c87b4a8915d204889dfab1e5d9f7a6605d7d3939563f957d7b191e9109a66"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "statement",
+   "sizeId": "portrait",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-statement-portrait-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "c67a59a2ddca8f84e00e98744cd29e8417f774b46134ec68409fc0b21d035af9"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "statement",
+   "sizeId": "wide",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-statement-wide-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "3aad0089e06c7ee4b202d12564d98f827e9492162905c5b28f2658b36b18a958"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "statement",
+   "sizeId": "wide",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-statement-wide-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "1b6b90e54d0c59edc7f0a3c71a80e326435d64813dfcd108d089b6c837af5080"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "split",
+   "sizeId": "og",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-split-og-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "8d7d48e3cbc8e5b592c91ce077ff4d2d225ff3e40ba6abef343ae15b931aa11a"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "split",
+   "sizeId": "og",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-split-og-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "6c807f5a01aaa2c215e90892c11536ea1ddaddc671d48e1987a4d43d2de4ba72"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "split",
+   "sizeId": "square",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-split-square-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "2f7c15284333b05b202b8747898c2c67aeb462096f313b187a28091dac5b4932"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "split",
+   "sizeId": "square",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-split-square-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "f36d5dd5d62d93b325a18055f966f2e2f2a88f1de4d5840200286cd20eedd4f1"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "split",
+   "sizeId": "portrait",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-split-portrait-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "4b6f66696073352179ed0aaa60f418d147b0084c650c4457ad493a9f003470dc"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "split",
+   "sizeId": "portrait",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-split-portrait-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "f8401efefe8e6a677a2b0fc9072720daa01f1fb9499b07b026557a7139b8549c"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "split",
+   "sizeId": "wide",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-split-wide-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "c1372ecb379b81ca60f31f8325f1fe0213ea440650640527bb5ac2af9a9962e6"
+ },
+ {
+  "design": {
+   "name": "Project 1 of 50: CoverLab",
+   "layoutId": "split",
+   "sizeId": "wide",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge · 01/50",
+    "title": "CoverLab: cover images that survive every aspect ratio",
+    "subtitle": "A text-fit engine that reflows, warns, and exports exactly what you see.",
+    "author": "Danial Wajahat",
+    "code": "const fit = fitText(title, region);",
+    "number": "50",
+    "numberLabel": "products, one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-split-wide-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "ab3f9da81dc4bcef2f086b8c8932e9e19a21785b5fa49fd50f04fda09bc9dc30"
+ },
+ {
+  "design": {
+   "name": "Blog cover with code",
+   "layoutId": "code",
+   "sizeId": "og",
+   "themeId": "forest",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "TypeScript",
+    "title": "Fit text without guessing",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "const block = fitText(title, {\n  maxWidth: region.w,\n  maxLines: 3,\n  minSize: 32,\n});",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-code-og-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "f87965cdb347435205e32faba3b5719fe9b598cd5d8d793a0bf32858f6dc9703"
+ },
+ {
+  "design": {
+   "name": "Blog cover with code",
+   "layoutId": "code",
+   "sizeId": "og",
+   "themeId": "forest",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "TypeScript",
+    "title": "Fit text without guessing",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "const block = fitText(title, {\n  maxWidth: region.w,\n  maxLines: 3,\n  minSize: 32,\n});",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-code-og-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "592780001562ca5cb37ab9bfd85cf5152745a97d593e73388e1d9a2df3561546"
+ },
+ {
+  "design": {
+   "name": "Blog cover with code",
+   "layoutId": "code",
+   "sizeId": "square",
+   "themeId": "forest",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "TypeScript",
+    "title": "Fit text without guessing",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "const block = fitText(title, {\n  maxWidth: region.w,\n  maxLines: 3,\n  minSize: 32,\n});",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-code-square-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "f1433bc826501973ae470a432e9419e04606ae9b08d648bd33f0992e21764667"
+ },
+ {
+  "design": {
+   "name": "Blog cover with code",
+   "layoutId": "code",
+   "sizeId": "square",
+   "themeId": "forest",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "TypeScript",
+    "title": "Fit text without guessing",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "const block = fitText(title, {\n  maxWidth: region.w,\n  maxLines: 3,\n  minSize: 32,\n});",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-code-square-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "8a2f909ef4b976563a81787847b91cf6ee2dbe4bef34caa5f83d0aca94d7e754"
+ },
+ {
+  "design": {
+   "name": "Blog cover with code",
+   "layoutId": "code",
+   "sizeId": "portrait",
+   "themeId": "forest",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "TypeScript",
+    "title": "Fit text without guessing",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "const block = fitText(title, {\n  maxWidth: region.w,\n  maxLines: 3,\n  minSize: 32,\n});",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-code-portrait-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "4666c1df219301434fc26b1a7cdc87d08c3d29391c8ad57dd378fa9399149baa"
+ },
+ {
+  "design": {
+   "name": "Blog cover with code",
+   "layoutId": "code",
+   "sizeId": "portrait",
+   "themeId": "forest",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "TypeScript",
+    "title": "Fit text without guessing",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "const block = fitText(title, {\n  maxWidth: region.w,\n  maxLines: 3,\n  minSize: 32,\n});",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-code-portrait-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "bd36ecf29a6b3c14baf519a29954a408c0501302edf512945cd6e53b0e484312"
+ },
+ {
+  "design": {
+   "name": "Blog cover with code",
+   "layoutId": "code",
+   "sizeId": "wide",
+   "themeId": "forest",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "TypeScript",
+    "title": "Fit text without guessing",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "const block = fitText(title, {\n  maxWidth: region.w,\n  maxLines: 3,\n  minSize: 32,\n});",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-code-wide-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "0884cc1566dce0e8639c54e48fb2d965238d371e1ddd9e10be4281cbfc82ebad"
+ },
+ {
+  "design": {
+   "name": "Blog cover with code",
+   "layoutId": "code",
+   "sizeId": "wide",
+   "themeId": "forest",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "TypeScript",
+    "title": "Fit text without guessing",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "const block = fitText(title, {\n  maxWidth: region.w,\n  maxLines: 3,\n  minSize: 32,\n});",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-code-wide-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "9650480659acc48450aad07a469a191cfe34877bc6850ef5a6b1b17a7c09ea00"
+ },
+ {
+  "design": {
+   "name": "50 products · 10 domains",
+   "layoutId": "number",
+   "sizeId": "og",
+   "themeId": "signal",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "The challenge",
+    "title": "",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "50",
+    "numberLabel": "products across 10 engineering domains, built and shipped one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-number-og-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "95c541df58baa84587543635f0d137ab7128b0a129383d952ce693bca818211a"
+ },
+ {
+  "design": {
+   "name": "50 products · 10 domains",
+   "layoutId": "number",
+   "sizeId": "og",
+   "themeId": "signal",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "The challenge",
+    "title": "",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "50",
+    "numberLabel": "products across 10 engineering domains, built and shipped one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-number-og-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "56f9f565be9f166325d7fcf61c3a846c737e4deea513541926ac290c990099e9"
+ },
+ {
+  "design": {
+   "name": "50 products · 10 domains",
+   "layoutId": "number",
+   "sizeId": "square",
+   "themeId": "signal",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "The challenge",
+    "title": "",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "50",
+    "numberLabel": "products across 10 engineering domains, built and shipped one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-number-square-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "bf2552341bc6e21f9f747cdac6bdf2d3ae43bcb1cbdafdff88262d94b7bafc83"
+ },
+ {
+  "design": {
+   "name": "50 products · 10 domains",
+   "layoutId": "number",
+   "sizeId": "square",
+   "themeId": "signal",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "The challenge",
+    "title": "",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "50",
+    "numberLabel": "products across 10 engineering domains, built and shipped one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-number-square-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "9c49302d8c71825e9b498ff7c58caa654d35fbf2d6f72d71218c70160cab5655"
+ },
+ {
+  "design": {
+   "name": "50 products · 10 domains",
+   "layoutId": "number",
+   "sizeId": "portrait",
+   "themeId": "signal",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "The challenge",
+    "title": "",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "50",
+    "numberLabel": "products across 10 engineering domains, built and shipped one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-number-portrait-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "70aacac5b60005403837c01e66337f00aaa279f18b3cea0e364e3100a4ae2bd3"
+ },
+ {
+  "design": {
+   "name": "50 products · 10 domains",
+   "layoutId": "number",
+   "sizeId": "portrait",
+   "themeId": "signal",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "The challenge",
+    "title": "",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "50",
+    "numberLabel": "products across 10 engineering domains, built and shipped one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-number-portrait-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "77157cc0ff505536d2088418dfd6fa6bd16d84889e358a64d8f0d2042a570105"
+ },
+ {
+  "design": {
+   "name": "50 products · 10 domains",
+   "layoutId": "number",
+   "sizeId": "wide",
+   "themeId": "signal",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "The challenge",
+    "title": "",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "50",
+    "numberLabel": "products across 10 engineering domains, built and shipped one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-number-wide-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "ddec9e62f7ddc793187741823335ef426d6bc9030f22ad8bbe9774de4d33e907"
+ },
+ {
+  "design": {
+   "name": "50 products · 10 domains",
+   "layoutId": "number",
+   "sizeId": "wide",
+   "themeId": "signal",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "The challenge",
+    "title": "",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "50",
+    "numberLabel": "products across 10 engineering domains, built and shipped one at a time",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-number-wide-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "c309ae757e612b3b67b48b672e7b26d806463d1cc797c23bbd48abc2fc17d28e"
+ },
+ {
+  "design": {
+   "name": "One decision per project",
+   "layoutId": "quote",
+   "sizeId": "og",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Make every project demonstrate one engineering decision a reviewer can inspect in under a minute.",
+    "subtitle": "",
+    "author": "50 Projects Challenge playbook",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-quote-og-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "b36938e44927a22b7e49900d7bbe14a9d82104cb916a259cd0b09a92e0a7301e"
+ },
+ {
+  "design": {
+   "name": "One decision per project",
+   "layoutId": "quote",
+   "sizeId": "og",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Make every project demonstrate one engineering decision a reviewer can inspect in under a minute.",
+    "subtitle": "",
+    "author": "50 Projects Challenge playbook",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-quote-og-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "97109559a2dcf0af97da0d55734607e0fe617b60dc299a92e7cd4ea9a6a039a4"
+ },
+ {
+  "design": {
+   "name": "One decision per project",
+   "layoutId": "quote",
+   "sizeId": "square",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Make every project demonstrate one engineering decision a reviewer can inspect in under a minute.",
+    "subtitle": "",
+    "author": "50 Projects Challenge playbook",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-quote-square-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "5423c6cdc01966179f267153124dd78a70f361f3634fe517a979d2aa8788e89b"
+ },
+ {
+  "design": {
+   "name": "One decision per project",
+   "layoutId": "quote",
+   "sizeId": "square",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Make every project demonstrate one engineering decision a reviewer can inspect in under a minute.",
+    "subtitle": "",
+    "author": "50 Projects Challenge playbook",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-quote-square-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "f468b67afeac1bad722eb6afce7a7e53139bec74056ae48fd340df77ac55f212"
+ },
+ {
+  "design": {
+   "name": "One decision per project",
+   "layoutId": "quote",
+   "sizeId": "portrait",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Make every project demonstrate one engineering decision a reviewer can inspect in under a minute.",
+    "subtitle": "",
+    "author": "50 Projects Challenge playbook",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-quote-portrait-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "612448c937a980ed9cb2a0dda1a8cc29aba0d4d2ea21022daed117a5fb7a81a1"
+ },
+ {
+  "design": {
+   "name": "One decision per project",
+   "layoutId": "quote",
+   "sizeId": "portrait",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Make every project demonstrate one engineering decision a reviewer can inspect in under a minute.",
+    "subtitle": "",
+    "author": "50 Projects Challenge playbook",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-quote-portrait-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "8bc373cee191aa55de937f9e566d453fdb83ed1b5c979ba53f77ce522f18f6f6"
+ },
+ {
+  "design": {
+   "name": "One decision per project",
+   "layoutId": "quote",
+   "sizeId": "wide",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Make every project demonstrate one engineering decision a reviewer can inspect in under a minute.",
+    "subtitle": "",
+    "author": "50 Projects Challenge playbook",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-quote-wide-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "f909e0675730d84f012f825fe8257f88d7324f264e179f78e75020d7a0cb4b0d"
+ },
+ {
+  "design": {
+   "name": "One decision per project",
+   "layoutId": "quote",
+   "sizeId": "wide",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Make every project demonstrate one engineering decision a reviewer can inspect in under a minute.",
+    "subtitle": "",
+    "author": "50 Projects Challenge playbook",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-quote-wide-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "7b604f0c6d14453a719c2b42f52354d76d8bc8ad6905537fb87b472483495b06"
+ },
+ {
+  "design": {
+   "name": "Project card: CoverLab",
+   "layoutId": "project",
+   "sizeId": "og",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge",
+    "title": "CoverLab",
+    "subtitle": "Cover images that survive every aspect ratio.",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "01/50",
+    "numberLabel": "",
+    "tags": "Creative, React, TypeScript, opentype.js",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-project-og-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "ea4991bf4fc2e5d5a153d81c68ae10e667fe38b319b05648bb5f0f2b6cb894f5"
+ },
+ {
+  "design": {
+   "name": "Project card: CoverLab",
+   "layoutId": "project",
+   "sizeId": "og",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge",
+    "title": "CoverLab",
+    "subtitle": "Cover images that survive every aspect ratio.",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "01/50",
+    "numberLabel": "",
+    "tags": "Creative, React, TypeScript, opentype.js",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-project-og-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "9b8c95d4899cdbb8c5d74a0e97d9d18077072e57af6b580a84222522485db918"
+ },
+ {
+  "design": {
+   "name": "Project card: CoverLab",
+   "layoutId": "project",
+   "sizeId": "square",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge",
+    "title": "CoverLab",
+    "subtitle": "Cover images that survive every aspect ratio.",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "01/50",
+    "numberLabel": "",
+    "tags": "Creative, React, TypeScript, opentype.js",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-project-square-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "e67d31bb1a495431033050abea7edf96e47d221e1d366cddb7063c55d1ea1ce6"
+ },
+ {
+  "design": {
+   "name": "Project card: CoverLab",
+   "layoutId": "project",
+   "sizeId": "square",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge",
+    "title": "CoverLab",
+    "subtitle": "Cover images that survive every aspect ratio.",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "01/50",
+    "numberLabel": "",
+    "tags": "Creative, React, TypeScript, opentype.js",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-project-square-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "2b8c8812908a9803c1ebe2f351e7121fed811f452b9eae0fc12fb8bbe1de1ad8"
+ },
+ {
+  "design": {
+   "name": "Project card: CoverLab",
+   "layoutId": "project",
+   "sizeId": "portrait",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge",
+    "title": "CoverLab",
+    "subtitle": "Cover images that survive every aspect ratio.",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "01/50",
+    "numberLabel": "",
+    "tags": "Creative, React, TypeScript, opentype.js",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-project-portrait-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "7b9acf8349e1e30147c7b1fecf7c7335d34c4ecdbdd156149ef6eaa2cee434ee"
+ },
+ {
+  "design": {
+   "name": "Project card: CoverLab",
+   "layoutId": "project",
+   "sizeId": "portrait",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge",
+    "title": "CoverLab",
+    "subtitle": "Cover images that survive every aspect ratio.",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "01/50",
+    "numberLabel": "",
+    "tags": "Creative, React, TypeScript, opentype.js",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-project-portrait-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "8f672961c1cbdd9933245f8948f34050212d145f84daa7848ef509ef8438ccc1"
+ },
+ {
+  "design": {
+   "name": "Project card: CoverLab",
+   "layoutId": "project",
+   "sizeId": "wide",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge",
+    "title": "CoverLab",
+    "subtitle": "Cover images that survive every aspect ratio.",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "01/50",
+    "numberLabel": "",
+    "tags": "Creative, React, TypeScript, opentype.js",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-project-wide-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "f46bdd2c4542967eaebffb8ce3e713303845f2d8e591fb853c048c384b94e8b6"
+ },
+ {
+  "design": {
+   "name": "Project card: CoverLab",
+   "layoutId": "project",
+   "sizeId": "wide",
+   "themeId": "ink",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "50 Projects Challenge",
+    "title": "CoverLab",
+    "subtitle": "Cover images that survive every aspect ratio.",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "01/50",
+    "numberLabel": "",
+    "tags": "Creative, React, TypeScript, opentype.js",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-project-wide-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "d5d4aa7ff7b5704e4844bbee8631c55578c7ccc25e94e5a88b5fe2bf740470a9"
+ },
+ {
+  "design": {
+   "name": "Before / after",
+   "layoutId": "compare",
+   "sizeId": "og",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Resizing a cover image",
+    "subtitle": "",
+    "author": "CoverLab",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "Before",
+    "left": "Title clipped at 4:5, found after posting.",
+    "rightLabel": "After",
+    "right": "Title reflows, or a warning names the field and the fix.",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-compare-og-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "edd6745cf2e18fe289ddd6b16474f9e0d8c2047a24daf74db610c6a1067ffb50"
+ },
+ {
+  "design": {
+   "name": "Before / after",
+   "layoutId": "compare",
+   "sizeId": "og",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Resizing a cover image",
+    "subtitle": "",
+    "author": "CoverLab",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "Before",
+    "left": "Title clipped at 4:5, found after posting.",
+    "rightLabel": "After",
+    "right": "Title reflows, or a warning names the field and the fix.",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-compare-og-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "2702c443aaef49b39be50e3e32fc8b613ec6839dccbef8d7241ce9dba835e702"
+ },
+ {
+  "design": {
+   "name": "Before / after",
+   "layoutId": "compare",
+   "sizeId": "square",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Resizing a cover image",
+    "subtitle": "",
+    "author": "CoverLab",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "Before",
+    "left": "Title clipped at 4:5, found after posting.",
+    "rightLabel": "After",
+    "right": "Title reflows, or a warning names the field and the fix.",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-compare-square-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "93f5322bddf0c34abc86f4dfa8be01ac2c75bcd16be059052ea014d8a5a273d0"
+ },
+ {
+  "design": {
+   "name": "Before / after",
+   "layoutId": "compare",
+   "sizeId": "square",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Resizing a cover image",
+    "subtitle": "",
+    "author": "CoverLab",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "Before",
+    "left": "Title clipped at 4:5, found after posting.",
+    "rightLabel": "After",
+    "right": "Title reflows, or a warning names the field and the fix.",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-compare-square-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "90da3ccd5ac259d8f8c4eb84d6f0f767c8bec6cd8e5390bfab63f8f7507678c1"
+ },
+ {
+  "design": {
+   "name": "Before / after",
+   "layoutId": "compare",
+   "sizeId": "portrait",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Resizing a cover image",
+    "subtitle": "",
+    "author": "CoverLab",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "Before",
+    "left": "Title clipped at 4:5, found after posting.",
+    "rightLabel": "After",
+    "right": "Title reflows, or a warning names the field and the fix.",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-compare-portrait-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "81507f154553ea570176ceb7a12eb06986a6845486bd7cd1880e4e7e42913425"
+ },
+ {
+  "design": {
+   "name": "Before / after",
+   "layoutId": "compare",
+   "sizeId": "portrait",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Resizing a cover image",
+    "subtitle": "",
+    "author": "CoverLab",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "Before",
+    "left": "Title clipped at 4:5, found after posting.",
+    "rightLabel": "After",
+    "right": "Title reflows, or a warning names the field and the fix.",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-compare-portrait-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "4121a4fde890c448580159e9b19598a878eb63cfd429007b48bd8087641ac7ee"
+ },
+ {
+  "design": {
+   "name": "Before / after",
+   "layoutId": "compare",
+   "sizeId": "wide",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Resizing a cover image",
+    "subtitle": "",
+    "author": "CoverLab",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "Before",
+    "left": "Title clipped at 4:5, found after posting.",
+    "rightLabel": "After",
+    "right": "Title reflows, or a warning names the field and the fix.",
+    "items": "",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-compare-wide-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "409875ac372876bb3fa242210c1f4b9f5def0e804793274ebb9480cad8c50806"
+ },
+ {
+  "design": {
+   "name": "Before / after",
+   "layoutId": "compare",
+   "sizeId": "wide",
+   "themeId": "paper",
+   "fontPairId": "editorial",
+   "content": {
+    "eyebrow": "",
+    "title": "Resizing a cover image",
+    "subtitle": "",
+    "author": "CoverLab",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "Before",
+    "left": "Title clipped at 4:5, found after posting.",
+    "rightLabel": "After",
+    "right": "Title reflows, or a warning names the field and the fix.",
+    "items": "",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-compare-wide-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "f57479c754acf6aa1238ac63aed733a6a4864da343ab058866799ca557173027"
+ },
+ {
+  "design": {
+   "name": "Launch checklist",
+   "layoutId": "checklist",
+   "sizeId": "og",
+   "themeId": "mint",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "Definition of done",
+    "title": "Before a project ships",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "Product doc approved\nCore behaviour tested\nDeployed with a live URL\nREADME explains one decision",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-checklist-og-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "573e53e5dd37e5d38d9cd7f0058367f2b9e65db36917a51bb2abf11f8290ecaf"
+ },
+ {
+  "design": {
+   "name": "Launch checklist",
+   "layoutId": "checklist",
+   "sizeId": "og",
+   "themeId": "mint",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "Definition of done",
+    "title": "Before a project ships",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "Product doc approved\nCore behaviour tested\nDeployed with a live URL\nREADME explains one decision",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-checklist-og-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "6709e4ab7202ab6084e4d509a2ce29a0ed4f6b2c2a1b878cf9327acf43c86313"
+ },
+ {
+  "design": {
+   "name": "Launch checklist",
+   "layoutId": "checklist",
+   "sizeId": "square",
+   "themeId": "mint",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "Definition of done",
+    "title": "Before a project ships",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "Product doc approved\nCore behaviour tested\nDeployed with a live URL\nREADME explains one decision",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-checklist-square-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "4d67586848b9885e13be3f0802d6f5d23d4b67d7992f0ff64174478084febccf"
+ },
+ {
+  "design": {
+   "name": "Launch checklist",
+   "layoutId": "checklist",
+   "sizeId": "square",
+   "themeId": "mint",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "Definition of done",
+    "title": "Before a project ships",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "Product doc approved\nCore behaviour tested\nDeployed with a live URL\nREADME explains one decision",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-checklist-square-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "b57fa47a1c0dc8263aa10e4f5e6fc921f91b574761df9ad9c46579fca13f89dd"
+ },
+ {
+  "design": {
+   "name": "Launch checklist",
+   "layoutId": "checklist",
+   "sizeId": "portrait",
+   "themeId": "mint",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "Definition of done",
+    "title": "Before a project ships",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "Product doc approved\nCore behaviour tested\nDeployed with a live URL\nREADME explains one decision",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-checklist-portrait-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "766f1f3ede84bc6b3faa528d28351000b38a4e5c9686eaac79a80fa87dafc6be"
+ },
+ {
+  "design": {
+   "name": "Launch checklist",
+   "layoutId": "checklist",
+   "sizeId": "portrait",
+   "themeId": "mint",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "Definition of done",
+    "title": "Before a project ships",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "Product doc approved\nCore behaviour tested\nDeployed with a live URL\nREADME explains one decision",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-checklist-portrait-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "19cf79f0975e806f415bf07eca07799a2b9954c8b626a2dc45e66c58812ede8c"
+ },
+ {
+  "design": {
+   "name": "Launch checklist",
+   "layoutId": "checklist",
+   "sizeId": "wide",
+   "themeId": "mint",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "Definition of done",
+    "title": "Before a project ships",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "Product doc approved\nCore behaviour tested\nDeployed with a live URL\nREADME explains one decision",
+    "stats": ""
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-checklist-wide-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "03797adb151b97aed189e35e24bbac3b6c7faf8821fb9bf6aa3224459b3fbc85"
+ },
+ {
+  "design": {
+   "name": "Launch checklist",
+   "layoutId": "checklist",
+   "sizeId": "wide",
+   "themeId": "mint",
+   "fontPairId": "technical",
+   "content": {
+    "eyebrow": "Definition of done",
+    "title": "Before a project ships",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "Product doc approved\nCore behaviour tested\nDeployed with a live URL\nREADME explains one decision",
+    "stats": ""
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-checklist-wide-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "9df04784af7fe2927223a111e02ab2b68ac434673267902372278f6e33d907b8"
+ },
+ {
+  "design": {
+   "name": "Stat grid",
+   "layoutId": "stats",
+   "sizeId": "og",
+   "themeId": "carbon",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "CoverLab v1.1",
+    "title": "What ships in the box",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": "10 | layouts\n4 | sizes\n8 | themes\n5 | export formats"
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-stats-og-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "0c23d5ad9f8a671721d8c2cd68b13507870207d02daf3cee8ffd0cfaf7d5747f"
+ },
+ {
+  "design": {
+   "name": "Stat grid",
+   "layoutId": "stats",
+   "sizeId": "og",
+   "themeId": "carbon",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "CoverLab v1.1",
+    "title": "What ships in the box",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": "10 | layouts\n4 | sizes\n8 | themes\n5 | export formats"
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-stats-og-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "4d057c1de8203ca89265c62f573803a1b8c3be6815c856115d8bb149d5a2581d"
+ },
+ {
+  "design": {
+   "name": "Stat grid",
+   "layoutId": "stats",
+   "sizeId": "square",
+   "themeId": "carbon",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "CoverLab v1.1",
+    "title": "What ships in the box",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": "10 | layouts\n4 | sizes\n8 | themes\n5 | export formats"
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-stats-square-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "7c9f0f28f7743d56c5dc8c2d0ea36f827dfae157229cb9725a62fc7f6beabb7d"
+ },
+ {
+  "design": {
+   "name": "Stat grid",
+   "layoutId": "stats",
+   "sizeId": "square",
+   "themeId": "carbon",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "CoverLab v1.1",
+    "title": "What ships in the box",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": "10 | layouts\n4 | sizes\n8 | themes\n5 | export formats"
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-stats-square-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "149d56a195f19e3a539b84241e37ca464cf8792eabbcf268bd40a01c6af61f52"
+ },
+ {
+  "design": {
+   "name": "Stat grid",
+   "layoutId": "stats",
+   "sizeId": "portrait",
+   "themeId": "carbon",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "CoverLab v1.1",
+    "title": "What ships in the box",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": "10 | layouts\n4 | sizes\n8 | themes\n5 | export formats"
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-stats-portrait-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "91118842b2e9d6a1f0619e8f5e33526925d830007070926ba0a07df980d633a7"
+ },
+ {
+  "design": {
+   "name": "Stat grid",
+   "layoutId": "stats",
+   "sizeId": "portrait",
+   "themeId": "carbon",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "CoverLab v1.1",
+    "title": "What ships in the box",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": "10 | layouts\n4 | sizes\n8 | themes\n5 | export formats"
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-stats-portrait-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "d12fcb8766782086c544a46dcaee7c2b993cf566ae07347cf17ae6288c4ad0d2"
+ },
+ {
+  "design": {
+   "name": "Stat grid",
+   "layoutId": "stats",
+   "sizeId": "wide",
+   "themeId": "carbon",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "CoverLab v1.1",
+    "title": "What ships in the box",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": "10 | layouts\n4 | sizes\n8 | themes\n5 | export formats"
+   },
+   "accent": null,
+   "customFont": null,
+   "image": null,
+   "logo": null,
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-stats-wide-plain",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "1e5d9202cd7b3c104e3e61e95d71e17c199da012b4a25ae6154aef3b84079bf9"
+ },
+ {
+  "design": {
+   "name": "Stat grid",
+   "layoutId": "stats",
+   "sizeId": "wide",
+   "themeId": "carbon",
+   "fontPairId": "grotesk",
+   "content": {
+    "eyebrow": "CoverLab v1.1",
+    "title": "What ships in the box",
+    "subtitle": "",
+    "author": "Danial Wajahat",
+    "code": "",
+    "number": "",
+    "numberLabel": "",
+    "tags": "",
+    "leftLabel": "",
+    "left": "",
+    "rightLabel": "",
+    "right": "",
+    "items": "",
+    "stats": "10 | layouts\n4 | sizes\n8 | themes\n5 | export formats"
+   },
+   "accent": "#3B82F6",
+   "customFont": null,
+   "image": {
+    "blobId": "img",
+    "width": 1600,
+    "height": 900,
+    "focalX": 0.3,
+    "focalY": 0.6
+   },
+   "logo": {
+    "blobId": "logo",
+    "width": 400,
+    "height": 100
+   },
+   "typeScale": {
+    "base": 22,
+    "ratio": 1.333
+   },
+   "id": "legacy-stats-wide-assets",
+   "createdAt": 1,
+   "updatedAt": 1
+  },
+  "sha256": "216757e62813ab73437b508b6fe597d01b3909bb672129c549a6383f9ceb69bc"
+ }
+]

@@ -5,23 +5,29 @@
 // device that made the design.
 
 import { deflateSync, Inflate } from 'fflate';
-import type { Design } from './design.js';
+import { DEFAULT_COMPOSITION, type Design } from './design.js';
 import { normalizeDesign } from './schema.js';
 
-export const SHARE_VERSION = 1;
+/** Version 2 (v1.2) adds composition, per-size overrides, decor, and layout revision. Version 1 links still open. */
+export const SHARE_VERSION = 2;
+export const SUPPORTED_SHARE_VERSIONS = [1, 2];
 /** Longest payload accepted (characters). Links this long still work in every major browser. */
 export const MAX_PAYLOAD_CHARS = 12_000;
 /** Largest decompressed JSON accepted (bytes), so a tiny payload cannot expand without limit. */
 export const MAX_INFLATED_BYTES = 64 * 1024;
 
-type SharedDesign = Pick<Design, 'name' | 'layoutId' | 'sizeId' | 'themeId' | 'fontPairId' | 'accent' | 'typeScale'> & {
+type SharedDesign = Pick<
+  Design,
+  'name' | 'layoutId' | 'sizeId' | 'themeId' | 'fontPairId' | 'accent' | 'typeScale' | 'composition' | 'overrides' | 'decor' | 'layoutRevision'
+> & {
   content: Partial<Design['content']>;
 };
+type SharedPayload = Omit<SharedDesign, 'composition' | 'overrides' | 'decor'> & Partial<Pick<SharedDesign, 'composition' | 'overrides' | 'decor'>>;
 
 export function toSharePayload(design: Design): string {
   const content: Partial<Design['content']> = {};
   for (const [k, v] of Object.entries(design.content) as [keyof Design['content'], string][]) if (v) content[k] = v;
-  const shared: SharedDesign = {
+  const shared: SharedPayload = {
     name: design.name,
     layoutId: design.layoutId,
     sizeId: design.sizeId,
@@ -29,8 +35,13 @@ export function toSharePayload(design: Design): string {
     fontPairId: design.fontPairId,
     accent: design.accent,
     typeScale: design.typeScale,
+    layoutRevision: design.layoutRevision,
     content,
   };
+  // Defaults are left out to keep links short; the decoder fills them back in.
+  if (JSON.stringify(design.composition) !== JSON.stringify(DEFAULT_COMPOSITION)) shared.composition = design.composition;
+  if (Object.keys(design.overrides).length) shared.overrides = design.overrides;
+  if (design.decor !== 'none') shared.decor = design.decor;
   const json = JSON.stringify({ v: SHARE_VERSION, d: shared });
   return base64url(deflateSync(new TextEncoder().encode(json), { level: 9 }));
 }
@@ -57,8 +68,15 @@ export function fromSharePayload(payload: string, opts: { newId: () => string; n
   } catch {
     return { ok: false, error: 'This link is damaged (bad JSON).' };
   }
-  if (typeof parsed !== 'object' || parsed === null || (parsed as { v?: unknown }).v !== SHARE_VERSION) {
-    return { ok: false, error: 'This link was made by a different version of CoverLab.' };
+  const version = typeof parsed === 'object' && parsed !== null ? (parsed as { v?: unknown }).v : undefined;
+  if (typeof version !== 'number' || !SUPPORTED_SHARE_VERSIONS.includes(version)) {
+    return {
+      ok: false,
+      error:
+        typeof version === 'number' && version > SHARE_VERSION
+          ? 'This link was made by a newer version of CoverLab. Reload the page to update, then open it again.'
+          : 'This link was made by a different version of CoverLab.',
+    };
   }
   const raw = (parsed as { d?: unknown }).d;
   // Never trust ids or picture references from a link.
