@@ -39,5 +39,5 @@ Next up: LoanShelf, equipment lending for labs and small production teams.
 
 - [x] No invented metrics or claims (test counts and pixel comparison are from docs/04-qa.md)
 - [x] Simulated parts: none
-- [ ] Links work when logged out (after deploy and making the repo public)
+- [x] Links work when logged out (repo public 2026-12-01; demo, repo and README images return 200)
 - [ ] Danial approved the final text
