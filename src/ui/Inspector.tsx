@@ -26,7 +26,7 @@ export function Inspector() {
     <aside
       id="inspector"
       aria-label="Editor controls"
-      className="hidden w-80 shrink-0 overflow-y-auto border-l border-hair bg-panel md:block xl:w-[22rem]"
+      className="relative hidden w-80 shrink-0 overflow-y-auto border-l border-hair bg-panel md:block xl:w-[22rem]"
     >
       <ContentSection design={current} scene={scene} />
       <StyleSection design={current} />

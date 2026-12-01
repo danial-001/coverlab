@@ -17,7 +17,7 @@ export function LeftRail() {
   return (
     <aside
       aria-label="Layouts and saved designs"
-      className="hidden w-64 shrink-0 flex-col overflow-y-auto border-r border-hair bg-panel md:flex xl:w-72"
+      className="relative hidden w-64 shrink-0 flex-col overflow-y-auto border-r border-hair bg-panel md:flex xl:w-72"
     >
       <section className="border-b border-hair p-4">
         <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">Layouts</h2>
