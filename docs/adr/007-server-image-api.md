@@ -23,7 +23,7 @@ Option 3.
 
 ## Consequences
 
-- One layout engine and one serializer still drive every output. The end-to-end suite compares the server PNG with the browser's PNG export of the same design: **0.016%** of pixels differ in Chromium and **0.001%** in WebKit. The test fails above 0.5%.
+- One layout engine and one serializer still drive every output. The end-to-end suite compares the server PNG with the browser's PNG export of the same design: **0.016%** of pixels differ in Chromium and **0.001%** in WebKit. The test fails above 0.5% on Windows and macOS. On all platforms it also checks geometry: the same lines in the same places, and no line drawn wider than measured beyond the 2% margin. On Linux, Chromium draws hinted body text about 2.4% narrower than measured, which is safe.
 - The comparison paid for itself on day one. It first showed about 0.5% difference (1.1% on Linux CI), with text drifting right along each line. That exposed a v1 measurement bug: opentype.js reported no kerning for fonts that store it in GPOS extension lookups. The fix is `gposKern.ts` (see ADR 005).
 - The function bundles resvg's native binary and the font files (`includeFiles` in `vercel.json`).
 - This is the project's only server code. Everything else stays in the browser.
