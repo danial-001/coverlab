@@ -15,7 +15,8 @@ test('firefox carousel crash diagnosis', async ({ page, browserName }) => {
   await page.getByRole('button', { name: 'Restore…' }).click();
   const restore = page.getByRole('dialog', { name: 'Restore or import' });
   await restore.getByTestId('restore-input').setInputFiles({ name: 'seed.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
-  await restore.getByRole('button', { name: 'Add to my designs' }).click();
+  await restore.getByRole('radio', { name: /Replace/ }).click();
+  await restore.getByRole('button', { name: 'Replace my designs' }).click();
   await restore.getByRole('button', { name: 'Done' }).click();
   log.push('restored');
   try {
@@ -31,6 +32,12 @@ test('firefox carousel crash diagnosis', async ({ page, browserName }) => {
     log.push('after wait ok');
     const t = await dialog.getByRole('list', { name: 'Carousel slides' }).getByRole('listitem').count();
     log.push(`listitems ${t}`);
+    log.push('disabled ' + (await dialog.getByRole('button', { name: /^\+ Slide/ }).first().isDisabled()));
+    log.push('text ok ' + (await dialog.textContent())!.includes('up to 20 slides'));
+    const ps = dialog.getByRole('list', { name: 'Carousel slides' }).getByRole('listitem').locator('p');
+    log.push('p count ' + (await ps.count()));
+    log.push('p texts ' + (await ps.allTextContents()).length);
+    log.push('done');
   } catch (e) {
     log.push(`ERROR ${(e as Error).message.split('\n')[0]}`);
   }
