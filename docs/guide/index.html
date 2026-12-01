@@ -1,0 +1,537 @@
+<title>CoverLab User Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: sticky contents rail on the left, one reading column of steps and real screenshots on the right. */
+  :root {
+    --bg: #f6f7f9; --surface: #ffffff; --fg: #17191f; --fg-2: #555b68; --line: #dfe2e8;
+    --accent: #d9481f; --accent-soft: #fde9e2; --code-bg: #eef0f4; --ok: #17804a;
+    --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #101216; --surface: #171a20; --fg: #eceef2; --fg-2: #a4aab6; --line: #2a2f38;
+    --accent: #ff7a59; --accent-soft: #3a2119; --code-bg: #1f232b; --ok: #4fcf8a; color-scheme: dark } }
+  :root[data-theme="dark"] {
+    --bg: #101216; --surface: #171a20; --fg: #eceef2; --fg-2: #a4aab6; --line: #2a2f38;
+    --accent: #ff7a59; --accent-soft: #3a2119; --code-bg: #1f232b; --ok: #4fcf8a; color-scheme: dark }
+
+  body { background: var(--bg); color: var(--fg); font: 16px/1.65 var(--body); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding-block: 40px 96px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; }
+  @media (max-width: 960px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } nav.toc { position: static; max-height: none; } }
+
+  nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; font-size: 14px; }
+  nav.toc .brand { font: 700 20px/1.2 var(--display); margin-bottom: 4px; }
+  nav.toc .brand span { color: var(--accent); }
+  nav.toc p { color: var(--fg-2); font-size: 13px; margin: 0 0 18px; }
+  nav.toc h4 { font: 600 11px/1 var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--fg-2); margin: 18px 0 8px; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  nav.toc a { color: var(--fg); text-decoration: none; display: block; padding: 3px 8px; border-radius: 6px; }
+  nav.toc a:hover, nav.toc a:focus-visible { background: var(--accent-soft); outline: none; }
+
+  main { min-width: 0; max-width: 860px; }
+  header.intro h1 { font: 700 clamp(34px, 5vw, 48px)/1.05 var(--display); letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; }
+  header.intro .lede { font-size: 18px; color: var(--fg-2); max-width: 62ch; margin: 0 0 20px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0 0 8px; padding: 0; list-style: none; }
+  .facts li { font: 500 13px/1 var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; }
+  .facts li b { color: var(--accent); font-weight: 500; }
+  a { color: var(--accent); }
+
+  section { padding-top: 56px; scroll-margin-top: 16px; }
+  section > h2 { font: 700 28px/1.15 var(--display); letter-spacing: -.01em; margin: 0 0 6px; text-wrap: balance; }
+  section > .sub { color: var(--fg-2); margin: 0 0 20px; max-width: 64ch; }
+  h3 { font: 600 18px/1.3 var(--display); margin: 28px 0 8px; }
+  p, li { max-width: 66ch; }
+  .part { font: 600 12px/1 var(--body); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin: 72px 0 -32px; }
+
+  figure { margin: 18px 0 22px; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(15, 20, 30, .08); background: var(--surface); }
+  figure.narrow img { max-width: 520px; }
+  figure.phones { display: flex; flex-wrap: wrap; gap: 18px; }
+  figure.phones img { width: 240px; max-width: 100%; }
+  figure.phones figcaption { flex-basis: 100%; }
+  figcaption { font-size: 13px; color: var(--fg-2); margin-top: 10px; }
+
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+  ol.steps > li { counter-increment: s; position: relative; padding-left: 40px; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--fg); color: var(--bg); font: 600 13px/26px var(--body); text-align: center; }
+  ul.legend { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+  ul.legend li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .pin { width: 24px; height: 24px; border-radius: 50%; background: #ff5a36; color: #fff; font: 700 13px/24px var(--body); text-align: center; }
+
+  kbd, code { font: 500 .86em var(--mono); background: var(--code-bg); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; white-space: nowrap; }
+  .ui { font-weight: 600; }
+  .tip { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-size: 15px; }
+  .tip b { color: var(--accent); }
+
+  .table { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); margin: 14px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  thead th { font: 600 12px/1.2 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--fg-2); }
+  td.num, th.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--fg-2); font-size: 14px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Contents">
+    <div class="brand">Cover<span>Lab</span> guide</div>
+    <p>Every control, with real screenshots.</p>
+    <h4>Start</h4>
+    <ol>
+      <li><a href="#quick-start">Quick start</a></li>
+      <li><a href="#tour">The editor at a glance</a></li>
+    </ol>
+    <h4>Designs</h4>
+    <ol>
+      <li><a href="#create">Create a design</a></li>
+      <li><a href="#manage">Manage your designs</a></li>
+    </ol>
+    <h4>Edit</h4>
+    <ol>
+      <li><a href="#text">Edit text</a></li>
+      <li><a href="#checks">Checks and fixes</a></li>
+      <li><a href="#layout">Layouts</a></li>
+      <li><a href="#colour">Colour and decoration</a></li>
+      <li><a href="#type">Type</a></li>
+      <li><a href="#composition">Composition</a></li>
+      <li><a href="#images">Images, logo and fonts</a></li>
+    </ol>
+    <h4>Sizes</h4>
+    <ol>
+      <li><a href="#sizes">Switch sizes</a></li>
+      <li><a href="#all-sizes">All sizes and overrides</a></li>
+      <li><a href="#view">Zoom, guides, preview</a></li>
+    </ol>
+    <h4>Finish</h4>
+    <ol>
+      <li><a href="#brand">Brand kits</a></li>
+      <li><a href="#share">Share</a></li>
+      <li><a href="#export">Export</a></li>
+      <li><a href="#backup">Back up and restore</a></li>
+    </ol>
+    <h4>More</h4>
+    <ol>
+      <li><a href="#interface">Light or dark interface</a></li>
+      <li><a href="#phone">On a phone</a></li>
+      <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+      <li><a href="#data">Where your work is saved</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <header class="intro">
+      <h1>CoverLab user guide</h1>
+      <p class="lede">CoverLab makes cover images for posts, link previews and slides. You write the text once, and it lays the design out separately for four sizes, checks that every line fits and stays readable, and exports exactly what you see.</p>
+      <ul class="facts">
+        <li><b>Open</b> coverlab-danialwajahat.vercel.app</li>
+        <li><b>Sizes</b> 1.91:1 · 1:1 · 4:5 · 16:9</li>
+        <li><b>Account</b> none needed</li>
+      </ul>
+      <p>Open <a href="https://coverlab-danialwajahat.vercel.app">coverlab-danialwajahat.vercel.app</a> in any modern browser. There is nothing to install and no sign-in. All screenshots below are from the real app.</p>
+    </header>
+
+    <section id="quick-start">
+      <h2>Quick start</h2>
+      <p class="sub">Five steps from an empty screen to a finished image.</p>
+      <ol class="steps">
+        <li>Open the <span class="ui">Templates</span> tab on the left and click <span class="ui">Use</span> on a template you like. A new design opens with sample text.</li>
+        <li>Double-click any text on the canvas and type your own. Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to finish (or <kbd>Enter</kbd> in a one-line field).</li>
+        <li>Watch the status bar under the canvas. <span class="ui">All text fits</span> means you are fine. If it shows a check, open it and click a suggested fix.</li>
+        <li>Press <kbd>A</kbd> to see the design in all four sizes side by side.</li>
+        <li>Click <span class="ui">Export</span> (top right), choose what to download, and click the orange download button.</li>
+      </ol>
+    </section>
+
+    <section id="tour">
+      <h2>The editor at a glance</h2>
+      <p class="sub">The window has five areas. The numbers on the screenshot match the list.</p>
+      <figure>
+        <img src="img/01-overview.jpg" alt="The CoverLab editor with five areas highlighted: library, top bar, canvas, inspector and status bar" width="1600" height="1000">
+      </figure>
+      <ul class="legend">
+        <li><span class="pin">1</span><div><b>Library.</b> Your saved designs (<span class="ui">My designs</span>) and the starting points (<span class="ui">Templates</span>). Search, filter, and back up from here.</div></li>
+        <li><span class="pin">2</span><div><b>Top bar.</b> Design name and save status, the four sizes, the All sizes view, undo and redo, guides, interface theme, help, <span class="ui">Brand kits</span>, <span class="ui">Share</span>, panel toggles, and <span class="ui">Export</span>.</div></li>
+        <li><span class="pin">3</span><div><b>Canvas.</b> The design at its real proportions. Click a text block to select it; double-click to type on it.</div></li>
+        <li><span class="pin">4</span><div><b>Inspector.</b> The checks summary at the top, then three tabs: <span class="ui">Content</span> (text), <span class="ui">Appearance</span> (layout, colour, type, composition) and <span class="ui">Assets</span> (image, logo, fonts).</div></li>
+        <li><span class="pin">5</span><div><b>Status bar.</b> Pixel size and ratio, the fit status, <span class="ui">Preview in context</span>, zoom controls, and full-screen preview.</div></li>
+      </ul>
+    </section>
+
+    <p class="part">Designs</p>
+
+    <section id="create">
+      <h2>Create a design</h2>
+      <p class="sub">Start blank, or start from a template and replace its text.</p>
+      <h3>The New menu</h3>
+      <figure class="narrow">
+        <img src="img/02-new-menu.jpg" alt="The New menu open in the library, listing Blank design and the templates" width="760" height="640">
+      </figure>
+      <ol class="steps">
+        <li>Click <span class="ui">New</span> at the top of the library.</li>
+        <li>Pick <span class="ui">Blank design</span>, or one of the templates listed below it. <span class="ui">All templates…</span> opens the Templates tab.</li>
+      </ol>
+      <h3>The Templates tab</h3>
+      <figure class="narrow">
+        <img src="img/03-templates.jpg" alt="The Templates tab with the Use button and the more-options button of the Project card template highlighted" width="760" height="1000">
+      </figure>
+      <ul class="legend">
+        <li><span class="pin">1</span><div><span class="ui">Use</span> creates a new design from that template. Your other designs are not touched.</div></li>
+        <li><span class="pin">2</span><div>The <span class="ui">⋯</span> button opens more options for the template.</div></li>
+      </ul>
+      <figure class="narrow">
+        <img src="img/04-template-menu.jpg" alt="Template options menu with New design from this template and Apply look to current design" width="760" height="1000">
+      </figure>
+      <p><span class="ui">Apply look to current design</span> copies the template's layout, theme, fonts, accent, decoration and spacing onto the design you have open, and keeps your text. Use it to try a different style without retyping anything. You can undo it with <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
+    </section>
+
+    <section id="manage">
+      <h2>Manage your designs</h2>
+      <p class="sub">Every design is saved automatically as you work. The top bar shows <span class="ui">Saved</span> when it is stored.</p>
+      <figure class="narrow">
+        <img src="img/05-design-menu.jpg" alt="Actions menu for a design: Rename, Duplicate, Add to collection, Download design file, Move to trash" width="760" height="640">
+      </figure>
+      <p>Click <span class="ui">⋯</span> next to a design for its actions:</p>
+      <div class="table"><table>
+        <thead><tr><th>Action</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>Rename</td><td>Changes the design's name. You can also edit the name in the top bar.</td></tr>
+          <tr><td>Duplicate</td><td>Makes a copy you can change separately.</td></tr>
+          <tr><td>Add to collection…</td><td>Groups designs under a name, such as "Launch posts". Leave the name empty to remove it.</td></tr>
+          <tr><td>Download design file</td><td>Saves this one design as a file that someone else can open with <span class="ui">Restore…</span>.</td></tr>
+          <tr><td>Move to trash</td><td>Removes it from the list. A message appears with <span class="ui">Undo</span>.</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li><b>Find a design:</b> type in <span class="ui">Search designs</span>.</li>
+        <li><b>Filter:</b> the <span class="ui">Show</span> menu switches between all designs, one collection, and <span class="ui">Trash</span>.</li>
+        <li><b>Recover from the trash:</b> show the Trash, open <span class="ui">⋯</span> on the design, and choose <span class="ui">Restore</span>. <span class="ui">Delete forever</span> cannot be undone.</li>
+      </ul>
+    </section>
+
+    <p class="part">Edit</p>
+
+    <section id="text">
+      <h2>Edit text</h2>
+      <p class="sub">You can type on the canvas or in the Content tab. Both edit the same text.</p>
+      <h3>Select a block on the canvas</h3>
+      <figure>
+        <img src="img/06-select-block.jpg" alt="The one-liner selected on the canvas, its small toolbar, and its field in the inspector highlighted" width="1600" height="1000">
+      </figure>
+      <ul class="legend">
+        <li><span class="pin">1</span><div>Click a text block to select it. It gets an outline.</div></li>
+        <li><span class="pin">2</span><div>A small toolbar names the block and offers <span class="ui">Edit</span>.</div></li>
+        <li><span class="pin">3</span><div>The matching field in the inspector is focused, so you can type there straight away.</div></li>
+      </ul>
+      <h3>Type directly on the canvas</h3>
+      <figure>
+        <img src="img/07-inline-edit.jpg" alt="Inline editor open on the title, with the new text typed in" width="992" height="900">
+      </figure>
+      <ol class="steps">
+        <li>Double-click the block, or select it and press <kbd>Enter</kbd>.</li>
+        <li>Type. In a multi-line block, <kbd>Enter</kbd> starts a new line.</li>
+        <li>Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to keep the change (just <kbd>Enter</kbd> in one-line blocks), or <kbd>Esc</kbd> to cancel it.</li>
+      </ol>
+      <h3>The Content tab</h3>
+      <figure class="narrow">
+        <img src="img/08-content-fields.jpg" alt="Content tab with fields for Series, Progress, Project name, One-liner, Tags and Author" width="344" height="944">
+      </figure>
+      <p>Each layout has its own fields. Next to each label, CoverLab shows what it measured, for example <code>96px · 2 ln · 32</code>: the current font size, the number of lines, and the number of characters.</p>
+      <ul>
+        <li><b>Tags</b> are separated by commas.</li>
+        <li><b>Progress</b> such as <code>01/50</code> is also drawn as a small bar.</li>
+        <li>Press <kbd>Enter</kbd> in a text box to force a line break where you want one.</li>
+      </ul>
+    </section>
+
+    <section id="checks">
+      <h2>Checks and fixes</h2>
+      <p class="sub">CoverLab never cuts text off silently. If something will not fit at a readable size, or is hard to read against its background, it tells you.</p>
+      <figure>
+        <img src="img/09-checks.jpg" alt="A long one-liner triggers a check: the status bar shows 1 check and the inspector explains it with a Use compact spacing button" width="1600" height="1000">
+      </figure>
+      <ul class="legend">
+        <li><span class="pin">1</span><div>The status bar changes from <span class="ui">All text fits</span> to the number of open checks.</div></li>
+        <li><span class="pin">2</span><div>The checks panel says which block, what is wrong, and roughly how much to shorten. The same note appears under the field.</div></li>
+      </ul>
+      <p>There are three kinds of check:</p>
+      <ul>
+        <li><b>Too much text:</b> a block needs more lines than the layout allows, even at the smallest readable size.</li>
+        <li><b>Too small:</b> text would have to shrink below its readable size.</li>
+        <li><b>Low contrast:</b> text is below a 4.5:1 contrast ratio against what is behind it.</li>
+      </ul>
+      <p>Buttons under a check are suggested fixes, such as <span class="ui">Use compact spacing</span>, a taller size, another layout or a different theme. Each one is tested before it is offered: it must clear the check without causing a new one. A fix never changes your words.</p>
+      <div class="tip"><b>Before you export.</b> If any size still has an open check, the Export window says so and offers <span class="ui">Review issues</span>. You can still download, but the button says "anyway".</div>
+    </section>
+
+    <section id="layout">
+      <h2>Layouts</h2>
+      <p class="sub">Open <span class="ui">Appearance</span>. The first section shows every layout as a live preview of your own text.</p>
+      <figure class="narrow">
+        <img src="img/10-layout.jpg" alt="Layout section with previews: Headline, Statement, Split image, Code snippet, Big number, Quote, Project card, Before / after, Checklist, Stat grid" width="344" height="944">
+      </figure>
+      <div class="table"><table>
+        <thead><tr><th>Layout</th><th>Good for</th></tr></thead>
+        <tbody>
+          <tr><td>Headline</td><td>A title with a short line under it.</td></tr>
+          <tr><td>Statement</td><td>One large sentence.</td></tr>
+          <tr><td>Split image</td><td>Text on one side, your picture on the other.</td></tr>
+          <tr><td>Code snippet</td><td>A short piece of code with a title.</td></tr>
+          <tr><td>Big number</td><td>One figure that carries the message.</td></tr>
+          <tr><td>Quote</td><td>A quotation and who said it.</td></tr>
+          <tr><td>Project card</td><td>Series, progress, name, one-liner, tags and an optional picture.</td></tr>
+          <tr><td>Before / after</td><td>Two labelled sides to compare.</td></tr>
+          <tr><td>Checklist</td><td>A short list of done items.</td></tr>
+          <tr><td>Stat grid</td><td>Several numbers with labels.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Switching layout keeps the text you have typed. The Content tab then shows the fields that layout uses.</p>
+    </section>
+
+    <section id="colour">
+      <h2>Colour and decoration</h2>
+      <figure class="narrow">
+        <img src="img/11-colour.jpg" alt="Colour section: theme swatches, Light version: Paper button, accent colours, and the Decoration options" width="344" height="944">
+      </figure>
+      <ul class="legend">
+        <li><span class="pin">1</span><div><span class="ui">Light version</span> (or <span class="ui">Dark version</span>) switches to the theme's partner in one click, for example Ink to Paper.</div></li>
+        <li><span class="pin">2</span><div><b>Theme.</b> Eight themes: Ink, Paper, Signal, Forest, Mono, Sunrise, Mint and Carbon. The small dot shows each theme's accent colour.</div></li>
+        <li><span class="pin">3</span><div><b>Decoration.</b> <span class="ui">None</span>, <span class="ui">Grid</span>, <span class="ui">Shapes</span>, <span class="ui">Glow</span> or <span class="ui">Frame</span>. Frame draws a browser window around the picture in the Split image and Project card layouts.</div></li>
+      </ul>
+      <p><b>Accent</b> sets the highlight colour used for details such as the series label and the progress bar. The dashed swatch goes back to the theme's own accent, and <span class="ui">Custom</span> opens a colour picker. Colours you pick are kept as recent swatches.</p>
+      <div class="tip"><b>Decorations change contrast.</b> A grid or glow sits behind the text, so on a light theme it can lower contrast below 4.5:1. The checks panel tells you when that happens and offers a fix.</div>
+    </section>
+
+    <section id="type">
+      <h2>Type</h2>
+      <figure class="narrow">
+        <img src="img/12-type.jpg" alt="Type section: font pairings Grotesk, Editorial, Technical; custom font; base size; scale ratio; line height and letter spacing" width="344" height="944">
+      </figure>
+      <ul>
+        <li><b>Font pairing:</b> <span class="ui">Grotesk</span>, <span class="ui">Editorial</span> or <span class="ui">Technical</span>. Each sets a heading and a body font.</li>
+        <li><b>Custom font:</b> use a font you uploaded under Assets.</li>
+        <li><b>Base size:</b> the starting text size. The other text sizes are worked out from it with the scale ratio.</li>
+        <li><b>Scale ratio:</b> how much bigger each step is, from <code>1.2</code> (subtle) to <code>1.5</code> (dramatic).</li>
+        <li><b>Line height and letter spacing:</b> open this row for finer control.</li>
+      </ul>
+      <p>Sizes are a starting point. CoverLab shrinks a long title to fit, but never below its readable size; at that point you get a check instead.</p>
+    </section>
+
+    <section id="composition">
+      <h2>Composition</h2>
+      <figure class="narrow">
+        <img src="img/13-composition.jpg" alt="Composition section with All sizes or Only this size, Spacing, Vertical position and Text alignment" width="344" height="944">
+      </figure>
+      <ul>
+        <li><b>Spacing:</b> <span class="ui">Compact</span>, <span class="ui">Balanced</span> or <span class="ui">Spacious</span>.</li>
+        <li><b>Vertical position:</b> <span class="ui">Auto</span>, <span class="ui">Top</span>, <span class="ui">Middle</span> or <span class="ui">Bottom</span>.</li>
+        <li><b>Text alignment:</b> <span class="ui">Auto</span>, <span class="ui">Left</span> or <span class="ui">Centre</span>.</li>
+      </ul>
+      <p>The switch at the top decides where a change applies. <span class="ui">All sizes</span> changes every size. <span class="ui">Only 4:5</span> (or whichever size is open) changes just that one. See <a href="#all-sizes">All sizes and overrides</a>.</p>
+    </section>
+
+    <section id="images">
+      <h2>Images, logo and fonts</h2>
+      <p class="sub">Open the <span class="ui">Assets</span> tab. Pictures show in the Split image and Project card layouts.</p>
+      <figure>
+        <img src="img/16-image.jpg" alt="Split image layout with an uploaded picture; the focal point control and Fill / Fit switch are highlighted" width="1600" height="1000">
+      </figure>
+      <ul class="legend">
+        <li><span class="pin">1</span><div><b>Focal point.</b> Click or drag on the thumbnail to choose the part of the picture that must stay visible when it is cropped. With the thumbnail focused, arrow keys move it (hold <kbd>Shift</kbd> for bigger steps).</div></li>
+        <li><span class="pin">2</span><div><b>Fill</b> crops the picture to fill its area. <b>Fit</b> shows the whole picture.</div></li>
+      </ul>
+      <ul>
+        <li><b>Picture:</b> PNG, JPEG or WebP. A file that only pretends to be a picture is refused with a clear message.</li>
+        <li><b>Crop … separately:</b> tick it to choose a different focal point for the size you have open.</li>
+        <li><b>Zoom:</b> enlarges the picture inside its area. <span class="ui">Replace</span> and <span class="ui">Remove</span> do what they say.</li>
+        <li><b>Logo:</b> PNG, JPEG, WebP or SVG up to 2 MB, shown in the footer. SVG files with scripts or external links are refused.</li>
+        <li><b>Fonts:</b> upload TTF, OTF or WOFF up to 5 MB, then choose it under <a href="#type">Type</a>. Only upload fonts your licence lets you embed: exported SVGs contain the font file.</li>
+      </ul>
+    </section>
+
+    <p class="part">Sizes</p>
+
+    <section id="sizes">
+      <h2>Switch sizes</h2>
+      <figure>
+        <img src="img/14-sizes.jpg" alt="The size switcher in the top bar highlighted, with the design shown at 4:5" width="1600" height="1000">
+      </figure>
+      <p>Click a size in the top bar, or press <kbd>1</kbd> to <kbd>4</kbd>. Your text stays the same; the layout is worked out again for the new shape.</p>
+      <div class="table"><table>
+        <thead><tr><th>Key</th><th class="num">Ratio</th><th class="num">Pixels</th><th>Typical use</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>1</kbd></td><td class="num">1.91:1</td><td class="num">1200×630</td><td>Link previews and wide feed images</td></tr>
+          <tr><td><kbd>2</kbd></td><td class="num">1:1</td><td class="num">1080×1080</td><td>Square posts</td></tr>
+          <tr><td><kbd>3</kbd></td><td class="num">4:5</td><td class="num">1080×1350</td><td>Portrait feed posts and carousels</td></tr>
+          <tr><td><kbd>4</kbd></td><td class="num">16:9</td><td class="num">1600×900</td><td>Slides and video thumbnails</td></tr>
+        </tbody>
+      </table></div>
+      <p>Each platform crops and displays images in its own way, and that changes over time. Check the real post before you publish.</p>
+    </section>
+
+    <section id="all-sizes">
+      <h2>All sizes and overrides</h2>
+      <p class="sub">Compare all four sizes at once, and adjust one of them without changing the others.</p>
+      <figure>
+        <img src="img/15-all-sizes.jpg" alt="All sizes view with four previews; the 4:5 card is highlighted with fits, overrides and editing badges" width="1600" height="1000">
+      </figure>
+      <ol class="steps">
+        <li>Press <kbd>A</kbd> or click the grid button next to the sizes. Every size is shown with its pixel size and a <span class="ui">fits</span> badge, or the number of checks.</li>
+        <li>Click <span class="ui">Edit this size</span> on the one you want to adjust.</li>
+        <li>In <span class="ui">Appearance › Composition</span>, choose <span class="ui">Only 4:5</span> (the label follows the size you opened) and change spacing, position or alignment.</li>
+        <li>Back in All sizes, that card shows <span class="ui">overrides</span> (1). The other sizes are unchanged.</li>
+      </ol>
+      <p>Overrides only change presentation (spacing, position, alignment and image crop). The text is always shared by all sizes. <span class="ui">Reset 4:5 overrides</span> in the Composition section removes them.</p>
+    </section>
+
+    <section id="view">
+      <h2>Zoom, guides and preview</h2>
+      <figure>
+        <img src="img/17-view-tools.jpg" alt="Guides shown on the canvas; the zoom controls and the Preview in context button are highlighted" width="1600" height="1000">
+      </figure>
+      <ul class="legend">
+        <li><span class="pin">1</span><div><b>Zoom:</b> <kbd>−</kbd> and <kbd>+</kbd>, <span class="ui">Fit</span> (<kbd>0</kbd>) and <span class="ui">100%</span>. Zooming changes only the preview, never the exported size. The arrows at the end open a full-screen preview (<kbd>F</kbd>, <kbd>Esc</kbd> to leave).</div></li>
+        <li><span class="pin">2</span><div><b>Preview in context</b> (the eye) shows the design inside an illustrative feed post and link card.</div></li>
+      </ul>
+      <p><b>Guides</b> (<kbd>G</kbd>, or the grid icon in the top bar) draw a 12-column grid, the safe area as a dashed box, and a box around each text block, as in the screenshot. A block with a problem is tinted amber. On taller sizes, a pink band shows where a 1.91:1 crop would cut.</p>
+      <figure>
+        <img src="img/18-context.jpg" alt="Preview in context window showing the design inside an illustrative feed post" width="1600" height="1000">
+      </figure>
+    </section>
+
+    <p class="part">Finish</p>
+
+    <section id="brand">
+      <h2>Brand kits</h2>
+      <p class="sub">Save a look you like and reuse it on any design.</p>
+      <figure>
+        <img src="img/19-brand-kits.jpg" alt="Brand kits window with a kit created from the current design: name, author line, theme, fonts, colours, custom font and logo" width="1600" height="1000">
+      </figure>
+      <ol class="steps">
+        <li>Click <span class="ui">Brand kits</span> in the top bar.</li>
+        <li>Click <span class="ui">New from this design</span> to capture the current theme, fonts, accent and author line, or <span class="ui">New blank kit</span>.</li>
+        <li>Name it, add brand colours, a custom font or a logo.</li>
+        <li>Tick <span class="ui">Use for new designs</span> to make it the default.</li>
+        <li><span class="ui">Apply to this design</span> changes the look and author line only. Your text stays, and you can undo it.</li>
+      </ol>
+    </section>
+
+    <section id="share">
+      <h2>Share</h2>
+      <figure>
+        <img src="img/20-share.jpg" alt="Share window with an editable link and a server-rendered image URL" width="1600" height="1000">
+      </figure>
+      <ul>
+        <li><b>Editable link:</b> the whole design travels inside the link. Whoever opens it gets their own editable copy; nothing is stored on a server. A design with a large picture may be too big for a link; download a design file instead.</li>
+        <li><b>Image URL:</b> a link that renders the image on the server, for places that want an image address. It works on the live site, not on a local copy.</li>
+      </ul>
+    </section>
+
+    <section id="export">
+      <h2>Export</h2>
+      <p class="sub">Click <span class="ui">Export</span> or press <kbd>Ctrl</kbd>+<kbd>E</kbd>. Files are made in your browser with the same layout as the preview.</p>
+      <h3>This size</h3>
+      <figure>
+        <img src="img/21-export-png.jpg" alt="Export window, This size tab: format, scale, pixels, file name" width="1600" height="1000">
+      </figure>
+      <ul>
+        <li><b>Format:</b> PNG, JPEG, WebP or SVG.</li>
+        <li><b>Scale:</b> <span class="ui">1×</span> or <span class="ui">2×</span> (sharper on high-density screens).</li>
+        <li><b>Max file size</b> (JPEG and WebP): off, 1 MB, 500 KB or 200 KB. Useful for sites with upload limits.</li>
+      </ul>
+      <h3>All sizes as a ZIP</h3>
+      <figure>
+        <img src="img/22-export-zip.jpg" alt="Export window, All sizes (ZIP) tab listing the four files" width="1600" height="1000">
+      </figure>
+      <p>One click downloads all four sizes in one ZIP, each named with its size.</p>
+      <h3>Carousel PDF</h3>
+      <figure>
+        <img src="img/23-export-carousel.jpg" alt="Export window, Carousel PDF tab with three slides in order and a list of designs to add" width="1600" height="1000">
+      </figure>
+      <ol class="steps">
+        <li>Choose the page size: <span class="ui">4:5</span> or <span class="ui">1:1</span>.</li>
+        <li>The current design is slide 1. Add more from <span class="ui">Add a design</span> (up to 20 slides).</li>
+        <li>Drag slides to reorder them, or use the arrow buttons. Each slide shows <span class="ui">ok</span> or its open checks.</li>
+        <li>Click <span class="ui">Download PDF</span>. This suits document-style carousel posts.</li>
+      </ol>
+    </section>
+
+    <section id="backup">
+      <h2>Back up and restore</h2>
+      <p class="sub">Your designs live in this browser. A backup file keeps them safe and moves them to another browser or computer.</p>
+      <figure>
+        <img src="img/24-restore.jpg" alt="Restore or import window, asking for a backup or design file" width="1600" height="1000">
+      </figure>
+      <ol class="steps">
+        <li>Click <span class="ui">Back up all</span> at the bottom of the library. One file is downloaded with your designs, pictures, fonts and brand kits.</li>
+        <li>In the other browser, click <span class="ui">Restore…</span> and choose the file. CoverLab lists what it found before changing anything.</li>
+        <li>Choose <span class="ui">Merge: add as copies</span>, or <span class="ui">Replace</span>, which first moves your current designs to the trash (so they can still be recovered).</li>
+      </ol>
+      <div class="tip"><b>Two browsers do not sync.</b> Changes made in one browser do not appear in another. Use a backup file or an editable link to move work between them.</div>
+    </section>
+
+    <p class="part">More</p>
+
+    <section id="interface">
+      <h2>Light or dark interface</h2>
+      <figure>
+        <img src="img/26-light.jpg" alt="The editor in the light interface, with the theme button highlighted" width="1600" height="1000">
+      </figure>
+      <p>The sun and moon button (1) switches the editor between dark and light, and the choice is remembered. It changes only the interface around the canvas, never your design. To change the design's colours, use <a href="#colour">Theme</a>.</p>
+      <p>Press <kbd>[</kbd> or <kbd>]</kbd> to hide or show the library and the inspector for more room.</p>
+    </section>
+
+    <section id="phone">
+      <h2>On a phone</h2>
+      <figure class="phones">
+        <img src="img/27-phone.jpg" alt="CoverLab on a phone: canvas, size switcher and bottom navigation" width="390" height="844">
+        <img src="img/28-phone-sheet.jpg" alt="The Content sheet open on a phone" width="390" height="844">
+        <figcaption>Left: the editor on a 390-pixel-wide phone. Right: the Content sheet.</figcaption>
+      </figure>
+      <p>On a phone, the panels become sheets. Use the bottom bar: <span class="ui">Designs</span>, <span class="ui">Content</span>, <span class="ui">Style</span> and <span class="ui">Assets</span>. The sizes stay in the top bar, and the orange button exports. Close a sheet to see the canvas again.</p>
+    </section>
+
+    <section id="shortcuts">
+      <h2>Keyboard shortcuts</h2>
+      <p class="sub">Press <kbd>?</kbd> to see this list in the app. Single-key shortcuts are ignored while you type in a text box.</p>
+      <figure class="narrow">
+        <img src="img/25-help.jpg" alt="Help and shortcuts window" width="1600" height="1000">
+      </figure>
+      <div class="table"><table>
+        <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>1</kbd> – <kbd>4</kbd></td><td>Switch size (1.91:1, 1:1, 4:5, 16:9)</td></tr>
+          <tr><td><kbd>A</kbd></td><td>All sizes view</td></tr>
+          <tr><td><kbd>G</kbd></td><td>Show or hide guides</td></tr>
+          <tr><td><kbd>F</kbd></td><td>Full-screen preview (<kbd>Esc</kbd> to exit)</td></tr>
+          <tr><td><kbd>+</kbd> / <kbd>−</kbd></td><td>Zoom in / out</td></tr>
+          <tr><td><kbd>0</kbd></td><td>Zoom to fit</td></tr>
+          <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>Hide or show the library / inspector</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Undo / redo</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Export</td></tr>
+          <tr><td><kbd>Enter</kbd> or double-click</td><td>Edit the selected text block on the canvas</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Cancel inline editing, close dialogs</td></tr>
+          <tr><td><kbd>?</kbd></td><td>Help</td></tr>
+        </tbody>
+      </table></div>
+      <p>On a Mac, use <kbd>⌘</kbd> instead of <kbd>Ctrl</kbd>. The help window also has a button that brings back the getting-started tips.</p>
+    </section>
+
+    <section id="data">
+      <h2>Where your work is saved</h2>
+      <ul>
+        <li>Designs, pictures, fonts and brand kits are stored in this browser on this device. Nothing is uploaded when you edit or export.</li>
+        <li>Clearing your browser's site data deletes them, so <a href="#backup">back up</a> work you want to keep.</li>
+        <li>An editable link carries the design inside the link itself. The image URL asks the CoverLab server to draw the image from the details in that URL.</li>
+      </ul>
+    </section>
+
+    <footer>CoverLab is project 01 of the 50 Projects Challenge by Danial Wajahat. Screenshots were taken from the app with a script, so they show the real interface.</footer>
+  </main>
+</div>

@@ -329,7 +329,8 @@ function SizeCard({ design, sizeId }: { design: Design; sizeId: SizeId }) {
   return (
     <li className="flex flex-col rounded-xl border border-line bg-panel p-3">
       <div className="flex min-h-0 flex-1 items-center justify-center rounded-lg bg-sunken p-3">
-        <Thumb design={design} sizeId={sizeId} className={cx('max-h-72 w-auto', size.height > size.width ? 'h-72' : 'w-full')} />
+        {/* Size each card by one dimension only: a height cap on a full-width card cropped square and wide previews. */}
+        <Thumb design={design} sizeId={sizeId} className={size.height >= size.width ? 'h-72 w-auto max-w-full' : 'w-full max-w-[32rem]'} />
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <span className="font-mono text-[13px]">

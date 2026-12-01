@@ -86,7 +86,7 @@ export function ChecksBar({ design }: { design: Design }) {
         className="ui-transition flex h-11 w-full items-center gap-2 px-4 text-left text-[13px] hover:bg-raised"
       >
         {count === 0 ? <CheckCircle2 size={16} className="text-ok-fg" aria-hidden="true" /> : <AlertTriangle size={16} className="text-warn-fg" aria-hidden="true" />}
-        <span className="flex-1 font-medium">{scene ? (count === 0 ? 'All checks pass' : `${count} check${count === 1 ? '' : 's'} need attention`) : 'Measuring…'}</span>
+        <span className="flex-1 font-medium">{scene ? (count === 0 ? 'All checks pass' : count === 1 ? '1 check needs attention' : `${count} checks need attention`) : 'Measuring…'}</span>
         {warnings.length > count && (
           <Badge tone="neutral">
             {warnings.length - count} note{warnings.length - count === 1 ? '' : 's'}
