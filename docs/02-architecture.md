@@ -165,6 +165,13 @@ Binary data is stored as bytes rather than Blobs because some WebKit builds cann
 
 Relative imports in code that the function reaches use `.js` extensions. Vercel compiles each file to Node ESM without bundling, so extensionless imports fail at runtime; this happened on the first v1.1 deploy.
 
+## Interface (v1.2)
+
+- `src/ui/App.tsx`: fixed-height grid shell (toolbar, notices, body, phone nav). Panels are docked from 1024 px, drawers between 768 and 1023 px, and bottom sheets on phones (ADR 010).
+- `Library` (Templates / My designs), `Inspector` (checks bar; Content / Appearance / Assets), `Stage` (canvas with selection and inline editing, zoom, All sizes, full screen).
+- Dialogs: Export, Share, Brand kits, Restore, Help, Context preview. Primitives in `src/ui/primitives.tsx`; tokens for the dark and light interface in `src/index.css`.
+- `src/engine/fixes.ts` suggests fixes for checks; each is applied to a copy and run through the engine before it is offered.
+
 ## Decisions
 
 - [ADR 001: Client-only app with React, Vite, and Zustand](adr/001-client-only-react-vite.md)
@@ -175,3 +182,5 @@ Relative imports in code that the function reaches use `.js` extensions. Vercel 
 - [ADR 006: Carousel from saved designs, own PDF writer](adr/006-carousel-from-designs.md)
 - [ADR 007: Server image API with outlined text](adr/007-server-image-api.md)
 - [ADR 008: Share links in the URL fragment](adr/008-share-links-in-fragment.md)
+- [ADR 009: Per-size overrides and layout revision](adr/009-per-size-overrides-and-layout-revision.md)
+- [ADR 010: Editor shell, drawers, interface themes](adr/010-editor-shell-and-interface-themes.md)

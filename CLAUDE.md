@@ -37,5 +37,9 @@ npm run fonts:manifest  # regenerate src/data/fontSubsets.ts after changing scri
 - User text goes into SVG only through the escaping serializer. Anything from outside the editor (IndexedDB, backups, links, API queries) goes through `normalizeDesign`.
 - Relative imports in `src/engine`, `src/data`, `src/render/svg.ts`, `server` and `api` must end in `.js`: Vercel runs the function as unbundled Node ESM.
 - Store binary data in IndexedDB as bytes, not Blobs (WebKit).
+- Every new design field needs a default in `normalizeDesign` that reproduces the previous output; `compat.test.ts` (80 v1.1 fixtures) must stay green.
+- Overrides per size are presentation only (spacing, alignment, crop); content is never per-size.
+- UI: use the tokens in `src/index.css` and the primitives in `src/ui/primitives.tsx` (Radix-based). Every scroll region must be `position: relative` (see docs/defects/001). Dialog close buttons have no tooltip.
+- Local e2e runs use 2 workers; Firefox runs in CI only (crashes on the dev PC).
 - Record significant technical choices as ADRs in `docs/adr/`.
 - Follow `docs/03-design.md` for colours, fonts, and states.
