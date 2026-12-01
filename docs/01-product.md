@@ -74,6 +74,27 @@ After v1 shipped, Danial approved ten enhancements. Some of them move items out 
 
 Still out: free-form dragging, accounts and cloud sync, image editing, AI features, collaboration.
 
+## v1.2 scope (Enhancement and Release QA brief, 2026-12-01)
+
+Brief: Danial's "CoverLab — Complete Enhancement and Release QA Master Prompt". The rules were: local-first, no accounts, no new cloud database, no paid services. This work does not deploy or post.
+
+| Area | Delivered |
+|---|---|
+| Release blocker | Blank-scroll defect reproduced, root-caused, fixed, regression-tested (docs/defects/001) |
+| Interface | Dark (default) and light interface themes; toolbar; library with Templates / My designs; inspector with Content / Appearance / Assets; checks bar; collapsible panels; drawers and phone sheets |
+| Canvas | Click to select a text block, double-click or Enter to edit in place (IME-safe), zoom (Fit, 100%, ±), full-screen preview |
+| Multi-size | All sizes view; composition (spacing, vertical position, alignment, line height, heading letter spacing) per design or per size, with Reset; image fit/fill, zoom and focal point per size; improved portrait composition for new designs |
+| Checks | Each warning can offer fixes verified with the engine (switch size, compact spacing, another layout, theme accent, base size). Text is never edited |
+| Templates | 12 presets in 6 directions (Editorial, Technical, Product, Geometric, Gradient, Data); decorations: grid, colour blocks, glow (position-aware contrast check), browser frame; "Use" creates a new design, "Apply look" keeps the text |
+| Brand | Multiple named brand kits with palette, colour picker (HEX, recent colours), logo, default for new designs, preview before apply. The v1.1 kit migrates to "Default" |
+| Designs | Search, collections, trash with undo and restore, design files (single-design bundles), save status that reflects real writes and quota errors |
+| Export | Warning before export with Review issues / "… anyway"; progress and cancel for ZIP and PDF; carousel filmstrip with drag and button reordering and per-slide checks |
+| Share | Share links version 2 (overrides included, version 1 links still open); privacy copy distinguishes the fragment link from the server image URL; missing assets named, with a design-file alternative |
+| Safety | Uploads checked by content, not extension; SVG logos with scripts, handlers, foreignObject or external references refused; backups validated before anything is written |
+| Context | Illustrative feed-post and link-card previews (unbranded, labelled as approximations) |
+
+Still out: accounts, cloud sync, collaboration, free-form vector editing, per-size text.
+
 ## Not in v1
 
 - **Free-form dragging of elements:** layouts are deliberately constrained; that is the point.

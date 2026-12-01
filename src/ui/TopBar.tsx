@@ -240,7 +240,9 @@ export function SizeSwitcher({ value, onChange }: { value: SizeId; onChange(v: S
         label: `${SIZES[id].ratioLabel}, ${SIZES[id].width} by ${SIZES[id].height}, ${SIZES[id].use} (shortcut ${i + 1})`,
         content: (
           <>
-            <RatioGlyph id={id} />
+            <span className="hidden min-[400px]:inline-flex">
+              <RatioGlyph id={id} />
+            </span>
             <span className="font-mono text-xs">{SIZES[id].ratioLabel}</span>
           </>
         ),

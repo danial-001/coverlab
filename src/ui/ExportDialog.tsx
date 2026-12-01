@@ -54,10 +54,14 @@ export function ExportDialog() {
 
   const lossy = format === 'jpeg' || format === 'webp';
   const open$ = scene?.warnings.filter((w) => w.severity === 'warning') ?? [];
-  const live = visibleDesigns(designs);
+  const live = useMemo(() => visibleDesigns(designs), [designs]);
   // The deck starts with the current design until the user changes it.
-  const slides = picked ?? (current ? [current.id] : []);
-  const slideDesigns = slides.map((id) => live.find((d) => d.id === id)).filter((d): d is Design => !!d);
+  const slides = useMemo(() => picked ?? (current ? [current.id] : []), [picked, current]);
+  // Stable across renders so slide checks are measured only when the deck or its designs change.
+  const slideDesigns = useMemo(() => {
+    const byId = new Map(live.map((d) => [d.id, d]));
+    return slides.map((id) => byId.get(id)).filter((d): d is Design => !!d);
+  }, [slides, live]);
 
   // Checks for "all sizes" (each size separately) and for each carousel slide at the deck size.
   const allSizeIssues = useMemo(() => {
