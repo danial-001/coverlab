@@ -14,13 +14,15 @@ CoverLab treats layouts as rules instead of fixed positions. A small text-fit en
 
 The decision I'm happiest with: one layout engine and one SVG serializer produce everything. That covers the preview, the PNG/JPEG/WebP/SVG exports, a ZIP of all four sizes, a carousel PDF, and an image API that renders the same card on the server. The tests check that they agree:
 → exported PNG vs on-screen preview: ≤ 0.001% of pixels differ
-→ server-rendered PNG vs browser export: < 0.5% (anti-aliasing only)
+→ server-rendered PNG vs browser export: 0.016%
+
+That second test earned its place on day one. It first showed text drifting right along each line. The cause: the font library I use silently reported zero kerning for three of my fonts. I wrote a small reader for the font's kerning table, and the drift went from 0.45% of pixels to 0.016%.
 
 What's in it:
 → 10 layouts, 4 sizes, 8 themes in light/dark pairs
 → Warnings for overflow, readability, contrast, and characters a font can't draw
 → Brand kit, your own fonts, share links that never touch a server
-→ 127 unit tests + 38 end-to-end runs in Chrome's and Safari's engines
+→ 130 unit tests + 38 end-to-end runs in Chrome's and Safari's engines
 
 It also made the cover image for this post.
 

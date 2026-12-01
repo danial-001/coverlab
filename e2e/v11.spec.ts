@@ -191,14 +191,51 @@ test('the server image API draws the same card as the browser export', async ({ 
   expect([server.width, server.height]).toEqual([browserPng.width, browserPng.height]);
   const { width, height } = server;
   const diffPng = new PNG({ width, height });
-  const diff = pixelmatch(browserPng.data, server.data, diffPng.data, width, height, { threshold: 0.2 });
-  const ratio = diff / (width * height);
-  info.annotations.push({ type: 'server-vs-browser', description: `${(ratio * 100).toFixed(3)}%` });
-  if (ratio > 0.01) {
+  const raw = pixelmatch(browserPng.data, server.data, diffPng.data, width, height, { threshold: 0.2 }) / (width * height);
+  // Two checks: raw pixels, and 4×4 block averages (robust to glyph-edge
+  // anti-aliasing, which differs by engine and OS, but not to text that moved).
+  const coarse = coarseDiff(browserPng, server);
+  info.annotations.push({ type: 'server-vs-browser', description: `${(raw * 100).toFixed(3)}% raw, ${(coarse * 100).toFixed(3)}% at 1/4 scale` });
+  if (raw > 0.005 || coarse > 0.005) {
     writeFileSync(info.outputPath('browser.png'), PNG.sync.write(browserPng));
     writeFileSync(info.outputPath('server.png'), PNG.sync.write(server));
     writeFileSync(info.outputPath('diff.png'), PNG.sync.write(diffPng));
   }
-  // Anti-aliasing differs between engines; layout differences would be far larger.
-  expect(ratio, `${(ratio * 100).toFixed(3)}% of pixels differ`).toBeLessThan(0.01);
+  expect(raw, `${(raw * 100).toFixed(3)}% of pixels differ`).toBeLessThan(0.005);
+  expect(coarse, `${(coarse * 100).toFixed(3)}% differ at 1/4 scale`).toBeLessThan(0.005);
+  // The coarse check is sensitive enough: the same image shifted 4 px fails it.
+  expect(coarseDiff(browserPng, shift(browserPng, 4))).toBeGreaterThan(0.005);
 });
+
+function downscale(png: PNG, f: number): PNG {
+  const w = Math.floor(png.width / f);
+  const h = Math.floor(png.height / f);
+  const out = new PNG({ width: w, height: h });
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      for (let c = 0; c < 4; c++) {
+        let sum = 0;
+        for (let dy = 0; dy < f; dy++) for (let dx = 0; dx < f; dx++) sum += png.data[((y * f + dy) * png.width + x * f + dx) * 4 + c]!;
+        out.data[(y * w + x) * 4 + c] = Math.round(sum / (f * f));
+      }
+    }
+  }
+  return out;
+}
+
+function coarseDiff(a: PNG, b: PNG): number {
+  const sa = downscale(a, 4);
+  const sb = downscale(b, 4);
+  return pixelmatch(sa.data, sb.data, null, sa.width, sa.height, { threshold: 0.1 }) / (sa.width * sa.height);
+}
+
+function shift(png: PNG, dx: number): PNG {
+  const out = new PNG({ width: png.width, height: png.height });
+  png.data.copy(out.data);
+  for (let y = 0; y < png.height; y++) {
+    for (let x = png.width - 1; x >= dx; x--) {
+      png.data.copy(out.data, (y * png.width + x) * 4, (y * png.width + x - dx) * 4, (y * png.width + x - dx) * 4 + 4);
+    }
+  }
+  return out;
+}

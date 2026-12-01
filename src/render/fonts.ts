@@ -60,6 +60,25 @@ export function subsetsFor(face: BuiltinFaceId, text: string): FontSubset[] {
   return subsets.filter((_, i) => needed.has(i));
 }
 
+/** Fetches a font file, retrying a stalled or failed request (8 s per try, 3 tries). */
+async function fetchFont(url: string, tries = 3): Promise<ArrayBuffer> {
+  let lastError: unknown;
+  for (let i = 0; i < tries; i++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.arrayBuffer();
+    } catch (e) {
+      lastError = e;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw new Error(`Could not load font ${url}: ${(lastError as Error)?.message ?? 'unknown error'}`);
+}
+
 let pending: Promise<FontAssets> | null = null;
 
 /**
@@ -94,9 +113,7 @@ export function loadFontAssets(): Promise<FontAssets> {
       let p = inflight.get(key);
       if (!p) {
         p = (async () => {
-          const res = await fetch(fontUrl(subset.file));
-          if (!res.ok) throw new Error(`Could not load font ${subset.file}`);
-          await register(face, subset.file, await res.arrayBuffer(), subset.unicodeRange, 'woff');
+          await register(face, subset.file, await fetchFont(fontUrl(subset.file)), subset.unicodeRange, 'woff');
         })();
         inflight.set(key, p);
       }

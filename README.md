@@ -20,7 +20,7 @@ Most quick design tools draw the preview with HTML/CSS and export with something
 2. **A deterministic text-fit solver** measures the real font files (advances, kerning and ligatures), breaks lines itself, and shrinks text step by step until each block fits. If it cannot fit at the readable minimum, it says so: _“Title needs 4 lines at the smallest readable size; this layout allows 3. Shorten it by about 29 characters.”_ ([ADR 002](docs/adr/002-opentype-measurement.md), [ADR 005](docs/adr/005-character-sets-and-ligatures.md))
 3. **The solver's output is serialized once, as plain SVG.** The same markup is the on-screen preview, every export (SVG, PNG, JPEG, WebP, ZIP, carousel PDF) and the server image API ([ADR 003](docs/adr/003-single-svg-render-path.md), [ADR 007](docs/adr/007-server-image-api.md)).
 
-The tests hold it to that. The exported PNG matches the on-screen preview to within 0.001% of pixels, and the server-rendered PNG matches the browser's to within 0.5%.
+The tests hold it to that. The exported PNG matches the on-screen preview to within 0.001% of pixels, and the server-rendered PNG matches the browser's to within 0.02%.
 
 Try it: open the demo, press `4` to switch to 4:5, then paste a very long title.
 
@@ -88,7 +88,7 @@ No environment variables are needed.
 ## Tests
 
 ```bash
-npm test                              # 127 unit tests (engine, serializer, exports, store, image API)
+npm test                              # 130 unit tests (engine, serializer, exports, store, image API)
 npx playwright install chromium webkit
 npm run test:e2e                      # 19 journeys × 2 browser engines
 BASE_URL=https://coverlab-danialwajahat.vercel.app npm run test:e2e   # against a deployment

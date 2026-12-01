@@ -1,5 +1,6 @@
 import opentype from 'opentype.js';
 import { inRanges, parseUnicodeRange, type FaceId } from '../data/fonts.js';
+import { readPairKerning, type PairKerning } from './gposKern.js';
 
 export type FontMetrics = {
   /** Ascender in em (positive). */
@@ -39,6 +40,8 @@ type Loaded = {
   ranges: [number, number][] | null;
   /** First glyph index → ligatures starting with it, longest first. */
   ligatures: Map<number, { sub: number[]; by: number }[]>;
+  /** GPOS pair kerning read by us (null: use opentype.js, which reads the legacy kern table). */
+  kern: PairKerning | null;
 };
 
 type Run = { file: Loaded; glyphs: opentype.Glyph[]; chars: number };
@@ -71,7 +74,8 @@ function readLigatures(font: opentype.Font): Loaded['ligatures'] {
  * drawn by the last-defined file whose unicode-range covers it and that has a
  * glyph for it, which is how browsers resolve @font-face rules sharing a family.
  *
- * Widths are glyph advances plus pair kerning plus standard ligatures (`liga`),
+ * Widths are glyph advances plus pair kerning (GPOS, read in gposKern.ts because
+ * opentype.js skips extension lookups) plus standard ligatures (`liga`),
  * read directly from the font tables. We do not run opentype.js's full shaping
  * pipeline because it throws on contextual lookups in some of our fonts.
  * Browsers turn off optional ligatures when letter-spacing is set, so tracked
@@ -140,7 +144,7 @@ export function createOpentypeMeasurer(sources: FontSource[] = []): MutableMeasu
       const glyphs = tracking === 0 ? applyLigatures(run) : run.glyphs;
       let prev: opentype.Glyph | null = null;
       for (const g of glyphs) {
-        if (prev) em += font.getKerningValue(prev, g) / font.unitsPerEm;
+        if (prev) em += (run.file.kern ? run.file.kern(prev.index, g.index) : font.getKerningValue(prev, g)) / font.unitsPerEm;
         draw?.(g, font, em);
         em += (g.advanceWidth ?? 0) / font.unitsPerEm + tracking;
         prev = g;
@@ -153,7 +157,12 @@ export function createOpentypeMeasurer(sources: FontSource[] = []): MutableMeasu
     add({ face, unicodeRange, buffer }) {
       const font = opentype.parse(buffer);
       const list = files.get(face) ?? [];
-      list.push({ font, ranges: unicodeRange ? parseUnicodeRange(unicodeRange) : null, ligatures: readLigatures(font) });
+      list.push({
+        font,
+        ranges: unicodeRange ? parseUnicodeRange(unicodeRange) : null,
+        ligatures: readLigatures(font),
+        kern: readPairKerning(buffer),
+      });
       files.set(face, list);
       // Widths for this face may change now that more characters resolve.
       for (const key of cache.keys()) if (key.startsWith(`${face}\u0000`)) cache.delete(key);

@@ -22,6 +22,8 @@ Option 2.
 - Exports embed only the files whose ranges the drawn text touches.
 - A character that no file of the face can draw produces a `missing-glyph` warning naming the characters. Space Grotesk and Fraunces have no Cyrillic or Greek; the Technical and Grotesk body fonts do.
 
+**Kerning:** pair kerning is read from the GPOS `kern` feature by `src/engine/gposKern.ts`, including extension (type 9) lookups. opentype.js does not follow those, so it reported zero kerning for Inter, Source Sans 3 and IBM Plex Sans. Fonts without a GPOS kern feature fall back to opentype.js's legacy `kern` table support. A unit test checks that our values equal opentype.js's on the fonts it reads correctly.
+
 **Ligatures:** the measurer applies the font's standard ligature table (`liga`, lookup type 4) itself. opentype.js's full shaping pipeline still throws on contextual lookups in Inter and Source Sans 3, so we do not call it. Browsers turn off optional ligatures when letter-spacing is set, so tracked labels are measured without them.
 
 ## Consequences

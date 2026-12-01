@@ -27,7 +27,7 @@ flowchart LR
     Fonts[Font loader\nLatin up front,\nother sets on demand] --> Measure
     subgraph Engine[Layout engine - pure TS]
       Layouts[10 layouts] --> Fit[Fit solver,\nchecklist and chip fitting]
-      Measure[Measurer: advances,\nkerning, ligatures] --> Fit
+      Measure[Measurer: advances,\nGPOS kerning, ligatures] --> Fit
       Fit --> Scene[Scene + warnings]
     end
     Scene --> SVG[sceneToSvg]
