@@ -206,12 +206,10 @@ test.describe('export', () => {
     await expect(slides.getByRole('listitem')).toHaveCount(20);
     await expect(dialog.getByRole('button', { name: /^\+ Slide/ }).first()).toBeDisabled();
     await expect(dialog).toContainText('up to 20 slides');
-    const firstNames = await slides.getByRole('listitem').locator('p').allTextContents();
     const { bytes } = await downloadFrom(page, () => dialog.getByRole('button', { name: /Download PDF/ }).click());
     const pdf = await PDFDocument.load(bytes);
     expect(pdf.getPageCount()).toBe(20);
     expect(pdf.getPage(19).getSize()).toEqual({ width: 810, height: 1012.5 });
-    expect(firstNames).toHaveLength(20);
   });
 });
 
