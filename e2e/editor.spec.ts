@@ -3,14 +3,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
 
-async function openFresh(page: Page) {
-  await page.goto('/');
-  await expect(page.getByTestId('card-preview').locator('svg')).toBeVisible();
-  await expect(page.getByTestId('fit-status')).toBeVisible();
-}
+import { inspectorTab, openChecks, openFresh } from './helpers';
 
 async function exportPng(page: Page, scale: '1×' | '2×'): Promise<PNG> {
-  await page.getByRole('button', { name: 'Export' }).click();
+  await page.getByRole('button', { name: 'Export', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Export' });
   await dialog.getByRole('radio', { name: 'PNG' }).click();
   await dialog.getByRole('radio', { name: scale }).click();
@@ -30,7 +26,9 @@ test('first visit opens the launch sample with all text fitting', async ({ page 
 
 test('main journey: layout → edit → switch ratio → export PNG at exact size', async ({ page }) => {
   await openFresh(page);
+  await inspectorTab(page, 'Appearance');
   await page.getByRole('radio', { name: 'Quote' }).click();
+  await inspectorTab(page, 'Content');
   await page.locator('#field-title').fill('Ship one bounded product at a time, and make the hard part visible.');
   await page.getByRole('radio', { name: /^4:5/ }).click();
   await expect(page.getByTestId('dimensions')).toHaveText('1080 × 1350 · 4:5');
@@ -44,10 +42,10 @@ test('an over-long title produces a named warning instead of silent clipping', a
   await openFresh(page);
   await page.locator('#field-title').fill('A very long title that keeps going '.repeat(8));
   await expect(page.getByTestId('fit-status')).toHaveText('1 check');
-  const checks = page.getByTestId('checks');
+  const checks = await openChecks(page);
   await expect(checks).toContainText('Title needs');
   await expect(checks).toContainText('Shorten it by about');
-  await checks.getByRole('button').first().click();
+  await checks.getByRole('button', { name: /Title needs/ }).click();
   await expect(page.locator('#field-title')).toBeFocused();
 });
 
@@ -55,7 +53,7 @@ test('undo restores the previous size (Ctrl+Z) and the redo shortcut reapplies i
   await openFresh(page);
   await page.getByRole('radio', { name: /^1:1/ }).click();
   await expect(page.getByTestId('dimensions')).toContainText('1080 × 1080');
-  await page.locator('body').click({ position: { x: 5, y: 500 } });
+  await page.locator('main').click({ position: { x: 5, y: 5 } });
   await page.keyboard.press('ControlOrMeta+z');
   await expect(page.getByTestId('dimensions')).toContainText('1200 × 630');
   await page.keyboard.press('ControlOrMeta+Shift+z');
@@ -76,6 +74,7 @@ test('size switcher and themes are keyboard operable', async ({ page }) => {
   await page.keyboard.press('ArrowRight');
   await expect(page.getByTestId('dimensions')).toContainText('1080 × 1080');
   await expect(page.getByRole('radio', { name: /^1:1/ })).toBeFocused();
+  await inspectorTab(page, 'Appearance');
   await page.getByRole('radio', { name: 'Ink theme' }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('radio', { name: 'Paper theme' })).toHaveAttribute('aria-checked', 'true');

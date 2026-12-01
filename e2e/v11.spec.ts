@@ -1,7 +1,7 @@
 // v1.1 features: batch ZIP, JPEG size target, carousel PDF, share links,
 // brand kit + logo, custom fonts, backup/restore, non-Latin text, and parity
 // between the server image API and the browser export.
-import { expect, test, type Download, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { unzipSync } from 'fflate';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -15,22 +15,7 @@ import { renderDesignPng } from '../server/og';
 
 const FONT_FILE = join(process.cwd(), 'public', 'fonts', 'fraunces-latin-600-normal.woff');
 
-async function openFresh(page: Page) {
-  await page.goto('/');
-  await expect(page.getByTestId('card-preview').locator('svg')).toBeVisible();
-  await expect(page.getByTestId('fit-status')).toBeVisible();
-}
-
-async function openExport(page: Page) {
-  await page.getByRole('button', { name: 'Export' }).click();
-  return page.getByRole('dialog', { name: 'Export' });
-}
-
-async function downloadFrom(page: Page, click: () => Promise<void>): Promise<{ bytes: Buffer; name: string }> {
-  const [download] = await Promise.all([page.waitForEvent('download'), click()]);
-  const d = download as Download;
-  return { bytes: readFileSync(await d.path()), name: d.suggestedFilename() };
-}
+import { downloadFrom, inspectorTab, openChecks, openExport, openFresh } from './helpers';
 
 test('exports all four sizes as one ZIP with exact pixel sizes', async ({ page }) => {
   await openFresh(page);
@@ -84,8 +69,9 @@ test('carousel export writes one PDF page per chosen design, in order', async ({
 test('a share link opens the design as a copy in a fresh browser', async ({ page, browser }) => {
   await openFresh(page);
   await page.locator('#field-title').fill('Shared from one browser to another');
+  await inspectorTab(page, 'Appearance');
   await page.getByRole('radio', { name: /Paper theme/ }).click();
-  await page.getByRole('button', { name: 'Share' }).click();
+  await page.getByRole('button', { name: 'Share', exact: true }).click();
   const link = await page.locator('#share-link').inputValue();
   expect(link).toMatch(/\/#d=[A-Za-z0-9_-]+$/);
 
@@ -94,6 +80,7 @@ test('a share link opens the design as a copy in a fresh browser', async ({ page
   await page2.goto(link);
   await expect(page2.getByTestId('share-notice')).toContainText('Opened a shared design');
   await expect(page2.locator('#field-title')).toHaveValue('Shared from one browser to another');
+  await inspectorTab(page2, 'Appearance');
   await expect(page2.getByRole('radio', { name: /Paper theme/ })).toHaveAttribute('aria-checked', 'true');
   expect(page2.url()).not.toContain('#d=');
   await other.close();
@@ -106,8 +93,9 @@ test('a damaged share link shows a message instead of failing', async ({ page })
 
 test('brand kit: saved author, theme, and logo are applied to new designs', async ({ page }) => {
   await openFresh(page);
-  await page.getByRole('button', { name: 'Brand kit' }).click();
-  const kit = page.getByRole('dialog', { name: 'Brand kit' });
+  await page.getByRole('button', { name: 'Brand kits', exact: true }).click();
+  const kit = page.getByRole('dialog', { name: 'Brand kits' });
+  await kit.getByRole('button', { name: 'New blank kit' }).click();
   await kit.getByLabel('Author / brand line').fill('Brand Test Studio');
   await kit.locator('#kit-theme').selectOption('mint');
   await kit.getByTestId('kit-logo-input').setInputFiles({
@@ -116,18 +104,23 @@ test('brand kit: saved author, theme, and logo are applied to new designs', asyn
     buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="50"><rect width="200" height="50" fill="#0B6B40"/></svg>'),
   });
   await expect(kit.getByRole('img', { name: 'Brand logo' })).toBeVisible();
+  await expect(kit.getByLabel('Use for new designs')).toBeChecked();
   await page.keyboard.press('Escape');
+  await expect(kit).toBeHidden();
 
   await page.getByRole('button', { name: 'New', exact: true }).click();
-  await page.getByRole('button', { name: 'Blank design' }).click();
+  await page.getByRole('menuitem', { name: 'Blank design' }).click();
   await expect(page.locator('#field-author')).toHaveValue('Brand Test Studio');
+  await inspectorTab(page, 'Appearance');
   await expect(page.getByRole('radio', { name: /Mint theme/ })).toHaveAttribute('aria-checked', 'true');
   await expect(page.getByTestId('card-preview').locator('svg image')).toHaveCount(1);
 });
 
 test('a custom font can be uploaded and is used for headings', async ({ page }) => {
   await openFresh(page);
+  await inspectorTab(page, 'Assets');
   await page.getByTestId('font-input').setInputFiles({ name: 'MyFont.woff', mimeType: 'font/woff', buffer: readFileSync(FONT_FILE) });
+  await inspectorTab(page, 'Appearance');
   await expect(page.locator('#custom-font')).not.toHaveValue('');
   const family = await page.getByTestId('card-preview').locator('text[data-field="title"]').getAttribute('font-family');
   expect(family).toMatch(/^'CL Custom /);
@@ -136,6 +129,7 @@ test('a custom font can be uploaded and is used for headings', async ({ page }) 
 
 test('rejects files that are not fonts', async ({ page }) => {
   await openFresh(page);
+  await inspectorTab(page, 'Assets');
   await page.getByTestId('font-input').setInputFiles({ name: 'x.ttf', mimeType: 'font/ttf', buffer: Buffer.from('hello world') });
   await expect(page.getByRole('alert')).toContainText('not a TTF, OTF, or WOFF');
 });
@@ -150,19 +144,25 @@ test('backup and restore moves designs to another browser', async ({ page, brows
   const other = await browser.newContext();
   const page2 = await other.newPage();
   await openFresh(page2);
-  const before = await page2.getByRole('list').filter({ hasText: 'Headline' }).getByRole('listitem').count();
-  await page2.getByTestId('restore-input').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: bytes });
-  await expect(page2.getByText(`Restored ${SAMPLES.length} designs`)).toBeVisible();
-  await expect(page2.getByText('Backed up design', { exact: true })).toBeVisible();
-  const after = await page2.getByRole('list').filter({ hasText: 'Headline' }).getByRole('listitem').count();
-  expect(after).toBe(before + SAMPLES.length);
+  const list = page2.getByRole('list', { name: 'Designs' });
+  const before = await list.getByRole('listitem').count();
+  await page2.getByRole('button', { name: 'Restore…' }).click();
+  const dialog = page2.getByRole('dialog', { name: 'Restore or import' });
+  await dialog.getByTestId('restore-input').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: bytes });
+  await expect(dialog.getByTestId('restore-summary')).toContainText(`${SAMPLES.length}`);
+  await dialog.getByRole('button', { name: 'Add to my designs' }).click();
+  await expect(dialog.getByText(`Restored ${SAMPLES.length} designs`)).toBeVisible();
+  await dialog.getByRole('button', { name: 'Done' }).click();
+  await expect(list.getByText('Backed up design', { exact: true })).toBeVisible();
+  expect(await list.getByRole('listitem').count()).toBe(before + SAMPLES.length);
   await other.close();
 });
 
 test('non-Latin text: missing characters are named, and a pairing that has them fixes it', async ({ page }) => {
   await openFresh(page);
   await page.locator('#field-title').fill('Привет, мир');
-  await expect(page.getByTestId('checks')).toContainText('cannot draw');
+  await expect(await openChecks(page)).toContainText('cannot draw');
+  await inspectorTab(page, 'Appearance');
   await page.getByRole('radio', { name: 'Technical fonts' }).click();
   await expect(page.getByTestId('fit-status')).toHaveText('All text fits');
   // The Cyrillic file was loaded on demand and embedded in the export.

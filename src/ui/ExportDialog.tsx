@@ -205,16 +205,22 @@ export function ExportDialog() {
                         {format === 'svg' ? ' (vector)' : ''}
                       </dd>
                     </div>
-                    <div className="mt-1 truncate" title={exportFilename(current, format, scale)}>
-                      {exportFilename(current, format, scale)}
+                    <div className="mt-1 flex min-w-0 gap-3">
+                      <dt className="sr-only">File name</dt>
+                      <dd className="truncate" title={exportFilename(current, format, scale)}>
+                        {exportFilename(current, format, scale)}
+                      </dd>
                     </div>
                   </>
                 ) : (
                   <div>
+                    <dt className="sr-only">Files</dt>
+                    <dd>
                     4 files:{' '}
                     {Object.values(SIZES)
                       .map((s) => `${s.width * (format === 'svg' ? 1 : scale)}×${s.height * (format === 'svg' ? 1 : scale)}`)
                       .join(', ')}
+                    </dd>
                   </div>
                 )}
               </dl>

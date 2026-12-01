@@ -351,7 +351,7 @@ function SizeCard({ design, sizeId }: { design: Design; sizeId: SizeId }) {
             useEditor.getState().set('sizeId', sizeId);
             useUi.setState({ view: 'editor' });
           }}
-          aria-label={`Edit the ${size.ratioLabel} size`}
+          aria-label={`Edit this size (${size.ratioLabel})`}
         >
           Edit this size
         </Button>
