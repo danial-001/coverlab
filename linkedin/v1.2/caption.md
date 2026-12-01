@@ -1,6 +1,6 @@
 # LinkedIn caption: CoverLab v1.2 (draft, not posted)
 
-Status: **Draft.** Post only after v1.2 is deployed to https://coverlab-danialwajahat.vercel.app (production currently serves v1.1). Every claim below is from docs/04-qa.md.
+Status: **Draft, ready for approval.** v1.2 is live at https://coverlab-danialwajahat.vercel.app (deployed 2026-12-01). Every claim below is from docs/04-qa.md.
 
 ## Caption (≈115 words)
 
@@ -28,5 +28,5 @@ All three show real sample designs made in the app; no user data.
 
 ## Checklist before posting
 
-- [ ] v1.2 deployed and the live URL checked logged out
+- [x] v1.2 deployed and the live URL checked logged out (114/114 browser tests against production)
 - [ ] Danial approved the final text

@@ -2,7 +2,7 @@
 
 Cover images that survive every aspect ratio. Write your text once, pick a layout, and CoverLab lays it out for LinkedIn/Open Graph (1.91:1), square, portrait (4:5), and 16:9. Text reflows instead of clipping, and anything that cannot fit is flagged with a specific fix.
 
-**Live demo:** https://coverlab-danialwajahat.vercel.app (v1.1 until the v1.2 branch is deployed) · **Part of:** the 50 Projects Challenge (#50, build 1 of 50)
+**Live demo:** https://coverlab-danialwajahat.vercel.app (v1.2) · **Part of:** the 50 Projects Challenge (#50, build 1 of 50)
 
 ![CoverLab editor](linkedin/v1.2/01-editor.png)
 
